@@ -1,0 +1,47 @@
+name: Skill CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-skill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verify SKILL.md frontmatter
+        run: |
+          node -e '
+            const fs = require("fs");
+            const s = fs.readFileSync("skills/esco-design-system/SKILL.md", "utf8");
+            if (!/^---\r?\n[\s\S]*?name:\s*esco-design-system[\s\S]*?description:[\s\S]*?\r?\n---/.test(s)) {
+              console.error("Invalid or missing YAML frontmatter in SKILL.md");
+              process.exit(1);
+            }
+            console.log("SKILL.md frontmatter OK");
+          '
+
+      - name: Verify auditor passes on clean Tailwind fixture (--strict)
+        run: node skills/esco-design-system/scripts/audit-esco-ui.mjs evals/fixtures/clean-esco-tailwind.tsx --strict
+
+      - name: Verify auditor passes on starter assets (--strict)
+        run: node skills/esco-design-system/scripts/audit-esco-ui.mjs skills/esco-design-system/assets --strict
+
+      - name: Verify auditor catches seeded violations in sloppy fixture
+        run: |
+          set +e
+          node skills/esco-design-system/scripts/audit-esco-ui.mjs evals/fixtures/sloppy-schedule-panel.tsx
+          CODE=$?
+          if [ "$CODE" -ne 1 ]; then
+            echo "Expected exit code 1 on sloppy fixture, got $CODE"
+            exit 1
+          fi
+          echo "Sloppy fixture detection OK (exit 1)"

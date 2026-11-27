@@ -1,0 +1,53 @@
+{
+  "skill_name": "esco-design-system",
+  "evals": [
+    {
+      "id": 1,
+      "name": "service-reports-register",
+      "prompt": "Build a Next.js App Router Service Reports register screen (`page.tsx` + client toolbar/table leaf components) for Esco Field Service using Tailwind CSS mapped to Esco tokens. Include: page header with entity scope ('All entities') and one primary action ('Create report'), toolbar with search trigger, 'Export all', table settings, refresh, and Register/Split view switch, fixed-layout Service Report table with sticky header, checkbox selection column + conditional bulk selection bar ('Export selected (n)'), pinned interactive Schedule Status cell, read-only status pills mapped via familyOf() (Confirmed, Closed, Awaiting parts, Cancelled, Pending), pagination footer ('Showing 1–25 of 312'), empty filtered state, and loading skeleton state.",
+      "expected_output": "Server Component page.tsx with client interactive leaves, Noto Sans / Esco token utilities only (0 raw Tailwind palette classes or hex), single filled primary button in header, fixed-layout table inside scrollable region, familyOf() status mapping, tabular-nums dates/counts, visible actions at rest, passes audit-esco-ui.mjs with 0 errors.",
+      "files": [],
+      "assertions": [
+        "audit-esco-ui.mjs exits 0 with 0 ERROR findings across all generated files",
+        "page.tsx does NOT have top-level \"use client\" (Server Component by default; client leaves separated)",
+        "Uses Esco semantic tokens / CSS variables exclusively (no raw hex colors or Tailwind bg-blue-*/text-gray-* classes)",
+        "Status colors map through a centralized familyOf() helper onto the 5 canonical families (issued, approved, revision, rejected, pending)",
+        "Page header contains strictly one filled primary button and uses 'All entities' as the entity scope default",
+        "Table uses table-layout: fixed / table-fixed inside role=\"region\" tabIndex={0}, sticky thead, scope=\"col\", aria-sort, and no eye/kebab button per row",
+        "Includes empty state with actionable recovery, fixed-size loading state, and pagination footer matching Esco order ('Showing ...')"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "cancel-schedule-confirmation-dialog",
+      "prompt": "Create a reusable Esco `CancelScheduleDialog` React component (TypeScript) for cancelling schedule `SCH-2431` (customer Helix Biomed, 3 work orders). Use the native `<dialog>` element with `showModal()`, focus capture/restore on close, Esco dialog header/body/footer anatomy, required 'Remarks' / cancellation reason textarea wired with `useId()` and `aria-describedby`, validation on submit that moves focus to the textarea and announces the error with `role=\"alert\"`, and destructive confirmation footer buttons. Include clean CSS or Esco Tailwind styling.",
+      "expected_output": "Native <dialog> + showModal() with activeElement capture & focus restoration, header with 30px danger icon tile + single concise title (no subtitle) + named Close IconButton, body stating 3 work orders return to Pending and action cannot be undone, required textarea with visible label above and error below via useId/aria-describedby, footer with secondary 'Keep schedule' and single solid-danger 'Cancel schedule', passes audit-esco-ui.mjs with 0 errors.",
+      "files": [],
+      "assertions": [
+        "audit-esco-ui.mjs exits 0 with 0 ERROR findings",
+        "Uses native <dialog> element with showModal() and captures/restores document.activeElement on close",
+        "Dialog header has icon tile (rejected/error tint), single concise heading without subtitle, and close button with aria-label=\"Close dialog\"",
+        "Body clearly states affected record (Helix Biomed, SCH-2431), consequence (3 work orders return to Pending), and irreversibility without exclamation spam",
+        "Textarea has visible <label htmlFor> above input, wired via useId() and aria-describedby to a role=\"alert\" error message, and focuses field on invalid submit",
+        "Footer places secondary exit action ('Keep schedule') before single confirmed destructive button ('Cancel schedule', solid-danger) — never two primary buttons"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "refactor-ai-slop-schedule-panel",
+      "prompt": "Refactor the attached `evals/fixtures/sloppy-schedule-panel.tsx` component to 100% Esco Design System compliance (preserve all business fields and interactive features — do not delete data!). Run the Esco auditor script afterward and ensure 0 errors and 0 warnings.",
+      "expected_output": "Refactored component preserving all business fields (customer, site, equipment, serial, contract, schedule time, engineer, status) with zero gradients, zero hardcoded hex/raw Tailwind palette classes, Noto Sans, single primary action, visible actions at rest, semantic <button type=\"button\">, Esco vocabulary ('Schedule detail', 'Cancel schedule', 'Update', plain error text), tabular-nums, and 0 errors + 0 warnings from audit-esco-ui.mjs.",
+      "files": [
+        "evals/fixtures/sloppy-schedule-panel.tsx"
+      ],
+      "assertions": [
+        "audit-esco-ui.mjs --strict exits 0 (0 ERROR and 0 WARN findings)",
+        "All original business fields (Customer, Site, Equipment, Serial, Contract, Engineer, Time, Status) remain reachable (Principle 4: Reorganize, never remove)",
+        "Status 'Awaiting parts' appears once via canonical StatusPill/familyOf() mapping to revision family (Principle 5: Show each fact once)",
+        "Eliminates gradient banner, emoji, shouting badges, nested cards, clickable <div>, hover-only action buttons, non-Esco Inter font, and rounded-full buttons",
+        "Replaces all retired/slop copy ('Job Detail' -> 'Schedule detail', 'Delete Schedule' -> 'Cancel schedule', 'Submit' -> verb+result, 'Error!! Something went wrong!' -> calm plain error)"
+      ]
+    }
+  ]
+}
+

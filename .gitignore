@@ -1,0 +1,17 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Dependencies & build artifacts
+node_modules/
+.next/
+dist/
+build/
+
+# Temporary eval run outputs
+eval-workspace/
+*.log
+

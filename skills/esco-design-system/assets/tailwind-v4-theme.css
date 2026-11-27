@@ -1,0 +1,137 @@
+/* ============================================================================
+ * Esco Design System — Tailwind CSS v4 Theme Mapping
+ * Usage in app/globals.css:
+ *   @import "tailwindcss";
+ *   @import "../styles/tokens.css";
+ *   @import "../styles/tailwind-v4-theme.css";
+ *
+ * Maps Tailwind utilities 1:1 to Esco CSS Custom Properties so components
+ * never reach for raw Tailwind palettes (bg-blue-600, text-slate-500, etc.).
+ * ============================================================================ */
+
+@theme inline {
+  /* Brand & Primary */
+  --color-primary: var(--primary);
+  --color-primary-700: var(--primary-700);
+  --color-primary-100: var(--primary-100);
+  --color-primary-75: var(--primary-75);
+  --color-primary-50: var(--primary-50);
+
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-navy-active: var(--navy-active);
+  --color-navy-hover: var(--navy-hover);
+  --color-navy-text: var(--navy-text);
+  --color-navy-muted: var(--navy-muted);
+  --color-navy-border: var(--navy-border);
+
+  /* Surfaces */
+  --color-surface: var(--bg);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-surface-2: var(--surface-2);
+  --color-row-hover: var(--row-hover);
+  --color-row-sel: var(--row-sel);
+  --color-row-sel-hover: var(--row-sel-hover);
+  --color-ink: var(--ink);
+  --color-scrim: var(--scrim);
+
+  /* Text (WCAG AA >= 4.5:1) */
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+
+  /* Non-text greys & borders */
+  --color-hairline: var(--hairline);
+  --color-icon-quiet: var(--icon-quiet);
+  --color-idle: var(--idle);
+  --color-border: var(--border);
+  --color-border-2: var(--border-2);
+  --color-border-input: var(--border-input);
+  --color-border-hover: var(--border-hover);
+  --color-border-dash: var(--border-dash);
+  --color-grid-line: var(--grid-line);
+
+  /* Five Canonical Status Families */
+  --color-issued-bg: var(--issued-bg);
+  --color-issued-fg: var(--issued-fg);
+  --color-approved-bg: var(--approved-bg);
+  --color-approved-fg: var(--approved-fg);
+  --color-revision-bg: var(--revision-bg);
+  --color-revision-fg: var(--revision-fg);
+  --color-rejected-bg: var(--rejected-bg);
+  --color-rejected-fg: var(--rejected-fg);
+  --color-pending-bg: var(--pending-bg);
+  --color-pending-fg: var(--pending-fg);
+
+  /* Semantic roles */
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-success-line: var(--success-line);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-line: var(--warning-line);
+  --color-error: var(--error);
+  --color-error-700: var(--error-700);
+  --color-error-bg: var(--error-bg);
+  --color-error-line: var(--error-line);
+  --color-error-ink: var(--error-ink);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-neutral: var(--neutral);
+  --color-neutral-bg: var(--neutral-bg);
+
+  /* Typography */
+  --font-sans: var(--font);
+  --font-mono: var(--font-mono);
+
+  --text-page: var(--fs-page);
+  --text-section: var(--fs-section);
+  --text-card: var(--fs-card);
+  --text-body: var(--fs-body);
+  --text-sub: var(--fs-sub);
+  --text-label: var(--fs-label);
+  --text-help: var(--fs-help);
+  --text-micro: var(--fs-micro);
+
+  /* Spacing & Control Heights */
+  --spacing-sp-1: var(--sp-1);
+  --spacing-sp-2: var(--sp-2);
+  --spacing-sp-3: var(--sp-3);
+  --spacing-sp-4: var(--sp-4);
+  --spacing-sp-5: var(--sp-5);
+  --spacing-sp-6: var(--sp-6);
+  --spacing-sp-7: var(--sp-7);
+  --spacing-gutter: var(--gutter);
+  --spacing-gutter-sm: var(--gutter-sm);
+
+  --spacing-ctrl-xs: var(--h-xs);
+  --spacing-ctrl-sm: var(--h-sm);
+  --spacing-ctrl-md: var(--h-md);
+  --spacing-ctrl-lg: var(--h-lg);
+  --spacing-ctrl-xl: var(--h-xl);
+  --spacing-navbar: var(--navbar-h);
+  --spacing-sidebar: var(--sidebar-w);
+  --spacing-sidebar-collapsed: var(--sidebar-w-collapsed);
+
+  /* Radii by Role */
+  --radius-tick: var(--radius-tick);
+  --radius-control: var(--radius-control);
+  --radius-field: var(--radius-field);
+  --radius-card: var(--radius-card);
+  --radius-pill: var(--radius-pill);
+
+  /* Elevation */
+  --shadow-esco-sm: var(--shadow-sm);
+  --shadow-esco: var(--shadow);
+  --shadow-esco-md: var(--shadow-md);
+  --shadow-esco-lg: var(--shadow-lg);
+
+  /* Breakpoints */
+  --breakpoint-phone: 640px;
+  --breakpoint-toolbar: 780px;
+  --breakpoint-tablet: 900px;
+  --breakpoint-desktop: 1180px;
+}
+

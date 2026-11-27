@@ -1,0 +1,225 @@
+/* ============================================================================
+ * Esco Design System — Web Design Tokens (Single Source of Truth)
+ * Source: https://designsystem-pearl.vercel.app/ (NPD-FSM/styles.css)
+ *
+ * Copy into styles/tokens.css and import once at the top of app/globals.css.
+ * Components reference semantic/component tokens only — never raw hex, px, or
+ * font names.
+ * ============================================================================ */
+
+:root {
+  /* ---- BRAND / PRIMARY (scarce: primary button, active nav/tab, link, focus) ---- */
+  --navy: #00467f;
+  --navy-2: #003559;
+  --navy-active: #146196;
+  --navy-hover: rgba(20, 97, 150, 0.5);
+  --navy-text: #ffffff;
+  --navy-muted: #bcbcbc;
+  --navy-border: #365c8e;
+
+  --primary: #00467f;
+  --primary-700: #003559;
+  --primary-100: #cfe0ef;
+  --primary-75: #e0eaf5;
+  --primary-50: #ebf0f7;
+
+  /* ---- SURFACES ---- */
+  --bg: #ffffff;
+  --muted: #f9fafb;
+  --muted-2: #eef1f4;
+  --surface-2: #fbfcfe;
+  --row-hover: #f0f3f7;
+  --row-sel: #e9f1f9;
+  --row-sel-hover: #dfeaf5;
+  --ink: #11202c;
+
+  /* ---- TEXT (all >= 4.5:1 WCAG AA on #ffffff) ---- */
+  --fg: #393939;     /* 11.5:1 — titles, main values */
+  --fg-2: #4d4d4f;   /*  8.4:1 — body, labels, control text, table cells */
+  --fg-3: #616161;   /*  6.2:1 — metadata, secondary lines, helper text */
+  --fg-4: #737373;   /*  4.7:1 — captions, null placeholders (AA text floor) */
+
+  /* ---- NON-TEXT GREYS (NEVER use for text) ---- */
+  --hairline: #c3c3c3;    /* dividers inside controls, bar tracks */
+  --icon-quiet: #949494;  /* 3.0:1 — decorative glyphs only (sort arrows, chevrons) */
+  --idle: #8a939c;        /* passive availability dots */
+
+  /* ---- BORDERS ---- */
+  --border: #e2e8f0;
+  --border-2: #eef1f4;
+  --border-input: #cbd2d9;
+  --border-hover: #c9d3dd;
+  --border-dash: #c6cfda;
+  --grid-line: #dfe6ef;
+
+  /* ---- RADIUS (five roles — never pill radius for buttons) ---- */
+  --radius-tick: 4px;     /* checkbox, micro badge */
+  --radius-control: 6px;  /* compact button, pager, menu item, statectl */
+  --radius-field: 8px;    /* input, select, textarea, standard button */
+  --radius-card: 10px;    /* every raised surface: card, panel, dialog, popover */
+  --radius-panel: 10px;   /* alias of --radius-card */
+  --radius-pill: 20px;    /* status pill, counter, chip ONLY */
+
+  /* ---- SPACING (4px grid, 8px rhythm) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 40px;
+  --gutter: 24px;
+  --gutter-sm: 16px;
+
+  /* ---- CONTROL HEIGHTS ---- */
+  --h-xs: 28px;  /* in-cell control, micro button */
+  --h-sm: 32px;  /* compact button, pager, compact select, dialog close */
+  --h-md: 36px;  /* toolbar control, segmented control, icon button */
+  --h-lg: 40px;  /* DEFAULT: input, select, textarea row, button */
+  --h-xl: 44px;  /* tab bar, large choice, touch target (<640px) */
+
+  /* ---- STATUS GEOMETRY ---- */
+  --pill-h: 22px;
+  --pill-fs: 11.5px;
+  --flag-h: 20px;
+  --flag-fs: 11px;
+  --statectl-h: 28px;
+  --statectl-fs: 11.5px;
+
+  /* ---- TYPE SCALE (Noto Sans, weights 400 / 500 / 600) ---- */
+  --fs-page: 19px;
+  --fs-section: 16px;
+  --fs-card: 14px;
+  --fs-body: 13.5px;
+  --fs-sub: 12.5px;
+  --fs-label: 12px;
+  --fs-help: 11.5px;
+  --fs-micro: 11px;
+  --font: var(--font-noto), "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---- ELEVATION & SCRIM ---- */
+  --shadow-sm: 0 1px 2px rgba(16, 32, 44, 0.04);
+  --shadow: 0 1px 3px rgba(16, 32, 44, 0.08), 0 1px 2px rgba(16, 32, 44, 0.04);
+  --shadow-md: 0 6px 20px rgba(16, 32, 44, 0.08);
+  --shadow-lg: 0 14px 40px rgba(16, 32, 44, 0.16);
+  --scrim: rgba(17, 32, 44, 0.42);
+
+  /* ---- FOCUS & MOTION ---- */
+  --focus-ring: 2px solid var(--primary);
+  --focus-offset: 2px;
+  --motion-duration: 320ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- FIVE CANONICAL STATUS FAMILIES ---- */
+  --issued-bg: #e6f0fa;
+  --issued-fg: #0a5187;
+  --approved-bg: #e7f6ed;
+  --approved-fg: #15803d;
+  --revision-bg: #fdf2e1;
+  --revision-fg: #b45309;
+  --rejected-bg: #fdeaea;
+  --rejected-fg: #c2362f;
+  --pending-bg: #eef1f5;
+  --pending-fg: #4a5b69;
+
+  /* ---- SEMANTIC ALIASES & LINES ---- */
+  --open-bg: #e7f6ed;
+  --open-fg: #15803d;
+  --event-bg: #fdeff2;
+  --event-fg: #c2362f;
+  --tentative-border: #b98900;
+  --decon: #6d28d9;
+
+  --success: #15803d;
+  --success-bg: #e7f6ed;
+  --success-line: #b5e0c4;
+  --success-ink: #126029;
+
+  --warning: #b45309;
+  --warning-bg: #fdf2e1;
+  --warning-line: #f0dcb4;
+  --warning-ink: #8a4208;
+
+  --error: #c2362f;
+  --error-700: #a92c26;
+  --error-bg: #fdeaea;
+  --error-line: #f0c8c5;
+  --error-ink: #a02821;
+
+  --info: #146196;
+  --info-bg: #e6f0fa;
+
+  --neutral: #4a5b69;
+  --neutral-bg: #eef1f5;
+
+  /* ---- SCORE BANDS & NPS ---- */
+  --band-great: #bfe6cd;
+  --band-good: #d9ecdf;
+  --band-fair: #fbe6c4;
+  --band-poor: #f7cfcc;
+  --nps-p: #7cc79a;
+  --nps-s: #d7dee6;
+  --nps-d: #e79b95;
+
+  /* ---- SHELL GEOMETRY ---- */
+  --navbar-h: 64px;
+  --sidebar-w: 240px;
+  --sidebar-w-collapsed: 72px;
+}
+
+/* ---- BASE ACCESSIBILITY & MOTION CONTRACT ---- */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-family: var(--font);
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.ic {
+  stroke: currentColor;
+  stroke-width: 1.9;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Text inputs draw an inset 2px brand ring on pointer and keyboard focus */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+select:focus,
+textarea:focus,
+[contenteditable="true"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+

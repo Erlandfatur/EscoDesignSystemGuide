@@ -1,0 +1,119 @@
+# Esco Design System — AI Agent Skill
+
+Official multi-agent engineering skill for building Esco Lifesciences web applications (**React 19, Next.js App Router, TypeScript, CSS Custom Properties, and Tailwind CSS v3/v4**) grounded verbatim in [Esco Design System](https://designsystem-pearl.vercel.app/).
+
+Built to stop AI UI slop and enforce Esco's **quiet operational clarity** across Antigravity, Claude Code, Cursor, Trae, Codex, and any tool supporting the open `SKILL.md` standard.
+
+## What's Inside
+
+```text
+skills/esco-design-system/
+├── SKILL.md                    # Lean cognitive kernel (<200 lines) loaded on trigger
+├── references/
+│   ├── anti-slop-playbook.md   # Visual, structural, code & Esco copy anti-slop guide
+│   ├── foundations/            # Tokens, color/status, typography/content, layout/responsive, states/motion/a11y/icons
+│   ├── platforms/              # Web React 19 + Next.js App Router architecture & 9-check PR gate
+│   ├── components/             # All 26 Web components (Usage, Style tokens, HTML/React API, A11y)
+│   └── patterns/               # Upstream tracking for upcoming /patterns/* pages
+├── assets/                     # Drop-in SSOT files (tokens.css, Tailwind v4/v3 themes, tokens.ts, breakpoints.ts, PR template)
+└── scripts/
+    ├── audit-esco-ui.mjs       # Zero-dependency CLI scanner (14 compliance & anti-slop rules)
+    └── sync-docs-check.mjs     # Detects new tokens or newly published pages on designsystem-pearl.vercel.app
+```
+
+---
+
+## Install for Your AI Coding Tool
+
+### Option 1 — Cross-Agent CLI (`npx skills`)
+Works with Antigravity, Claude Code, Cursor, Codex, Trae, and other Agent Skills clients:
+
+```bash
+npx skills add <org-or-repo-url> --skill esco-design-system
+```
+
+### Option 2 — Per-Repository Install (Recommended for Team Projects)
+Copy `skills/esco-design-system/` directly into your Esco web repo so every developer and agent picks it up automatically from Git:
+
+- **Antigravity / Codex / Trae (`.agents/skills/`)**:
+  ```bash
+  # macOS / Linux
+  mkdir -p .agents/skills && cp -R path/to/EscoDesignSytemSkill/skills/esco-design-system .agents/skills/
+
+  # Windows (PowerShell)
+  New-Item -ItemType Directory -Force -Path .agents\skills | Out-Null
+  Copy-Item -Recurse path\to\EscoDesignSytemSkill\skills\esco-design-system .agents\skills\
+  ```
+
+- **Claude Code (`.claude/skills/`)**:
+  ```bash
+  # macOS / Linux
+  mkdir -p .claude/skills && cp -R path/to/EscoDesignSytemSkill/skills/esco-design-system .claude/skills/
+
+  # Windows (PowerShell)
+  New-Item -ItemType Directory -Force -Path .claude\skills | Out-Null
+  Copy-Item -Recurse path\to\EscoDesignSytemSkill\skills\esco-design-system .claude\skills\
+  ```
+
+### Option 3 — Global Machine-Local Install
+- **Antigravity**: Copy `skills/esco-design-system/` into `~/.gemini/config/skills/esco-design-system`
+- **Claude Code**: Copy `skills/esco-design-system/` into `~/.claude/skills/esco-design-system`
+
+---
+
+## Project Starter Setup (Web React / Next.js)
+
+Copy the relevant starter files from `skills/esco-design-system/assets/` into your web repo:
+
+1. **Always required**:
+   - `assets/tokens.css` -> `styles/tokens.css` (imported at top of `app/globals.css`)
+   - `assets/tokens.ts` -> `lib/tokens.ts` (typed mirror for charts/canvas + `familyOf()` status mapper)
+   - `assets/breakpoints.ts` -> `lib/breakpoints.ts` (`1180`, `900`, `780`, `640`)
+   - `assets/PULL_REQUEST_TEMPLATE.md` -> `.github/PULL_REQUEST_TEMPLATE.md`
+2. **If using Tailwind CSS v4**:
+   - Copy `assets/tailwind-v4-theme.css` -> `styles/tailwind-v4-theme.css` and import after `tokens.css` in `app/globals.css`.
+3. **If using Tailwind CSS v3**:
+   - Copy `assets/tailwind-v3-preset.ts` -> `styles/tailwind-v3-preset.ts` and register in `tailwind.config.ts` via `presets: [escoPreset]`.
+
+---
+
+## Deterministic UI Auditor (`audit-esco-ui.mjs`)
+
+Agents using this skill are required to run the auditor before declaring UI work complete. You can also run it locally or in CI (zero npm dependencies, Node 18+):
+
+```bash
+# Scan src/ or specific changed files
+node skills/esco-design-system/scripts/audit-esco-ui.mjs src/
+
+# Strict mode (fail on WARN as well as ERROR)
+node skills/esco-design-system/scripts/audit-esco-ui.mjs src/ --strict
+
+# Machine-readable JSON output for CI
+node skills/esco-design-system/scripts/audit-esco-ui.mjs src/ --json
+```
+
+If a rule needs a deliberate, reversible exception (Rule 10 of the Esco contract), document it directly on or above the line with `// esco-exception: <reason>` (or `/* esco-exception: <reason> */`).
+
+---
+
+## Tracking Upstream Design System Updates
+
+When the Esco Design System site publishes new tokens, components, or the 11 upcoming `/patterns/*` guides, detect drift with:
+
+```bash
+node skills/esco-design-system/scripts/sync-docs-check.mjs
+```
+
+After updating the references/assets to match upstream, refresh the baseline manifest:
+
+```bash
+node skills/esco-design-system/scripts/sync-docs-check.mjs --write-manifest
+```
+
+---
+
+## Roadmap
+
+- **V1 (Current)**: Web React 19 / Next.js App Router — all 13 live Foundations, 26 Components, dual CSS + Tailwind v3/v4 assets, 14-rule static auditor, upstream sync checker, and compliance evals.
+- **Next**: Package as an installable multi-agent Plugin bundle; expand to Flutter & iOS SwiftUI platform modules; sync `/patterns/*` once published upstream.
+
