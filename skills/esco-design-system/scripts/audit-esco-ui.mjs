@@ -4,16 +4,23 @@
  * Zero dependencies. Runs on Node.js 18+ (Windows / macOS / Linux).
  *
  * Usage:
- *   node audit-esco-ui.mjs [paths...] [--json] [--strict]
+ *   node audit-esco-ui.mjs [paths...] [--changed] [--base <git-ref>] [--json] [--strict]
+ *
+ * Flags:
+ *   --changed          Scan only modified, staged, and untracked UI files in Git
+ *   --base <git-ref>   With --changed, also include commits since <git-ref> (e.g. origin/main)
+ *   --strict           Fail (exit 1) on WARN findings as well as ERROR findings
+ *   --json             Emit machine-readable JSON output
  *
  * Exit codes:
  *   0  No ERROR findings (and no WARN findings when --strict is set)
  *   1  One or more blocking findings detected
- *   2  Invalid CLI usage or path not found
+ *   2  Invalid CLI usage, path not found, or Git error
  */
 
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const DEFAULT_SKIP_DIRS = new Set([
   "node_modules",
@@ -94,12 +101,22 @@ const COPY_SLOP_PATTERNS = [
 const JSX_ATTRS = `(?:[^>"'{]|"[^"]*"|'[^']*'|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*`;
 
 function parseArgs(argv) {
-  const opts = { targets: [], json: false, strict: false, help: false };
+  const opts = { targets: [], changed: false, base: null, json: false, strict: false, help: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--json") opts.json = true;
     else if (a === "--strict") opts.strict = true;
-    else if (a === "--help" || a === "-h") opts.help = true;
+    else if (a === "--changed") opts.changed = true;
+    else if (a === "--base") {
+      const val = argv[i + 1];
+      if (!val || val.startsWith("-")) {
+        console.error("--base requires a Git ref (e.g. --base origin/main)");
+        process.exit(2);
+      }
+      opts.base = val;
+      opts.changed = true;
+      i++;
+    } else if (a === "--help" || a === "-h") opts.help = true;
     else if (a.startsWith("-")) {
       console.error(`Unknown flag: ${a}`);
       process.exit(2);
@@ -107,8 +124,94 @@ function parseArgs(argv) {
       opts.targets.push(a);
     }
   }
-  if (opts.targets.length === 0) opts.targets.push(".");
+  if (!opts.changed && opts.targets.length === 0) opts.targets.push(".");
   return opts;
+}
+
+function isInSkippedDir(relPath) {
+  const parts = relPath.split(/[\\/]/);
+  return parts.some((p) => DEFAULT_SKIP_DIRS.has(p));
+}
+
+function collectChangedGitFiles(baseRef, scopeTargets) {
+  let repoRoot;
+  try {
+    repoRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).trim();
+  } catch {
+    console.error("--changed must be run inside a Git repository.");
+    process.exit(2);
+  }
+
+  const candidateRelPaths = new Set();
+
+  // 1. Working tree + staged + untracked files
+  try {
+    const statusOut = execFileSync("git", ["status", "--porcelain", "-uall"], {
+      cwd: repoRoot,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    for (const line of statusOut.split(/\r?\n/)) {
+      if (!line || line.length < 4) continue;
+      const xy = line.slice(0, 2);
+      if (xy.includes("D")) continue; // skip deleted files
+      let filePart = line.slice(3).trim();
+      // Handle renames: "old/path -> new/path"
+      const arrowIdx = filePart.indexOf(" -> ");
+      if (arrowIdx !== -1) filePart = filePart.slice(arrowIdx + 4);
+      // Strip surrounding quotes if Git quoted paths with spaces
+      if (filePart.startsWith('"') && filePart.endsWith('"')) {
+        filePart = filePart.slice(1, -1);
+      }
+      if (filePart) candidateRelPaths.add(filePart);
+    }
+  } catch (err) {
+    console.error(`Failed to read git status: ${err.message}`);
+    process.exit(2);
+  }
+
+  // 2. Optional committed branch diff against --base <ref>
+  if (baseRef) {
+    try {
+      const diffOut = execFileSync(
+        "git",
+        ["diff", "--name-only", "--diff-filter=ACMR", `${baseRef}...HEAD`],
+        {
+          cwd: repoRoot,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+        }
+      );
+      for (const line of diffOut.split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (trimmed) candidateRelPaths.add(trimmed);
+      }
+    } catch (err) {
+      console.error(`Failed to diff against --base ${baseRef}: ${err.message}`);
+      process.exit(2);
+    }
+  }
+
+  const scopeAbs = scopeTargets.map((t) => path.resolve(t));
+  const files = [];
+
+  for (const rel of candidateRelPaths) {
+    if (isInSkippedDir(rel)) continue;
+    const abs = path.resolve(repoRoot, rel);
+    if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) continue;
+    if (!SUPPORTED_EXTS.has(path.extname(abs).toLowerCase())) continue;
+
+    if (scopeAbs.length > 0) {
+      const withinScope = scopeAbs.some((s) => abs === s || abs.startsWith(s + path.sep));
+      if (!withinScope) continue;
+    }
+    files.push(abs);
+  }
+
+  return files.sort();
 }
 
 function collectFiles(targets) {
@@ -464,11 +567,13 @@ function auditFile(filePath) {
 function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
-    console.log("Usage: node audit-esco-ui.mjs [paths...] [--json] [--strict]");
+    console.log("Usage: node audit-esco-ui.mjs [paths...] [--changed] [--base <git-ref>] [--json] [--strict]");
     process.exit(0);
   }
 
-  const files = collectFiles(opts.targets);
+  const files = opts.changed
+    ? collectChangedGitFiles(opts.base, opts.targets)
+    : collectFiles(opts.targets);
   const allFindings = [];
   let totalSuppressed = 0;
 

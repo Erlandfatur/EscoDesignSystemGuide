@@ -35,6 +35,9 @@ jobs:
       - name: Verify auditor passes on starter assets (--strict)
         run: node skills/esco-design-system/scripts/audit-esco-ui.mjs skills/esco-design-system/assets --strict
 
+      - name: Verify auditor --changed mode runs cleanly
+        run: node skills/esco-design-system/scripts/audit-esco-ui.mjs --changed
+
       - name: Verify auditor catches seeded violations in sloppy fixture
         run: |
           set +e
@@ -45,3 +48,4 @@ jobs:
             exit 1
           fi
           echo "Sloppy fixture detection OK (exit 1)"
+

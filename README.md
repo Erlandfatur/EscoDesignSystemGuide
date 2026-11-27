@@ -85,8 +85,14 @@ Agents using this skill are required to run the auditor before declaring UI work
 # Scan src/ or specific changed files
 node skills/esco-design-system/scripts/audit-esco-ui.mjs src/
 
+# Scan only Git-modified / staged / untracked UI files (ideal for legacy repos)
+node skills/esco-design-system/scripts/audit-esco-ui.mjs --changed
+
+# In PR CI: scan all UI files changed since origin/main
+node skills/esco-design-system/scripts/audit-esco-ui.mjs --changed --base origin/main
+
 # Strict mode (fail on WARN as well as ERROR)
-node skills/esco-design-system/scripts/audit-esco-ui.mjs src/ --strict
+node skills/esco-design-system/scripts/audit-esco-ui.mjs --changed --strict
 
 # Machine-readable JSON output for CI
 node skills/esco-design-system/scripts/audit-esco-ui.mjs src/ --json

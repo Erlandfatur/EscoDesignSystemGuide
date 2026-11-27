@@ -20,3 +20,4 @@ jobs:
 
       - name: Check designsystem-pearl.vercel.app for new tokens or pages
         run: node skills/esco-design-system/scripts/sync-docs-check.mjs
+

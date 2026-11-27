@@ -152,7 +152,11 @@ Before declaring ANY Esco UI task complete, execute all three checks:
 Run the bundled zero-dependency scanner against every UI file you created or modified:
 
 ```bash
+# Audit explicit paths you created or modified
 node <skill-dir>/scripts/audit-esco-ui.mjs <path-to-changed-files-or-dir>
+
+# Or audit only Git-changed UI files (ideal for legacy repos migrating incrementally)
+node <skill-dir>/scripts/audit-esco-ui.mjs --changed
 ```
 
 - **Zero `ERROR` findings required** to proceed (exit code `0`).
