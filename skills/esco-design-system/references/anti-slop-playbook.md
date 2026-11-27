@@ -31,6 +31,9 @@ AI coding agents default to generic SaaS aesthetics ("AI UI slop") and robotic m
 | **Stacking unrelated subtext in table cells** | Destroys vertical column scanning. | One principal value per cell. Put secondary details on the detail view. |
 | **Nested overlays** (modal opening another modal, popover inside popover) | Disorienting focus traps. | Replace content in place as a child view with a visible Back control, or expand inline. |
 | **Read-only status styled like a dropdown** | Misleads users into clicking non-interactive pills. | Read-only status = `.pill` (`22px`, `20px` radius, no chevron). Clickable status = `<button className="statectl" aria-haspopup="menu">` (`28px`, `6px` radius, trailing chevron). |
+| **Destructive "cleanup" redesign (UX regression)** | Breaks working features, deletes filters/fields/shortcuts, or resets selection/URL state while solving a new UI request. | Run the 5-point Existing-Value Inventory first (`references/foundations/ux-hierarchy-and-non-regression.md`). Solve the new problem non-regressively — preserve every working capability and interaction model. |
+| **Click-tax inflation** | Turns a fast 1-click workflow into a multi-step modal or adds confirmations to safe, reversible actions. | Keep frequent actions direct and 1-click; reserve confirmation dialogs strictly for destructive/irreversible actions. |
+| **Flat visual hierarchy** | Uses uniform `16px` gaps everywhere or makes field labels larger/darker than data values, forcing slow reading. | Enforce >= 2x proximity ratio (`4–8px` inner vs `24px` section gap) and pair `--fg` values ahead of quieter `--fg-3`/`--fg-4` labels and metadata. |
 
 ---
 

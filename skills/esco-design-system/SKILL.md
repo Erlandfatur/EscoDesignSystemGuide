@@ -52,6 +52,27 @@ A pull request that violates any of these is rejected:
 
 ---
 
+## UX Excellence, Visual Hierarchy & Non-Regression
+
+Token compliance alone is not good UX. Every change must pass both **Non-Regression** and **3-Second Visual Hierarchy**:
+
+### Non-Regression UX (Preserve Existing Value)
+- **Solve the new problem without breaking or degrading working functionality.** Before editing an existing screen, inventory its current **business fields, actions, filters/sorts, URL/prop contracts, keyboard paths, and edge states** (loading, empty, error, disabled).
+- **Preserve muscle memory & task efficiency**: Never silently remove working controls/fields to "make it cleaner", break selection/pagination persistence, alter an existing interaction model without explicit approval, or add unnecessary clicks/modals to fast 1-click workflows.
+- **Prefer surgical, additive improvements**: Reorganize via grouping, spacing, hierarchy, and progressive disclosure while keeping existing working behavior 100% intact.
+
+### Visual Hierarchy (The 3-Second Scan Test)
+Operators must identify **where they are, the primary value, the status, and the next action** within 3 seconds using Esco's 5 ordered levers:
+1. **Scan order**: Page identity top-left (`--fs-page`), scope + single primary CTA top-right, status & primary values first, secondary metadata & disclosures below.
+2. **Proximity contrast (>= 2x ratio)**: Never use uniform spacing everywhere — keep outer section gaps (`--sp-5` 24px) at least 2x–3x larger than inner related gaps (`--sp-1`/`--sp-2` 4–8px).
+3. **Type + ink contrast**: Primary values lead in `--fg` (`#393939`) with stronger weight/size; labels and metadata step down cleanly to `--fg-2`/`--fg-3` (`#4D4D4F`/`#616161`) and `--fg-4` for nulls. On read-only detail views, values must read stronger than their labels.
+4. **Surface restraint**: Maximum 2 elevation planes at once; separate sections with whitespace + 1px `--border` hairlines before reaching for cards.
+5. **Single focal point**: One filled `#00467F` action and one status pill per record — quiet neutral surroundings prevent visual competition.
+
+Full guide: `references/foundations/ux-hierarchy-and-non-regression.md`.
+
+---
+
 ## Anti-Slop Intercept Table
 
 Catch default LLM habits before writing a single line of code (full catalog: `references/anti-slop-playbook.md`):
@@ -69,6 +90,8 @@ Catch default LLM habits before writing a single line of code (full catalog: `re
 | Blue fill on hover (`hover:bg-blue-50`) or thick blue card border for selected | Hover = quiet gray (`--muted`, `--row-hover`); selected = soft fill (`--row-sel`, `--primary-50`) + check/text cue |
 | Emoji icons, filled icon sets, or mixed icon libraries | Lucide outline ONLY (`stroke-width: 1.9`, round caps/joins, `14px` buttons, `16px` web default) |
 | Runtime CSS-in-JS (`styled-components`, `@emotion/*`) or `"use client"` on `page.tsx` | CSS Custom Properties (`styles/tokens.css`) or Tailwind mapped to `var(--*)`; Server Components by default, `"use client"` on interactive leaves only |
+| Redesign that drops existing fields/filters/shortcuts or adds click-tax modals | **Non-Regression UX**: preserve every working field, action, state, and interaction model; solve the new problem without breaking existing value |
+| Flat visual hierarchy (uniform 16px gaps everywhere, metadata darker than primary values) | **>= 2x proximity ratio** (`4–8px` inner vs `24px` section gap), primary answer in `--fg` ahead of `--fg-3`/`--fg-4` metadata, 1 focal CTA |
 | Copy slop: `"Submit"`, `"Job detail"`, `"Edit"` (report), `"Delete schedule"`, `"Invalid input detected"`, `"Error!! Something went wrong!"` | `"Save schedule"`, `"Schedule detail"`, `"Update"`, `"Cancel schedule"`, plain actionable error (`"The report didn't save. Try again."`) |
 
 ---
@@ -127,6 +150,7 @@ Full table in `references/foundations/tokens.md` and `assets/tokens.css`.
 Do **not** guess component classes, measurements, ARIA wiring, or token names from memory. Before writing or refactoring UI, read ONLY the relevant reference file(s) below:
 
 - **Project setup, App Router boundaries, `next/font`, Service Report register, Perf, 9-item Web checklist**: `references/platforms/web-react-nextjs.md`
+- **UX craftsmanship, 3-second visual hierarchy & Non-Regression UX protocol**: `references/foundations/ux-hierarchy-and-non-regression.md`
 - **All design tokens (complete Web table)**: `references/foundations/tokens.md`
 - **Color ratio, WCAG contrast floors, 5 status families**: `references/foundations/color-and-status.md`
 - **Noto Sans scale, voice & tone, retired vocabulary, message & date formats**: `references/foundations/typography-and-content.md`
@@ -164,6 +188,8 @@ node <skill-dir>/scripts/audit-esco-ui.mjs --changed
 
 ### 2. Pass the 7-Principle + Web PR Self-Check
 Verify every item honestly:
+- [ ] **Non-regression verified**: every pre-existing field, action, filter, keyboard path, and handled edge state remains intact (zero accidental removal or added click-tax).
+- [ ] **3-second visual hierarchy verified**: primary answer (`--fg`) reads clearly ahead of metadata (`--fg-3`/`--fg-4`), section gaps >= 2x inner gaps, one focal point per region.
 - [ ] Calmest version that works (no gradients, shouting badges, or decorative loops).
 - [ ] Every navy element is actionable or marks active location; **exactly one** filled primary button per action region.
 - [ ] Whitespace + 1px hairlines used for sections; cards only for repeatable/selectable records.

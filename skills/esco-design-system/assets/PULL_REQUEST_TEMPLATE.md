@@ -1,5 +1,7 @@
 ## Design system
 
+- [ ] Non-regression UX verified: existing fields, actions, filters, edge states, and working workflows remain intact (no lost value or added click-tax)
+- [ ] Visual hierarchy verified: primary values (`--fg`) lead clearly over labels/metadata (`--fg-3`/`--fg-4`), >= 2x section-vs-inner spacing contrast, 3-second scan clarity
 - [ ] Shared `components/ui/` primitives reused; no module-prefixed duplicate of an existing component
 - [ ] Tokens only (`styles/tokens.css` or Esco-mapped Tailwind theme; zero raw hex, magic px, or non-Noto font names in components)
 - [ ] One filled primary action (`#00467F`) per action region (page header, dialog footer, form step)

@@ -6,6 +6,7 @@
 - Esco Design System rules override default LLM aesthetics, generic Tailwind palettes (`bg-blue-*`, `text-slate-*`), and generic UI skills.
 - Tokens live in `styles/tokens.css` (and `lib/tokens.ts` for JS-only charts/canvas). Never hardcode hex colors, non-Noto fonts, or magic px values inside components.
 - Reuse shared primitives from `components/ui/` — module folders only compose.
+- **Non-Regression UX & Visual Hierarchy**: When improving or extending existing UI, preserve all working fields, actions, filters, states, and interaction models (never break existing value or add click-tax). Maintain clear 3-second visual hierarchy (primary answer in `--fg`, >= 2x section-vs-inner spacing contrast, one focal primary action per region).
 - Before declaring any UI task complete, run the deterministic auditor on changed files and resolve every `ERROR`:
   ```bash
   node .agents/skills/esco-design-system/scripts/audit-esco-ui.mjs --changed

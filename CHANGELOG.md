@@ -2,6 +2,12 @@
 
 All notable changes to the Esco Design System AI Skill repository are documented here.
 
+## [1.2.0] - 2026-11-27
+
+### Added
+- **UX Craftsmanship, Visual Hierarchy & Non-Regression Foundation (`references/foundations/ux-hierarchy-and-non-regression.md`)**: Codifies the 5-Point Existing-Value Inventory (preserving fields, actions, interaction models, edge states, and zero click-tax when iterating on existing screens), the 3-Second Scan Test, Esco's 5 Visual Hierarchy levers (>= 2x proximity ratio, type + `--fg`..`--fg-4` ink pairing, max 2 elevation planes, single focal point), and operational UX ergonomics.
+- **Kernel & Playbook Integration**: Embedded Non-Regression UX and Visual Hierarchy mandates directly into `SKILL.md` (kernel + Anti-Slop Intercept table + Pre-Ship Verification Gate), `references/anti-slop-playbook.md`, `assets/AGENTS_SNIPPET.md`, and `assets/PULL_REQUEST_TEMPLATE.md`.
+
 ## [1.1.0] - 2026-11-27
 
 ### Added

@@ -11,7 +11,7 @@ skills/esco-design-system/
 ├── SKILL.md                    # Lean cognitive kernel (<200 lines) loaded on trigger
 ├── references/
 │   ├── anti-slop-playbook.md   # Visual, structural, code & Esco copy anti-slop guide
-│   ├── foundations/            # Tokens, color/status, typography/content, layout/responsive, states/motion/a11y/icons
+│   ├── foundations/            # Tokens, color/status, typography/content, layout/responsive, states/motion/a11y/icons, UX hierarchy & non-regression
 │   ├── platforms/              # Web React 19 + Next.js App Router architecture & 9-check PR gate
 │   ├── components/             # All 26 Web components (Usage, Style tokens, HTML/React API, A11y)
 │   └── patterns/               # Upstream tracking for upcoming /patterns/* pages
