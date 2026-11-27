@@ -29,7 +29,7 @@ skills/esco-design-system/
 Works with Antigravity, Claude Code, Cursor, Codex, Trae, and other Agent Skills clients:
 
 ```bash
-npx skills add <org-or-repo-url> --skill esco-design-system
+npx skills add Erlandfatur/EscoDesignSystemGuide --skill esco-design-system
 ```
 
 ### Option 2 — Per-Repository Install (Recommended for Team Projects)
@@ -38,21 +38,21 @@ Copy `skills/esco-design-system/` directly into your Esco web repo so every deve
 - **Antigravity / Codex / Trae (`.agents/skills/`)**:
   ```bash
   # macOS / Linux
-  mkdir -p .agents/skills && cp -R path/to/EscoDesignSytemSkill/skills/esco-design-system .agents/skills/
+  mkdir -p .agents/skills && cp -R path/to/EscoDesignSystemGuide/skills/esco-design-system .agents/skills/
 
   # Windows (PowerShell)
   New-Item -ItemType Directory -Force -Path .agents\skills | Out-Null
-  Copy-Item -Recurse path\to\EscoDesignSytemSkill\skills\esco-design-system .agents\skills\
+  Copy-Item -Recurse path\to\EscoDesignSystemGuide\skills\esco-design-system .agents\skills\
   ```
 
 - **Claude Code (`.claude/skills/`)**:
   ```bash
   # macOS / Linux
-  mkdir -p .claude/skills && cp -R path/to/EscoDesignSytemSkill/skills/esco-design-system .claude/skills/
+  mkdir -p .claude/skills && cp -R path/to/EscoDesignSystemGuide/skills/esco-design-system .claude/skills/
 
   # Windows (PowerShell)
   New-Item -ItemType Directory -Force -Path .claude\skills | Out-Null
-  Copy-Item -Recurse path\to\EscoDesignSytemSkill\skills\esco-design-system .claude\skills\
+  Copy-Item -Recurse path\to\EscoDesignSystemGuide\skills\esco-design-system .claude\skills\
   ```
 
 ### Option 3 — Global Machine-Local Install
