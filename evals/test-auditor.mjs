@@ -337,3 +337,4 @@ try {
 
 console.log(`\nResults: ${passedTests} passed, ${failedTests} failed.`);
 process.exit(failedTests === 0 ? 0 : 1);
+
