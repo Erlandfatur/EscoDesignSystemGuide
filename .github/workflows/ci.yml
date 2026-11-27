@@ -35,6 +35,9 @@ jobs:
       - name: Verify auditor passes on starter assets (--strict)
         run: node skills/esco-design-system/scripts/audit-esco-ui.mjs skills/esco-design-system/assets --strict
 
+      - name: Run full auditor and bootstrapper regression suite
+        run: node evals/test-auditor.mjs
+
       - name: Verify auditor --changed mode runs cleanly
         run: node skills/esco-design-system/scripts/audit-esco-ui.mjs --changed
 

@@ -2,6 +2,15 @@
 
 All notable changes to the Esco Design System AI Skill repository are documented here.
 
+## [1.1.0] - 2026-11-27
+
+### Added
+- **Golden Starter UI Primitives (`skills/esco-design-system/assets/components/`)**: Production-ready, zero-`any` `Button.tsx` (`Button` + `IconButton`), `Field.tsx` (`TextField` + `TextAreaField`), `StatusPill.tsx` (`StatusPill` + `StateControl`), `Dialog.tsx` (native `<dialog>` + `showModal()` + focus restore), and `esco-ui.css` — all passing `audit-esco-ui.mjs --strict`.
+- **1-Command Web Bootstrapper (`scripts/init-esco-web.mjs`)**: Auto-detects `src/` and Tailwind v4 / v3 / plain CSS, supports `--all`, `--with-components`, `--with-pr-template`, `--dry-run`, and safe skip-existing defaults.
+- **Auditor Upgrades (`scripts/audit-esco-ui.mjs`)**: Added `--changed` & `--base <ref>` Git diff modes, `ESCO-A11Y-005` (catches non-native `<div role="dialog">`), and `ESCO-PRI-001` (catches multiple filled primary buttons in the same action region).
+- **Anti-Under-Trigger Snippet (`assets/AGENTS_SNIPPET.md`)**: Drop-in rule block for project `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` files.
+- **Automated Regression Suite (`evals/test-auditor.mjs`)**: 18 end-to-end assertions verifying all 16 auditor rules, inline `esco-exception:` suppression, `--changed` Git diff mode, golden starter assets, and `init-esco-web.mjs` bootstrap behavior — wired into GitHub Actions CI.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

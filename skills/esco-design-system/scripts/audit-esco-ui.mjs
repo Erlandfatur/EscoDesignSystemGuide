@@ -403,6 +403,76 @@ function auditFile(filePath) {
       }
     }
 
+    // ESCO-A11Y-005: Custom non-native modal container (role="dialog") instead of native <dialog>
+    const nonNativeDialogRe = new RegExp(`<(?!dialog\\b)(?:div|section|aside)\\b(${JSX_ATTRS})>`, "gs");
+    for (const m of contentNoComments.matchAll(nonNativeDialogRe)) {
+      const attrs = m[1] || "";
+      if (/\brole\s*=\s*["'](?:dialog|alertdialog)["']/.test(attrs)) {
+        add(
+          "ESCO-A11Y-005",
+          "WARN",
+          indexToLine(contentNoComments, m.index),
+          'Non-native modal container (role="dialog") — use the native <dialog> element with showModal() for built-in inert backdrop and Escape handling.'
+        );
+      }
+    }
+
+    // ESCO-PRI-001: Multiple filled primary buttons in the same action region (Principle 7)
+    const primaryBtnMatches = [];
+    const primaryBtnRe = new RegExp(`<(?:button|Button)\\b(${JSX_ATTRS})>`, "gs");
+    for (const m of contentNoComments.matchAll(primaryBtnRe)) {
+      const attrs = m[1] || "";
+      const isFilledPrimary =
+        /\bbtn-primary\b/.test(attrs) || /\bvariant\s*=\s*["']primary["']/.test(attrs);
+      if (isFilledPrimary) {
+        primaryBtnMatches.push({
+          index: m.index,
+          line: indexToLine(contentNoComments, m.index),
+        });
+      }
+    }
+    const flaggedPrimaryLines = new Set();
+    // Pairwise proximity check (<= 15 lines in same JSX action group)
+    for (let i = 1; i < primaryBtnMatches.length; i++) {
+      const prev = primaryBtnMatches[i - 1];
+      const curr = primaryBtnMatches[i];
+      if (curr.line - prev.line <= 15 && !flaggedPrimaryLines.has(curr.line)) {
+        flaggedPrimaryLines.add(curr.line);
+        add(
+          "ESCO-PRI-001",
+          "WARN",
+          curr.line,
+          `Multiple filled primary buttons detected in the same action region (lines ${prev.line} and ${curr.line}) — Principle 7 allows strictly one filled primary per page header, dialog footer, or form step.`
+        );
+      }
+    }
+    // Container check: >1 filled primary inside any single <header> or <footer> block
+    const regionBlockRe = /<(header|footer)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+    for (const rm of contentNoComments.matchAll(regionBlockRe)) {
+      const regionStart = rm.index;
+      const regionBody = rm[0];
+      const hitsInRegion = [];
+      primaryBtnRe.lastIndex = 0;
+      for (const bm of regionBody.matchAll(primaryBtnRe)) {
+        const attrs = bm[1] || "";
+        if (/\bbtn-primary\b/.test(attrs) || /\bvariant\s*=\s*["']primary["']/.test(attrs)) {
+          hitsInRegion.push(indexToLine(contentNoComments, regionStart + bm.index));
+        }
+      }
+      if (hitsInRegion.length > 1) {
+        const secondLine = hitsInRegion[1];
+        if (!flaggedPrimaryLines.has(secondLine)) {
+          flaggedPrimaryLines.add(secondLine);
+          add(
+            "ESCO-PRI-001",
+            "WARN",
+            secondLine,
+            `Multiple filled primary buttons inside one <${rm[1].toLowerCase()}> region (lines ${hitsInRegion.join(", ")}) — keep strictly one filled primary per region.`
+          );
+        }
+      }
+    }
+
     // Multiline copy slop scan (avoids boolean `!!expr` false positives by requiring `!!` inside string/JSX text, not JS `!!var`)
     for (const cp of COPY_SLOP_PATTERNS) {
       cp.re.lastIndex = 0;

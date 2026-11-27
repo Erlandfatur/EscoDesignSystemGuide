@@ -1,0 +1,442 @@
+/* ============================================================================
+ * Esco Design System — Golden Starter Component Styles (Web)
+ * Requires styles/tokens.css imported before this file.
+ * Uses semantic Esco tokens exclusively (zero raw hex values).
+ * ============================================================================ */
+
+/* ---- BUTTONS ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: var(--h-lg);
+  padding: 0 var(--sp-4);
+  border-radius: var(--radius-field);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--muted);
+  border-color: var(--border-hover);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--navy-text);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-700);
+  border-color: var(--primary-700);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-2);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--muted);
+  border-color: transparent;
+}
+
+.btn-danger {
+  background: var(--bg);
+  border-color: var(--error-line);
+  color: var(--error);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--error-bg);
+  border-color: var(--error-line);
+}
+
+.btn-solid-danger {
+  background: var(--error);
+  border-color: var(--error);
+  color: var(--navy-text);
+}
+
+.btn-solid-danger:hover:not(:disabled) {
+  background: var(--error-700);
+  border-color: var(--error-700);
+}
+
+.btn-md {
+  height: var(--h-md);
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  font-size: var(--fs-sub);
+}
+
+.btn-sm {
+  height: var(--h-sm);
+  padding: 0 var(--sp-3);
+  gap: 6px;
+  border-radius: var(--radius-control);
+  font-size: var(--fs-sub);
+}
+
+.btn-content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+
+.btn-label-hidden {
+  visibility: hidden;
+}
+
+.btn-spinner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: esco-spin 0.75s linear infinite;
+}
+
+@keyframes esco-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- ICON BUTTON ---- */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--h-md);
+  height: var(--h-md);
+  border-radius: var(--radius-field);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--muted-2);
+  color: var(--fg);
+}
+
+.icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.icon-btn-sm {
+  width: var(--h-sm);
+  height: var(--h-sm);
+  border-radius: var(--radius-control);
+}
+
+.icon-btn-bordered {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+.icon-btn-bordered:hover:not(:disabled) {
+  background: var(--muted);
+  border-color: var(--border-hover);
+}
+
+/* ---- FIELDS & FORMS ---- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.field-label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--fg-2);
+  line-height: 1.4;
+}
+
+.field-req {
+  color: var(--error);
+  margin-left: 2px;
+}
+
+.finp,
+.ftext {
+  width: 100%;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-field);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.finp {
+  height: var(--h-lg);
+  padding: 0 var(--sp-3);
+}
+
+.ftext {
+  min-height: 84px;
+  padding: 10px var(--sp-3);
+  resize: vertical;
+}
+
+.finp::placeholder,
+.ftext::placeholder {
+  color: var(--fg-4);
+}
+
+.finp:hover:not(:disabled),
+.ftext:hover:not(:disabled) {
+  border-color: var(--border-hover);
+}
+
+.finp[aria-invalid="true"],
+.ftext[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.finp:disabled,
+.ftext:disabled {
+  background: var(--muted);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.field-help {
+  margin: 0;
+  font-size: var(--fs-help);
+  color: var(--fg-3);
+  line-height: 1.4;
+}
+
+.field-error {
+  margin: 0;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--fs-help);
+  font-weight: 500;
+  color: var(--error-700);
+  line-height: 1.4;
+}
+
+.field-error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ---- STATUS PILLS & STATE CONTROLS ---- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--pill-h);
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--pill-fs);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pill .d,
+.statectl .d {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.statectl {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  height: var(--statectl-h);
+  padding: 0 6px 0 10px;
+  border: 0;
+  border-radius: var(--radius-control);
+  font-family: var(--font);
+  font-size: var(--statectl-fs);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 120ms ease;
+}
+
+.statectl:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.statectl:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.b-issued {
+  background: var(--issued-bg);
+  color: var(--issued-fg);
+}
+
+.b-approved {
+  background: var(--approved-bg);
+  color: var(--approved-fg);
+}
+
+.b-revision {
+  background: var(--revision-bg);
+  color: var(--revision-fg);
+}
+
+.b-rejected {
+  background: var(--rejected-bg);
+  color: var(--rejected-fg);
+}
+
+.b-pending {
+  background: var(--pending-bg);
+  color: var(--pending-fg);
+}
+
+/* ---- NATIVE <dialog> MODAL ---- */
+dialog.modal {
+  width: min(440px, calc(100vw - 48px));
+  max-width: none;
+  max-height: min(90vh, calc(100dvh - 48px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+dialog.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.modal.wide {
+  width: min(620px, calc(100vw - 48px));
+}
+
+dialog.modal.xl {
+  width: min(1040px, 94vw);
+}
+
+dialog.modal::backdrop {
+  background: var(--scrim);
+}
+
+.mh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.mh-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-control);
+  background: var(--primary-50);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.mh.state-danger .mh-tile {
+  background: var(--rejected-bg);
+  color: var(--rejected-fg);
+}
+
+.mh-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-section);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--fg);
+}
+
+.mb {
+  flex: 1;
+  min-height: 0;
+  padding: var(--sp-5);
+  overflow-y: auto;
+  font-size: var(--fs-body);
+  color: var(--fg-2);
+}
+
+.mf {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  min-height: 58px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .btn {
+    height: var(--h-xl);
+  }
+
+  dialog.modal,
+  dialog.modal.wide,
+  dialog.modal.xl {
+    width: 100vw;
+    max-height: 94dvh;
+    margin: auto 0 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    border-bottom: 0;
+  }
+
+  .mf .btn {
+    height: var(--h-xl);
+  }
+}

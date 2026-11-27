@@ -15,9 +15,10 @@ skills/esco-design-system/
 │   ├── platforms/              # Web React 19 + Next.js App Router architecture & 9-check PR gate
 │   ├── components/             # All 26 Web components (Usage, Style tokens, HTML/React API, A11y)
 │   └── patterns/               # Upstream tracking for upcoming /patterns/* pages
-├── assets/                     # Drop-in SSOT files (tokens.css, Tailwind v4/v3 themes, tokens.ts, breakpoints.ts, PR template)
+├── assets/                     # Drop-in SSOT tokens, Tailwind v4/v3 themes, golden UI components, PR & AGENTS snippets
 └── scripts/
-    ├── audit-esco-ui.mjs       # Zero-dependency CLI scanner (14 compliance & anti-slop rules)
+    ├── init-esco-web.mjs       # 1-command project bootstrapper (tokens, Tailwind, components/ui, PR template)
+    ├── audit-esco-ui.mjs       # Zero-dependency CLI scanner (16 compliance & anti-slop rules + --changed)
     └── sync-docs-check.mjs     # Detects new tokens or newly published pages on designsystem-pearl.vercel.app
 ```
 
@@ -63,17 +64,29 @@ Copy `skills/esco-design-system/` directly into your Esco web repo so every deve
 
 ## Project Starter Setup (Web React / Next.js)
 
-Copy the relevant starter files from `skills/esco-design-system/assets/` into your web repo:
+### 1-Command Bootstrap (Recommended)
+Auto-detects `src/` layout and Tailwind v4 / v3 / plain CSS, never overwrites existing files unless `--force` is passed:
 
-1. **Always required**:
-   - `assets/tokens.css` -> `styles/tokens.css` (imported at top of `app/globals.css`)
-   - `assets/tokens.ts` -> `lib/tokens.ts` (typed mirror for charts/canvas + `familyOf()` status mapper)
-   - `assets/breakpoints.ts` -> `lib/breakpoints.ts` (`1180`, `900`, `780`, `640`)
-   - `assets/PULL_REQUEST_TEMPLATE.md` -> `.github/PULL_REQUEST_TEMPLATE.md`
-2. **If using Tailwind CSS v4**:
-   - Copy `assets/tailwind-v4-theme.css` -> `styles/tailwind-v4-theme.css` and import after `tokens.css` in `app/globals.css`.
-3. **If using Tailwind CSS v3**:
-   - Copy `assets/tailwind-v3-preset.ts` -> `styles/tailwind-v3-preset.ts` and register in `tailwind.config.ts` via `presets: [escoPreset]`.
+```bash
+# Preview what will be copied
+node .agents/skills/esco-design-system/scripts/init-esco-web.mjs --all --dry-run
+
+# Bootstrap tokens, styling theme, golden components/ui/*, and PR template
+node .agents/skills/esco-design-system/scripts/init-esco-web.mjs --all
+```
+
+Flags: `--styling=auto|tailwind-v4|tailwind-v3|css`, `--with-components`, `--with-pr-template`, `--all`, `--src` / `--no-src`, `--force`, `--dry-run`.
+
+### Prevent AI Under-Triggering (`AGENTS.md` / `CLAUDE.md`)
+Paste [assets/AGENTS_SNIPPET.md](skills/esco-design-system/assets/AGENTS_SNIPPET.md) into your project's root `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` so AI agents always load `esco-design-system` and run `audit-esco-ui.mjs --changed` even on short UI prompts.
+
+### Manual Copy Reference
+- `assets/tokens.css` -> `styles/tokens.css` (imported at top of `app/globals.css`)
+- `assets/tokens.ts` -> `lib/tokens.ts` (typed mirror for charts/canvas + `familyOf()` status mapper)
+- `assets/breakpoints.ts` -> `lib/breakpoints.ts` (`1180`, `900`, `780`, `640`)
+- `assets/tailwind-v4-theme.css` (Tailwind v4) or `assets/tailwind-v3-preset.ts` (Tailwind v3)
+- `assets/components/` -> `components/ui/` (`Button.tsx`, `Field.tsx`, `StatusPill.tsx`, `Dialog.tsx`) + `styles/esco-ui.css`
+- `assets/PULL_REQUEST_TEMPLATE.md` -> `.github/PULL_REQUEST_TEMPLATE.md`
 
 ---
 
