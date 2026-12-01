@@ -29,6 +29,19 @@ Good alignment feels like working with a senior product designer or staff engine
 
 ---
 
+## New Project / New Module Intake Check
+
+Before asking ad-hoc questions or inventing requirements on a greenfield project or brand-new module:
+
+1. **Scan the repository silently first** for existing product & data sources (`docs/`, `PRD*`, `prisma/schema.prisma`, SQL/migrations, `types/`, API routes/OpenAPI specs, `AGENTS.md`).
+2. **If those sources are missing**, pause **once** at the start and ask the user for whichever Minimum Viable Context they already have:
+   - **Short PRD / Feature Brief** — user roles, key screens & flows, valid status transitions, destructive rules, and role permissions.
+   - **Data Schema / Field Spec** — `schema.prisma`, ERD, or a simple field list (required vs nullable, max lengths, expected row scale).
+   - *(Optional)* **API Contract** (supported sort/filter/search/error formats) and/or **rough wireframe / column priority order**.
+3. **Always offer a zero-friction fallback** — explicitly tell the user: *"If you don't have these documents yet, no problem — just answer 3–5 quick questions and I'll draft the brief + state matrix before we design or build."* Never hard-block a user just because formal docs don't exist.
+
+---
+
 ## Two Operating Modes
 
 Detect which mode fits the user's request automatically:

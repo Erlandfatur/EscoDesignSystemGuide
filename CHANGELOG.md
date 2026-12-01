@@ -2,6 +2,11 @@
 
 All notable changes to the Esco Design System AI Skill repository are documented here.
 
+## [1.4.1] - 2026-12-01
+
+### Added
+- **Greenfield Intake Check (`skills/uiux-dev-alignment/SKILL.md`)**: Instructs AI agents to scan the repository first (`docs/`, `PRD*`, `prisma/schema.prisma`, API specs) and, when missing on a new project/module, ask once for Minimum Viable Context (short PRD/brief, data schema/fields, optional API/wireframe) with a non-blocking 3–5 question fallback.
+
 ## [1.4.0] - 2026-12-01
 
 ### Added
