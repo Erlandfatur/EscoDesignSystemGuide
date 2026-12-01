@@ -332,6 +332,26 @@
         word-break: break-all;
       }
 
+      .cell-loc-link {
+        display: inline-block;
+        padding: 0;
+        margin-top: 2px;
+        border: 0;
+        background: transparent;
+        font-family: var(--font-mono);
+        font-size: var(--fs-help);
+        color: var(--navy-active);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        text-align: left;
+        word-break: break-all;
+        cursor: pointer;
+      }
+
+      .cell-loc-link:hover {
+        color: var(--primary-700);
+      }
+
       .cell-msg {
         font-size: var(--fs-sub);
         color: var(--fg-2);

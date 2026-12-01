@@ -158,7 +158,7 @@ try {
   assert.equal(fs.existsSync(path.join(tmpDir, "ios-dry")), false, "dryRun must not write files");
   console.log("  PASS  esco_bootstrap_project (iOS dry-run) previews 20 Colors.xcassets without writing");
 
-  // 7. esco_run_audit on a single file path (auto-detects platform + safe cwd)
+  // 7. esco_run_audit on a single file path (auto-detects platform + safe cwd + fileUri)
   const singleFileRes = await rpc("tools/call", {
     name: "esco_run_audit",
     arguments: {
@@ -172,7 +172,22 @@ try {
   assert.deepEqual(scSingle?.platforms, ["web"]);
   assert.equal(scSingle?.passed, true, JSON.stringify(scSingle?.runs));
   assert.equal(scSingle?.totals?.filesScanned, 1);
-  console.log("  PASS  esco_run_audit scans a single file path cleanly (Field.tsx, passed=true)");
+
+  const sloppyRes = await rpc("tools/call", {
+    name: "esco_run_audit",
+    arguments: {
+      targetDir: path.join(REPO_ROOT, "evals/fixtures/sloppy-schedule-panel.tsx"),
+      platform: "auto",
+    },
+  });
+  const scSloppy = sloppyRes.result.structuredContent;
+  assert.equal(scSloppy?.passed, false);
+  assert.ok(scSloppy?.findings?.length > 0);
+  assert.ok(
+    scSloppy.findings[0].fileUri?.startsWith("file:///"),
+    `Expected file:/// URI on finding, got: ${scSloppy.findings[0].fileUri}`
+  );
+  console.log("  PASS  esco_run_audit scans single files cleanly and attaches valid file:/// URIs");
 
   // 8. esco_check_upstream structured contract check (never leaks undefined)
   const syncRes = await rpc("tools/call", { name: "esco_check_upstream", arguments: {} }, 25000);

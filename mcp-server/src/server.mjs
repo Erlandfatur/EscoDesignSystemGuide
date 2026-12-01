@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
@@ -111,6 +111,32 @@ function readManifestSummary() {
   }
 }
 
+function resolveFindingFileUri(filePath, baseDir) {
+  if (typeof filePath !== "string" || !filePath.trim()) return null;
+  if (path.isAbsolute(filePath)) {
+    return pathToFileURL(filePath).href;
+  }
+  const direct = path.resolve(baseDir, filePath);
+  if (fs.existsSync(direct)) {
+    return pathToFileURL(direct).href;
+  }
+  // Handle --changed paths relative to git repository root when baseDir is a subfolder
+  let cur = baseDir;
+  while (true) {
+    if (fs.existsSync(path.join(cur, ".git"))) {
+      const fromGitRoot = path.resolve(cur, filePath);
+      if (fs.existsSync(fromGitRoot)) {
+        return pathToFileURL(fromGitRoot).href;
+      }
+      break;
+    }
+    const parent = path.dirname(cur);
+    if (parent === cur) break;
+    cur = parent;
+  }
+  return pathToFileURL(direct).href;
+}
+
 function runAuditForPlatform(platform, targetDir, changedOnly, strict) {
   const script =
     platform === "flutter"
@@ -138,11 +164,18 @@ function runAuditForPlatform(platform, targetDir, changedOnly, strict) {
   const res = runNodeScript(script, args, cwd);
   try {
     const parsed = JSON.parse(res.stdout);
+    const findings = Array.isArray(parsed.findings)
+      ? parsed.findings.map((f) => ({
+          ...f,
+          fileUri: resolveFindingFileUri(f.file, cwd),
+        }))
+      : [];
     return {
       platform,
       exitCode: res.code,
       errorMessage: null,
       ...parsed,
+      findings,
     };
   } catch {
     return {

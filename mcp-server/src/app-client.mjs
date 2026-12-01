@@ -2,6 +2,11 @@ import {
   App,
   applyDocumentTheme,
 } from "@modelcontextprotocol/ext-apps";
+import * as z from "zod/v4";
+
+const ToggleAuxPaneResultSchema = z
+  .object({ isError: z.boolean().optional() })
+  .passthrough();
 
 const CATALOG_DATA = {
   web: {
@@ -237,6 +242,10 @@ function renderAuditResult(data) {
       const actionCell = hostCanMessage
         ? `<td class="col-action"><button type="button" class="btn btn-sm" data-fix-idx="${idx}">Ask AI</button></td>`
         : "";
+      const locText = `${escapeHtml(f.file)}:${escapeHtml(f.line)}`;
+      const locHtml = f.fileUri
+        ? `<button type="button" class="cell-loc-link" data-open-idx="${idx}" title="Open ${escapeHtml(f.file)} in editor">${locText}</button>`
+        : `<span class="cell-loc">${locText}</span>`;
       return `
         <tr>
           <td class="col-status">
@@ -247,7 +256,7 @@ function renderAuditResult(data) {
           </td>
           <td>
             <div class="cell-msg">${escapeHtml(f.message)}</div>
-            <span class="cell-loc">${escapeHtml(f.file)}:${escapeHtml(f.line)}</span>
+            ${locHtml}
             ${f.snippet ? `<code class="cell-snippet">${escapeHtml(f.snippet)}</code>` : ""}
           </td>
           ${actionCell}
@@ -269,6 +278,34 @@ function renderAuditResult(data) {
         <tbody>${rows}</tbody>
       </table>
     </div>`;
+
+  host.querySelectorAll("[data-open-idx]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const f = findings[Number(btn.dataset.openIdx)];
+      if (!f?.fileUri) return;
+      try {
+        const res = await app.request(
+          {
+            method: "com.google.antigravity/toggle-aux-pane",
+            params: { tabType: "fileView", uri: f.fileUri },
+          },
+          ToggleAuxPaneResultSchema
+        );
+        if (!res?.isError) {
+          showToast(`Opened ${f.file}`);
+          return;
+        }
+      } catch {
+        // Host does not support toggle-aux-pane (e.g. global view or non-Antigravity client)
+      }
+      try {
+        await navigator.clipboard.writeText(`${f.file}:${f.line}`);
+        showToast("Copied file location");
+      } catch {
+        showToast(`${f.file}:${f.line}`);
+      }
+    });
+  });
 
   host.querySelectorAll("[data-fix-idx]").forEach((btn) => {
     btn.addEventListener("click", async () => {
