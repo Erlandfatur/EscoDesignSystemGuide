@@ -1,7 +1,6 @@
 import {
   App,
   applyDocumentTheme,
-  applyHostStyleVariables,
 } from "@modelcontextprotocol/ext-apps";
 
 const CATALOG_DATA = {
@@ -9,11 +8,11 @@ const CATALOG_DATA = {
     label: "Web (React / Next.js)",
     swatches: [
       { name: "Primary", token: "--primary", hex: "#00467F" },
-      { name: "Primary Hover", token: "--primary-700", hex: "#003559" },
-      { name: "Selected Tint", token: "--primary-50", hex: "#EBF0F7" },
-      { name: "Text Primary", token: "--fg", hex: "#393939" },
-      { name: "Text Secondary", token: "--fg-3", hex: "#616161" },
-      { name: "Border", token: "--border", hex: "#E2E8F0" },
+      { name: "Primary hover", token: "--primary-700", hex: "#003559" },
+      { name: "Selected tint", token: "--primary-50", hex: "#EBF0F7" },
+      { name: "Text primary", token: "--fg", hex: "#393939" },
+      { name: "Text secondary", token: "--fg-3", hex: "#616161" },
+      { name: "Hairline border", token: "--border", hex: "#E2E8F0" },
     ],
     components: [
       { name: "AppShell", file: "AppShell.tsx", snippet: 'import { AppNavbar, Sidebar, PageHeader } from "@/components/ui/AppShell";', note: "64px navbar, 240/72px navy sidebar, 56px topbar" },
@@ -36,12 +35,12 @@ const CATALOG_DATA = {
   flutter: {
     label: "Flutter (Material 3)",
     swatches: [
-      { name: "Primary Light", token: "EscoColors.primary", hex: "#00467F" },
-      { name: "Primary Dark", token: "EscoColors.primaryDark", hex: "#8FBDEC" },
-      { name: "On Primary Dark", token: "EscoColors.onPrimaryDark", hex: "#08121B" },
-      { name: "Surface Dark", token: "EscoColors.surfaceDark", hex: "#182028" },
-      { name: "Mobile Approved", token: "EscoStatus.light.approved", hex: "#146C34" },
-      { name: "Error Light", token: "EscoColors.error", hex: "#C2362F" },
+      { name: "Primary light", token: "EscoColors.primary", hex: "#00467F" },
+      { name: "Primary dark", token: "EscoColors.primaryDark", hex: "#8FBDEC" },
+      { name: "On primary dark", token: "EscoColors.onPrimaryDark", hex: "#08121B" },
+      { name: "Surface dark", token: "EscoColors.surfaceDark", hex: "#182028" },
+      { name: "Mobile approved", token: "EscoStatus.light.approved", hex: "#146C34" },
+      { name: "Error light", token: "EscoColors.error", hex: "#C2362F" },
     ],
     components: [
       { name: "EscoColors / Space / Radius", file: "lib/design/esco_tokens.dart", snippet: "import 'package:app/design/esco_tokens.dart';", note: "Light + Dark tokens, 48dp touch, 52dp field" },
@@ -55,12 +54,12 @@ const CATALOG_DATA = {
   ios: {
     label: "iOS Native (SwiftUI)",
     swatches: [
-      { name: "EscoPrimary (Light)", token: "Color.escoPrimary", hex: "#00467F" },
-      { name: "EscoPrimary (Dark)", token: "Color.escoPrimary", hex: "#8FBDEC" },
-      { name: "EscoOnPrimary (Dark)", token: "Color.escoOnPrimary", hex: "#08121B" },
-      { name: "EscoSurface (Dark)", token: "Color.escoSurface", hex: "#182028" },
+      { name: "EscoPrimary (light)", token: "Color.escoPrimary", hex: "#00467F" },
+      { name: "EscoPrimary (dark)", token: "Color.escoPrimary", hex: "#8FBDEC" },
+      { name: "EscoOnPrimary (dark)", token: "Color.escoOnPrimary", hex: "#08121B" },
+      { name: "EscoSurface (dark)", token: "Color.escoSurface", hex: "#182028" },
       { name: "StatusApprovedFg", token: "StatusFamily.approved", hex: "#146C34" },
-      { name: "EscoError (Dark)", token: "Color.escoError", hex: "#FF9D95" },
+      { name: "EscoError (dark)", token: "Color.escoError", hex: "#FF9D95" },
     ],
     components: [
       { name: "EscoTokens", file: "Design/EscoTokens.swift", snippet: "Color.escoPrimary / EscoSpace.s16 / EscoSize.touch", note: "Asset catalog colors, 48pt touch, 52pt field" },
@@ -68,7 +67,7 @@ const CATALOG_DATA = {
       { name: "EscoStatus", file: "Design/EscoStatus.swift", snippet: "let family = familyOf(statusLabel)", note: "5 canonical families backed by Colors.xcassets" },
       { name: "EscoStatusPill", file: "Components/EscoStatusPill.swift", snippet: 'EscoStatusPill(label: "Confirmed")', note: "Capsule pill, accessibilityHidden dot" },
       { name: "EscoField", file: "Components/EscoField.swift", snippet: 'EscoField(label: "Serial number", prompt: "LA2-4A1", text: $serial)', note: "Label above hidden from VoiceOver (read once)" },
-      { name: "EscoButtons", file: "Components/EscoButtons.swift", snippet: 'EscoPrimaryButton(title: "Submit report") { submit() }', note: "1 .borderedProminent per screen; .bordered record action" },
+      { name: "EscoButtons", file: "Components/EscoButtons.swift", snippet: 'EscoPrimaryButton(title: "Save report") { save() }', note: "1 .borderedProminent per screen; .bordered record action" },
     ],
   },
 };
@@ -105,6 +104,42 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function setButtonLoading(btn, isLoading) {
+  if (!btn) return;
+  btn.disabled = isLoading;
+  if (isLoading) {
+    btn.setAttribute("aria-busy", "true");
+  } else {
+    btn.removeAttribute("aria-busy");
+  }
+  const content = btn.querySelector(".btn-content");
+  const label = btn.querySelector(".btn-label");
+  if (!content || !label) return;
+  label.classList.toggle("btn-label-hidden", isLoading);
+  const existing = content.querySelector(".btn-spinner");
+  if (isLoading && !existing) {
+    const sp = document.createElement("span");
+    sp.className = "btn-spinner";
+    sp.setAttribute("aria-hidden", "true");
+    content.appendChild(sp);
+  } else if (!isLoading && existing) {
+    existing.remove();
+  }
+}
+
+function updateWorkspaceLabel(dirPath) {
+  const el = $("workspace-label");
+  if (!dirPath) {
+    el.textContent = "Current workspace";
+    el.title = "";
+    return;
+  }
+  const parts = String(dirPath).replace(/[\\/]+$/, "").split(/[\\/]/);
+  const shortName = parts.slice(-2).join("/") || dirPath;
+  el.textContent = shortName;
+  el.title = dirPath;
+}
+
 function switchTab(tabName) {
   activeTab = tabName;
   document.querySelectorAll('#dash-tabs [role="tab"]').forEach((btn) => {
@@ -116,17 +151,16 @@ function switchTab(tabName) {
   document.querySelectorAll("[data-panel]").forEach((panel) => {
     panel.hidden = panel.dataset.panel !== tabName;
   });
+  document.querySelectorAll("[data-cta]").forEach((btn) => {
+    btn.hidden = btn.dataset.cta !== tabName;
+  });
 }
 
 function applyThemeContext(ctx) {
-  if (!ctx) return;
-  if (ctx.theme) {
-    applyDocumentTheme(ctx.theme);
-    document.documentElement.dataset.theme = ctx.theme;
-  }
-  if (ctx.styles?.variables) {
-    applyHostStyleVariables(ctx.styles.variables);
-  }
+  if (!ctx?.theme) return;
+  // Sync light/dark mode to official Esco tokens without mixing host IDE colors
+  applyDocumentTheme(ctx.theme);
+  document.documentElement.dataset.theme = ctx.theme;
 }
 
 function renderManifestSummary(manifest) {
@@ -144,8 +178,15 @@ function renderAuditResult(data) {
   const totals = data.totals || { filesScanned: 0, errors: 0, warnings: 0, suppressed: 0 };
   $("kpi-files").textContent = String(totals.filesScanned);
   $("kpi-errors").textContent = String(totals.errors);
+  $("kpi-errors").className = totals.errors > 0 ? "val-error" : "";
   $("kpi-warnings").textContent = String(totals.warnings);
+  $("kpi-warnings").className = totals.warnings > 0 ? "val-warn" : "";
   $("kpi-suppressed").textContent = String(totals.suppressed);
+
+  const issueCount = totals.errors + totals.warnings;
+  const tabCount = $("tab-audit-count");
+  tabCount.textContent = String(issueCount);
+  tabCount.hidden = false;
 
   const badge = $("audit-status-pill");
   if (data.passed) {
@@ -156,15 +197,20 @@ function renderAuditResult(data) {
     badge.innerHTML = '<span class="d" aria-hidden="true"></span>Violations found';
   }
 
-  const list = $("audit-findings");
+  const host = $("audit-findings");
   const runErrors = (data.runs || []).filter((r) => r.errorMessage);
   if (runErrors.length > 0) {
-    list.innerHTML = runErrors
+    host.innerHTML = runErrors
       .map(
-        (r) =>
-          `<div class="finding-card"><div class="finding-top"><span class="pill b-rejected"><span class="d"></span>${escapeHtml(
-            r.platform
-          )} error</span></div><p class="finding-msg">${escapeHtml(r.errorMessage)}</p></div>`
+        (r) => `
+        <div class="banner banner-error" role="alert">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 8v4"></path>
+            <path d="M12 16h.01"></path>
+          </svg>
+          <div><strong>${escapeHtml(r.platform)} auditor failed:</strong> ${escapeHtml(r.errorMessage)}</div>
+        </div>`
       )
       .join("");
     return;
@@ -172,34 +218,59 @@ function renderAuditResult(data) {
 
   const findings = data.findings || [];
   if (findings.length === 0) {
-    list.innerHTML =
-      '<div class="sr-empty"><h4>All checks passed</h4><p>No Esco Design System violations detected in the scanned files.</p></div>';
+    host.innerHTML = `
+      <div class="banner banner-success">
+        <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span>All checks passed across ${escapeHtml(totals.filesScanned)} file(s) with 0 errors and 0 warnings.</span>
+      </div>`;
     return;
   }
 
-  list.innerHTML = findings
+  const actionHeader = hostCanMessage ? '<th class="col-action">Action</th>' : "";
+  const rows = findings
     .map((f, idx) => {
       const fam = f.severity === "ERROR" ? "rejected" : "revision";
-      const fixBtn = hostCanMessage
-        ? `<button type="button" class="btn btn-sm" data-fix-idx="${idx}">Ask AI to fix</button>`
+      const label = f.severity === "ERROR" ? "Error" : "Warning";
+      const actionCell = hostCanMessage
+        ? `<td class="col-action"><button type="button" class="btn btn-sm" data-fix-idx="${idx}">Ask AI</button></td>`
         : "";
       return `
-        <article class="finding-card">
-          <div class="finding-top">
-            <span class="pill b-${fam}"><span class="d" aria-hidden="true"></span>${escapeHtml(f.severity)}</span>
+        <tr>
+          <td class="col-status">
+            <span class="pill b-${fam}"><span class="d" aria-hidden="true"></span>${label}</span>
+          </td>
+          <td class="col-rule">
             <span class="flag">${escapeHtml(f.rule)}</span>
-            <span class="finding-loc">${escapeHtml(f.file)}:${escapeHtml(f.line)}</span>
-            <div class="sp"></div>
-            ${fixBtn}
-          </div>
-          <p class="finding-msg">${escapeHtml(f.message)}</p>
-          ${f.snippet ? `<pre class="finding-code">${escapeHtml(f.snippet)}</pre>` : ""}
-        </article>
-      `;
+          </td>
+          <td>
+            <div class="cell-msg">${escapeHtml(f.message)}</div>
+            <span class="cell-loc">${escapeHtml(f.file)}:${escapeHtml(f.line)}</span>
+            ${f.snippet ? `<code class="cell-snippet">${escapeHtml(f.snippet)}</code>` : ""}
+          </td>
+          ${actionCell}
+        </tr>`;
     })
     .join("");
 
-  list.querySelectorAll("[data-fix-idx]").forEach((btn) => {
+  host.innerHTML = `
+    <div class="sr-table-scroll">
+      <table class="sr-table">
+        <thead>
+          <tr>
+            <th class="col-status">Severity</th>
+            <th class="col-rule">Rule</th>
+            <th>Finding</th>
+            ${actionHeader}
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+
+  host.querySelectorAll("[data-fix-idx]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const f = findings[Number(btn.dataset.fixIdx)];
       if (!f || !hostCanMessage) return;
@@ -213,9 +284,9 @@ function renderAuditResult(data) {
             },
           ],
         });
-        showToast("Sent fix request to conversation");
+        showToast("Fix request sent");
       } catch {
-        showToast("Could not send message on this surface");
+        showToast("Could not send message from this view");
       }
     });
   });
@@ -227,16 +298,30 @@ function renderCatalog() {
 
   $("catalog-swatches").innerHTML = cat.swatches
     .map(
-      (s) => `
-      <div class="swatch-mini">
-        <span class="swatch-dot" style="background:${s.hex}"></span>
-        <div class="swatch-info">
+      (s, idx) => `
+      <button type="button" class="swatch-btn" data-swatch-idx="${idx}" title="Copy ${escapeHtml(s.token)}">
+        <span class="swatch-dot" style="background:${s.hex}" aria-hidden="true"></span>
+        <span class="swatch-info">
           <div class="swatch-title">${escapeHtml(s.name)}</div>
           <div class="swatch-sub">${escapeHtml(s.token)} · ${escapeHtml(s.hex)}</div>
-        </div>
-      </div>`
+        </span>
+      </button>`
     )
     .join("");
+
+  $("catalog-swatches")
+    .querySelectorAll("[data-swatch-idx]")
+    .forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const s = cat.swatches[Number(btn.dataset.swatchIdx)];
+        try {
+          await navigator.clipboard.writeText(s.token);
+          showToast(`Copied ${s.token}`);
+        } catch {
+          showToast(`${s.token}: ${s.hex}`);
+        }
+      });
+    });
 
   const filtered = cat.components.filter(
     (c) =>
@@ -246,25 +331,46 @@ function renderCatalog() {
       c.note.toLowerCase().includes(query)
   );
 
-  $("catalog-list").innerHTML =
-    filtered.length === 0
-      ? '<div class="sr-empty"><h4>No matching components</h4><p>Clear your search query to browse all golden primitives.</p></div>'
-      : filtered
-          .map(
-            (c, idx) => `
-          <div class="comp-row">
-            <div class="comp-main">
-              <div class="comp-head">
-                <b>${escapeHtml(c.name)}</b>
-                <span class="flag">${escapeHtml(c.file)}</span>
-              </div>
-              <div class="comp-note">${escapeHtml(c.note)}</div>
-              <code class="comp-snippet">${escapeHtml(c.snippet)}</code>
-            </div>
-            <button type="button" class="btn btn-sm" data-copy-idx="${idx}">Copy</button>
-          </div>`
-          )
-          .join("");
+  $("catalog-count-label").textContent = `${filtered.length} of ${cat.components.length} primitives (${cat.label})`;
+
+  if (filtered.length === 0) {
+    $("catalog-list").innerHTML =
+      '<div class="sr-empty"><h4>No matching primitives</h4><p>Clear your search query to browse all golden primitives for this platform.</p></div>';
+    return;
+  }
+
+  const rows = filtered
+    .map(
+      (c, idx) => `
+      <tr>
+        <td style="width: 210px">
+          <div class="cell-primary">${escapeHtml(c.name)}</div>
+          <span class="cell-loc">${escapeHtml(c.file)}</span>
+        </td>
+        <td>
+          <div class="cell-msg">${escapeHtml(c.note)}</div>
+          <code class="cell-snippet">${escapeHtml(c.snippet)}</code>
+        </td>
+        <td class="col-action">
+          <button type="button" class="btn btn-sm" data-copy-idx="${idx}">Copy import</button>
+        </td>
+      </tr>`
+    )
+    .join("");
+
+  $("catalog-list").innerHTML = `
+    <div class="sr-table-scroll">
+      <table class="sr-table">
+        <thead>
+          <tr>
+            <th>Primitive</th>
+            <th>Usage and import</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
 
   $("catalog-list")
     .querySelectorAll("[data-copy-idx]")
@@ -281,15 +387,66 @@ function renderCatalog() {
     });
 }
 
+function renderUpstreamResult(sc) {
+  const banner = $("sync-banner");
+  const textEl = $("sync-status-text");
+  const driftOut = $("sync-drift-out");
+
+  if (!sc?.ok) {
+    banner.className = "banner banner-error";
+    textEl.textContent = sc?.errorMessage || "Could not reach designsystem-pearl.vercel.app.";
+    driftOut.hidden = true;
+    return;
+  }
+
+  if (sc.liveRoutesCount !== undefined) {
+    $("sync-live-count").textContent = String(sc.liveRoutesCount);
+  }
+  if (sc.fsmTokenCount !== undefined) {
+    $("sync-token-count").textContent = String(sc.fsmTokenCount);
+  }
+  if (sc.comingSoonCount !== undefined) {
+    $("sync-soon-count").textContent = String(sc.comingSoonCount);
+  }
+  if (sc.baselineDate) {
+    $("sync-snapshot-date").textContent = sc.baselineDate;
+  }
+
+  if (sc.hasDrift) {
+    banner.className = "banner banner-warn";
+    textEl.textContent = `Upstream drift detected against ${sc.sourceUrl} (baseline ${sc.baselineDate}). Review changed routes and tokens below.`;
+    driftOut.textContent = JSON.stringify(
+      {
+        graduatedFromComingSoon: sc.graduatedFromComingSoon || [],
+        newlyLive: sc.newlyLive || [],
+        removedLive: sc.removedLive || [],
+        newComingSoon: sc.newComingSoon || [],
+        addedTokens: sc.addedTokens || [],
+        removedTokens: sc.removedTokens || [],
+        changedTokens: sc.changedTokens || [],
+      },
+      null,
+      2
+    );
+    driftOut.hidden = false;
+  } else {
+    banner.className = "banner banner-success";
+    const baseline = sc.baselineDate ? `baseline ${sc.baselineDate}: ` : "";
+    textEl.textContent = `In sync with ${sc.sourceUrl} (${baseline}${sc.liveRoutesCount} live routes, ${sc.fsmTokenCount} FSM tokens).`;
+    driftOut.hidden = true;
+  }
+}
+
 async function runAuditAction() {
   const btn = $("btn-run-audit");
-  btn.disabled = true;
-  btn.setAttribute("aria-busy", "true");
+  setButtonLoading(btn, true);
   try {
+    const targetDir = $("audit-target").value.trim() || undefined;
+    if (targetDir) updateWorkspaceLabel(targetDir);
     const res = await app.callServerTool({
       name: "esco_run_audit",
       arguments: {
-        targetDir: $("audit-target").value.trim() || undefined,
+        targetDir,
         platform: $("audit-platform").value,
         changedOnly: $("audit-changed").checked,
         strict: $("audit-strict").checked,
@@ -299,24 +456,28 @@ async function runAuditAction() {
       renderAuditResult(res.structuredContent);
       showToast(
         res.structuredContent.passed
-          ? "Audit passed with 0 blocking issues"
+          ? "Audit passed with 0 errors"
           : `Found ${res.structuredContent.totals.errors} error(s), ${res.structuredContent.totals.warnings} warning(s)`
       );
     }
   } catch (err) {
     showToast(`Audit failed: ${err?.message || err}`);
   } finally {
-    btn.disabled = false;
-    btn.removeAttribute("aria-busy");
+    setButtonLoading(btn, false);
   }
 }
 
 async function runBootstrapAction(dryRun) {
   const dryBtn = $("btn-boot-dry");
   const applyBtn = $("btn-boot-apply");
+  setButtonLoading(dryRun ? dryBtn : applyBtn, true);
   dryBtn.disabled = true;
   applyBtn.disabled = true;
-  $("boot-output").textContent = dryRun ? "Running dry-run preview…" : "Bootstrapping files…";
+  $("boot-output-title").textContent = dryRun ? "Preview output" : "Bootstrap result";
+  $("boot-output-meta").textContent = dryRun
+    ? "Dry run does not modify files."
+    : "Files written to target directory.";
+  $("boot-output").textContent = dryRun ? "Generating dry-run preview…" : "Writing starter files…";
   try {
     const res = await app.callServerTool({
       name: "esco_bootstrap_project",
@@ -329,58 +490,58 @@ async function runBootstrapAction(dryRun) {
     });
     const sc = res?.structuredContent;
     $("boot-output").textContent = sc?.output || "No output returned.";
-    showToast(dryRun ? "Dry-run preview ready" : "Bootstrap complete");
+    showToast(dryRun ? "Preview ready" : "Starter files written");
   } catch (err) {
     $("boot-output").textContent = String(err?.message || err);
   } finally {
-    dryBtn.disabled = false;
-    applyBtn.disabled = false;
+    setButtonLoading(dryBtn, false);
+    setButtonLoading(applyBtn, false);
   }
 }
 
-function formatUpstreamResult(sc) {
-  if (!sc?.ok) return sc?.errorMessage || "Could not reach upstream.";
-  if (sc.hasDrift) {
-    return JSON.stringify(
-      {
-        sourceUrl: sc.sourceUrl,
-        baselineDate: sc.baselineDate,
-        graduatedFromComingSoon: sc.graduatedFromComingSoon || [],
-        newlyLive: sc.newlyLive || [],
-        removedLive: sc.removedLive || [],
-        newComingSoon: sc.newComingSoon || [],
-        addedTokens: sc.addedTokens || [],
-        removedTokens: sc.removedTokens || [],
-        changedTokens: sc.changedTokens || [],
-      },
-      null,
-      2
-    );
+function openBootstrapConfirmDialog() {
+  const dialog = $("boot-confirm-dialog");
+  const targetDir = $("boot-target").value.trim() || "Current workspace";
+  const presetSelect = $("boot-preset");
+  const presetLabel = presetSelect.options[presetSelect.selectedIndex]?.text || presetSelect.value;
+  const force = $("boot-force").checked;
+
+  $("boot-confirm-preset").textContent = presetLabel;
+  $("boot-confirm-dir").textContent = targetDir;
+  $("boot-confirm-force-warn").hidden = !force;
+  $("boot-dialog-header").classList.toggle("state-danger", force);
+
+  const confirmBtn = $("boot-dialog-confirm");
+  confirmBtn.className = force ? "btn btn-solid-danger btn-md" : "btn btn-primary btn-md";
+  confirmBtn.textContent = force ? "Overwrite and write files" : "Write files";
+
+  if (typeof dialog.showModal === "function") {
+    dialog.showModal();
+  } else {
+    runBootstrapAction(false);
   }
-  const baseline = sc.baselineDate ? `baseline ${sc.baselineDate}: ` : "";
-  return `In sync with ${sc.sourceUrl} (${baseline}${sc.liveRoutesCount} live routes, ${sc.fsmTokenCount} FSM tokens).`;
 }
 
 async function runUpstreamSync() {
   const btn = $("btn-check-upstream");
-  btn.disabled = true;
-  btn.setAttribute("aria-busy", "true");
-  $("sync-output").textContent = "Checking https://designsystem-pearl.vercel.app …";
+  setButtonLoading(btn, true);
+  $("sync-banner").className = "banner";
+  $("sync-status-text").textContent = "Checking designsystem-pearl.vercel.app…";
+  $("sync-drift-out").hidden = true;
   try {
     const res = await app.callServerTool({
       name: "esco_check_upstream",
       arguments: {},
     });
     const sc = res?.structuredContent;
-    $("sync-output").textContent = formatUpstreamResult(sc);
+    renderUpstreamResult(sc);
     if (sc?.ok) {
-      showToast(sc.hasDrift ? "Upstream drift detected" : "Design system is in sync with upstream");
+      showToast(sc.hasDrift ? "Upstream drift detected" : "Design system is in sync");
     }
   } catch (err) {
-    $("sync-output").textContent = String(err?.message || err);
+    renderUpstreamResult({ ok: false, errorMessage: String(err?.message || err) });
   } finally {
-    btn.disabled = false;
-    btn.removeAttribute("aria-busy");
+    setButtonLoading(btn, false);
   }
 }
 
@@ -389,6 +550,7 @@ app.ontoolinput = ({ arguments: args }) => {
   if (args?.targetDir) {
     $("audit-target").value = args.targetDir;
     $("boot-target").value = args.targetDir;
+    updateWorkspaceLabel(args.targetDir);
   }
   if (args?.initialTab) {
     switchTab(args.initialTab);
@@ -402,12 +564,15 @@ app.ontoolresult = (result) => {
     if (sc.targetDir) {
       $("audit-target").value = sc.targetDir;
       $("boot-target").value = sc.targetDir;
+      updateWorkspaceLabel(sc.targetDir);
     }
     if (sc.initialTab) switchTab(sc.initialTab);
     if (Array.isArray(sc.detectedPlatforms) && sc.detectedPlatforms.length > 0) {
       $("detected-badges").innerHTML = sc.detectedPlatforms
         .map((p) => `<span class="flag">${escapeHtml(p)}</span>`)
         .join("");
+    } else {
+      $("detected-badges").innerHTML = "";
     }
     renderManifestSummary(sc.manifest);
   } else if (sc.type === "audit_result") {
@@ -415,15 +580,29 @@ app.ontoolresult = (result) => {
     renderAuditResult(sc);
   } else if (sc.type === "upstream_result") {
     switchTab("sync");
-    $("sync-output").textContent = formatUpstreamResult(sc);
+    renderUpstreamResult(sc);
   }
 };
 
 app.onhostcontextchanged = (ctx) => applyThemeContext(ctx);
 
-// Wire DOM events
-document.querySelectorAll('#dash-tabs [role="tab"]').forEach((btn) => {
+// Wire tab bar clicks + roving keyboard navigation (ArrowLeft, ArrowRight, Home, End)
+const tabButtons = Array.from(document.querySelectorAll('#dash-tabs [role="tab"]'));
+tabButtons.forEach((btn, idx) => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  btn.addEventListener("keydown", (e) => {
+    let nextIdx = null;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = tabButtons.length - 1;
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const target = tabButtons[nextIdx];
+      switchTab(target.dataset.tab);
+      target.focus();
+    }
+  });
 });
 
 document.querySelectorAll("#cat-platform-switch button").forEach((btn) => {
@@ -441,10 +620,23 @@ document.querySelectorAll("#cat-platform-switch button").forEach((btn) => {
 $("catalog-search").addEventListener("input", renderCatalog);
 $("btn-run-audit").addEventListener("click", runAuditAction);
 $("btn-boot-dry").addEventListener("click", () => runBootstrapAction(true));
-$("btn-boot-apply").addEventListener("click", () => runBootstrapAction(false));
+$("btn-boot-apply").addEventListener("click", openBootstrapConfirmDialog);
 $("btn-check-upstream").addEventListener("click", runUpstreamSync);
 
+// Native <dialog> wiring with focus return
+const confirmDialog = $("boot-confirm-dialog");
+$("boot-dialog-close").addEventListener("click", () => confirmDialog.close());
+$("boot-dialog-cancel").addEventListener("click", () => confirmDialog.close());
+$("boot-dialog-confirm").addEventListener("click", () => {
+  confirmDialog.close();
+  runBootstrapAction(false);
+});
+confirmDialog.addEventListener("close", () => {
+  $("btn-boot-apply")?.focus();
+});
+
 renderCatalog();
+switchTab(activeTab);
 
 // Connect handshake
 (async function init() {
