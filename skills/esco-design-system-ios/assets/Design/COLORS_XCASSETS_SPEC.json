@@ -1,0 +1,25 @@
+{
+  "source": "https://designsystem-pearl.vercel.app/get-started/ios",
+  "colors": [
+    { "name": "EscoPrimary", "light": "#00467F", "dark": "#8FBDEC" },
+    { "name": "EscoOnPrimary", "light": "#FFFFFF", "dark": "#08121B" },
+    { "name": "EscoPrimaryContainer", "light": "#EAF1F7", "dark": "#1E2A38" },
+    { "name": "EscoBackground", "light": "#F6F8FA", "dark": "#0F151C" },
+    { "name": "EscoSurface", "light": "#FFFFFF", "dark": "#182028" },
+    { "name": "EscoText", "light": "#243342", "dark": "#E8EEF4" },
+    { "name": "EscoTextSecondary", "light": "#596B7C", "dark": "#B6C3CF" },
+    { "name": "EscoOutline", "light": "#D8E1EA", "dark": "#2E3945" },
+    { "name": "EscoInputBorder", "light": "#7D8F9F", "dark": "#5D6D7D" },
+    { "name": "EscoError", "light": "#C2362F", "dark": "#FF9D95" },
+    { "name": "StatusIssuedBg", "light": "#E6F0FA", "dark": "#132335" },
+    { "name": "StatusIssuedFg", "light": "#0A5187", "dark": "#8EC2F0" },
+    { "name": "StatusApprovedBg", "light": "#E7F6ED", "dark": "#10301E" },
+    { "name": "StatusApprovedFg", "light": "#146C34", "dark": "#6FD79B" },
+    { "name": "StatusRevisionBg", "light": "#FDF2E1", "dark": "#32240F" },
+    { "name": "StatusRevisionFg", "light": "#B45309", "dark": "#F3BD70" },
+    { "name": "StatusRejectedBg", "light": "#FDEAEA", "dark": "#3A1B1A" },
+    { "name": "StatusRejectedFg", "light": "#C2362F", "dark": "#FF9D95" },
+    { "name": "StatusPendingBg", "light": "#EEF1F5", "dark": "#232C36" },
+    { "name": "StatusPendingFg", "light": "#4A5B69", "dark": "#C0CDD9" }
+  ]
+}

@@ -21,6 +21,16 @@ skills/
 │       ├── init-esco-web.mjs       # 1-command project bootstrapper (tokens, Tailwind, components/ui, PR template)
 │       ├── audit-esco-ui.mjs       # Zero-dependency CLI scanner (16 compliance & anti-slop rules + --changed)
 │       └── sync-docs-check.mjs     # Detects new tokens or newly published pages on designsystem-pearl.vercel.app
+├── esco-design-system-flutter/     # Mobile Flutter (Material 3, Dart 3, Light/Dark ThemeExtension, Dart auditor)
+│   ├── SKILL.md
+│   ├── references/flutter-guide.md
+│   ├── assets/                     # lib/design/* (tokens, status, theme) + lib/widgets/* + AGENTS_SNIPPET.md
+│   └── scripts/                    # init-esco-flutter.mjs & audit-esco-flutter.mjs
+├── esco-design-system-ios/         # Mobile iOS Native (SwiftUI, Apple HIG, Dynamic Type, Colors.xcassets generator, Swift auditor)
+│   ├── SKILL.md
+│   ├── references/ios-swiftui-guide.md
+│   ├── assets/                     # Design/*.swift, Components/*.swift, COLORS_XCASSETS_SPEC.json, AGENTS_SNIPPET.md
+│   └── scripts/                    # init-esco-ios.mjs & audit-esco-ios.mjs
 └── uiux-dev-alignment/             # Companion skill: UI/UX <-> Dev functional discovery, state matrix & async question sheets
     ├── SKILL.md                    # 2 modes (Designer->Dev & AI Pre-Build) + anti-interrogation rules
     ├── references/
@@ -37,8 +47,14 @@ skills/
 Works with Antigravity, Claude Code, Cursor, Codex, Trae, and other Agent Skills clients:
 
 ```bash
-# Esco Design System contract (tokens, 15 golden TSX components, 16-rule auditor)
+# Esco Design System — Web (React / Next.js + 15 golden TSX components + 16-rule auditor)
 npx skills add Erlandfatur/EscoDesignSystemGuide --skill esco-design-system
+
+# Esco Design System — Flutter (Material 3, Light/Dark ThemeExtension, Dart bootstrapper & auditor)
+npx skills add Erlandfatur/EscoDesignSystemGuide --skill esco-design-system-flutter
+
+# Esco Design System — iOS Native (SwiftUI, HIG, Colors.xcassets generator & Swift auditor)
+npx skills add Erlandfatur/EscoDesignSystemGuide --skill esco-design-system-ios
 
 # Companion UI/UX <-> Dev functional alignment skill (question sheets, state matrix, pre-build checks)
 npx skills add Erlandfatur/EscoDesignSystemGuide --skill uiux-dev-alignment
@@ -147,6 +163,6 @@ node skills/esco-design-system/scripts/sync-docs-check.mjs --write-manifest
 
 ## Roadmap
 
-- **V1 (Current)**: Web React 19 / Next.js App Router — all 13 live Foundations, 26 Components, 15 golden TSX primitives, standalone visual catalog (`preview/index.html`), dual CSS + Tailwind v3/v4 assets, 16-rule static auditor, upstream sync checker, and compliance evals.
-- **Next**: Package as an installable multi-agent Plugin bundle; expand to Flutter & iOS SwiftUI platform modules; sync `/patterns/*` once published upstream.
+- **V1.5 (Current)**: Full multi-platform suite — **Web (React 19 / Next.js)** (13 Foundations, 26 Components, 15 golden TSX primitives, `preview/index.html`, 16-rule auditor), **Flutter (Material 3)** (explicit Light/Dark `ThemeData` + `EscoStatus`, golden Dart widgets, bootstrapper & Dart auditor), **iOS Native (SwiftUI)** (Apple HIG, Dynamic Type `EscoFont`, auto-generated 20-set `Colors.xcassets`, golden SwiftUI views & Swift auditor), and **UI/UX <-> Dev Alignment** companion skill.
+- **Next**: Package as an installable multi-agent Plugin bundle; sync `/patterns/*` once published upstream.
 

@@ -23,6 +23,8 @@ jobs:
             const fs = require("fs");
             const skills = [
               ["skills/esco-design-system/SKILL.md", "esco-design-system"],
+              ["skills/esco-design-system-flutter/SKILL.md", "esco-design-system-flutter"],
+              ["skills/esco-design-system-ios/SKILL.md", "esco-design-system-ios"],
               ["skills/uiux-dev-alignment/SKILL.md", "uiux-dev-alignment"],
             ];
             for (const [file, name] of skills) {
@@ -40,7 +42,10 @@ jobs:
         run: node skills/esco-design-system/scripts/audit-esco-ui.mjs evals/fixtures/clean-esco-tailwind.tsx --strict
 
       - name: Verify auditor passes on starter assets (--strict)
-        run: node skills/esco-design-system/scripts/audit-esco-ui.mjs skills/esco-design-system/assets --strict
+        run: |
+          node skills/esco-design-system/scripts/audit-esco-ui.mjs skills/esco-design-system/assets --strict
+          node skills/esco-design-system-flutter/scripts/audit-esco-flutter.mjs skills/esco-design-system-flutter/assets --strict
+          node skills/esco-design-system-ios/scripts/audit-esco-ios.mjs skills/esco-design-system-ios/assets --strict
 
       - name: Run full auditor and bootstrapper regression suite
         run: node evals/test-auditor.mjs

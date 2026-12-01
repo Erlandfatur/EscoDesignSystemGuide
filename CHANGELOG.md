@@ -2,6 +2,13 @@
 
 All notable changes to the Esco Design System AI Skill repository are documented here.
 
+## [1.5.0] - 2026-12-01
+
+### Added
+- **Flutter Platform Skill (`skills/esco-design-system-flutter/`)**: Grounded verbatim in `/get-started/flutter` — explicit Light/Dark `ColorScheme` (`esco_tokens.dart`, `esco_status.dart` `ThemeExtension` + `familyOf()`, `esco_theme.dart` with zero `ColorScheme.fromSeed`), golden Dart widgets (`EscoStatusPill`, `EscoField`, `showEscoPickerSheet` / `SheetHeader`), `init-esco-flutter.mjs` bootstrapper, `audit-esco-flutter.mjs` static Dart auditor, and `AGENTS_SNIPPET.md`.
+- **iOS Native SwiftUI Platform Skill (`skills/esco-design-system-ios/`)**: Grounded verbatim in `/get-started/ios` — `EscoTokens.swift`, Dynamic Type `EscoFont.swift`, `EscoStatus.swift` + `familyOf()`, `COLORS_XCASSETS_SPEC.json`, golden SwiftUI components (`EscoStatusPill`, `EscoField`, `EscoPrimaryButton`, `EscoRecordActionButton`), `init-esco-ios.mjs` (auto-generates all 20 Light/Dark Xcode `Colors.xcassets/*.colorset/Contents.json` files), `audit-esco-ios.mjs` static Swift auditor, and `AGENTS_SNIPPET.md`.
+- **CI & Automated Regression Coverage**: Extended `evals/test-auditor.mjs` (+4 Flutter/iOS auditor & bootstrapper test suites = 22 assertions total) and `.github/workflows/ci.yml` to verify all 4 skills and strict asset audits across Web, Flutter, and iOS.
+
 ## [1.4.1] - 2026-12-01
 
 ### Added

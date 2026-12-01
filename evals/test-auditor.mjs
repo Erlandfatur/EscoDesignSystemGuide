@@ -18,6 +18,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const AUDITOR = path.join(REPO_ROOT, "skills/esco-design-system/scripts/audit-esco-ui.mjs");
 const BOOTSTRAP = path.join(REPO_ROOT, "skills/esco-design-system/scripts/init-esco-web.mjs");
+const FLUTTER_AUDITOR = path.join(REPO_ROOT, "skills/esco-design-system-flutter/scripts/audit-esco-flutter.mjs");
+const FLUTTER_BOOTSTRAP = path.join(REPO_ROOT, "skills/esco-design-system-flutter/scripts/init-esco-flutter.mjs");
+const IOS_AUDITOR = path.join(REPO_ROOT, "skills/esco-design-system-ios/scripts/audit-esco-ios.mjs");
+const IOS_BOOTSTRAP = path.join(REPO_ROOT, "skills/esco-design-system-ios/scripts/init-esco-ios.mjs");
 
 function runNode(scriptPath, args = [], cwd = REPO_ROOT) {
   try {
@@ -343,6 +347,110 @@ try {
     assert.equal(audit.code, 0, JSON.stringify(report.findings, null, 2));
     assert.equal(report.errors, 0);
     assert.equal(report.warnings, 0);
+  });
+
+  test("audit-esco-flutter.mjs catches Flutter violations and passes on golden Dart assets (--strict)", () => {
+    const badDart = path.join(tmpRoot, "bad_screen.dart");
+    fs.writeFileSync(
+      badDart,
+      [
+        "final scheme = ColorScheme.fromSeed(seedColor: Colors.blue);",
+        "final c = Color(0xFF123456);",
+        "const t = Text('Submit', textScaler: TextScaler.noScaling);",
+        "final b1 = FilledButton(onPressed: () {}, child: Text('One'));",
+        "final b2 = FilledButton(onPressed: () {}, child: Text('Two'));",
+        "final ic = IconButton(icon: Icon(Icons.close), onPressed: () {});",
+      ].join("\n"),
+      "utf8"
+    );
+    const badRes = runNode(FLUTTER_AUDITOR, [badDart, "--json"]);
+    const badRep = JSON.parse(badRes.stdout);
+    assert.equal(badRes.code, 1);
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-FL-TOK-001"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-FL-TOK-002"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-FL-TOK-003"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-FL-A11Y-001"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-FL-A11Y-002"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-FL-PRI-001"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-FL-COPY-001"));
+
+    const goodRes = runNode(FLUTTER_AUDITOR, [
+      path.join(REPO_ROOT, "skills/esco-design-system-flutter/assets"),
+      "--strict",
+      "--json",
+    ]);
+    const goodRep = JSON.parse(goodRes.stdout);
+    assert.equal(goodRes.code, 0, JSON.stringify(goodRep.findings, null, 2));
+    assert.equal(goodRep.filesScanned, 6);
+  });
+
+  test("init-esco-flutter.mjs bootstraps lib/design + lib/widgets cleanly & passes strict audit", () => {
+    const flDir = path.join(tmpRoot, "flutter-app");
+    const run1 = runNode(FLUTTER_BOOTSTRAP, [flDir, "--all"]);
+    assert.equal(run1.code, 0, run1.stderr);
+    assert.ok(fs.existsSync(path.join(flDir, "lib/design/esco_tokens.dart")));
+    assert.ok(fs.existsSync(path.join(flDir, "lib/design/esco_status.dart")));
+    assert.ok(fs.existsSync(path.join(flDir, "lib/design/esco_theme.dart")));
+    assert.ok(fs.existsSync(path.join(flDir, "lib/widgets/esco_status_pill.dart")));
+    assert.ok(fs.existsSync(path.join(flDir, "lib/widgets/esco_field.dart")));
+    assert.ok(fs.existsSync(path.join(flDir, "lib/widgets/esco_bottom_sheet.dart")));
+
+    const audit = runNode(FLUTTER_AUDITOR, [flDir, "--strict", "--json"]);
+    assert.equal(audit.code, 0, audit.stdout);
+  });
+
+  test("audit-esco-ios.mjs catches SwiftUI violations and passes on golden Swift assets (--strict)", () => {
+    const badSwift = path.join(tmpRoot, "BadView.swift");
+    fs.writeFileSync(
+      badSwift,
+      [
+        "let c = Color(red: 0.1, green: 0.2, blue: 0.3)",
+        "Text(\"Submit\").foregroundStyle(.blue).font(.system(size: 16))",
+        "Button(\"One\") {}.buttonStyle(.borderedProminent)",
+        "Button(\"Two\") {}.buttonStyle(.borderedProminent)",
+        "EmptyView().navigationBarBackButtonHidden(true).onTapGesture {}",
+        "let x = colorScheme == .dark ? 1 : 0",
+      ].join("\n"),
+      "utf8"
+    );
+    const badRes = runNode(IOS_AUDITOR, [badSwift, "--json"]);
+    const badRep = JSON.parse(badRes.stdout);
+    assert.equal(badRes.code, 1);
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-IOS-TOK-001"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-IOS-TOK-002"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-IOS-TOK-003"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-IOS-HIG-001"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-IOS-A11Y-001"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-IOS-A11Y-002"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-IOS-PRI-001"));
+    assert.ok(badRep.findings.some((f) => f.rule === "ESCO-IOS-COPY-001"));
+
+    const goodRes = runNode(IOS_AUDITOR, [
+      path.join(REPO_ROOT, "skills/esco-design-system-ios/assets"),
+      "--strict",
+      "--json",
+    ]);
+    const goodRep = JSON.parse(goodRes.stdout);
+    assert.equal(goodRes.code, 0, JSON.stringify(goodRep.findings, null, 2));
+    assert.equal(goodRep.filesScanned, 6);
+  });
+
+  test("init-esco-ios.mjs bootstraps Swift files + 20 Colors.xcassets sets & passes strict audit", () => {
+    const iosDir = path.join(tmpRoot, "ios-app");
+    const run1 = runNode(IOS_BOOTSTRAP, [iosDir, "--all"]);
+    assert.equal(run1.code, 0, run1.stderr);
+    assert.ok(fs.existsSync(path.join(iosDir, "Design/EscoTokens.swift")));
+    assert.ok(fs.existsSync(path.join(iosDir, "Design/EscoFont.swift")));
+    assert.ok(fs.existsSync(path.join(iosDir, "Design/EscoStatus.swift")));
+    assert.ok(fs.existsSync(path.join(iosDir, "Components/EscoStatusPill.swift")));
+    assert.ok(fs.existsSync(path.join(iosDir, "Components/EscoField.swift")));
+    assert.ok(fs.existsSync(path.join(iosDir, "Components/EscoButtons.swift")));
+    assert.ok(fs.existsSync(path.join(iosDir, "Design/Colors.xcassets/Contents.json")));
+    assert.ok(fs.existsSync(path.join(iosDir, "Design/Colors.xcassets/EscoPrimary.colorset/Contents.json")));
+    assert.ok(fs.existsSync(path.join(iosDir, "Design/Colors.xcassets/StatusApprovedFg.colorset/Contents.json")));
+
+    const audit = runNode(IOS_AUDITOR, [iosDir, "--strict", "--json"]);
+    assert.equal(audit.code, 0, audit.stdout);
   });
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
