@@ -17,16 +17,23 @@ jobs:
         with:
           node-version: 20
 
-      - name: Verify SKILL.md frontmatter
+      - name: Verify SKILL.md frontmatter for all bundled skills
         run: |
           node -e '
             const fs = require("fs");
-            const s = fs.readFileSync("skills/esco-design-system/SKILL.md", "utf8");
-            if (!/^---\r?\n[\s\S]*?name:\s*esco-design-system[\s\S]*?description:[\s\S]*?\r?\n---/.test(s)) {
-              console.error("Invalid or missing YAML frontmatter in SKILL.md");
-              process.exit(1);
+            const skills = [
+              ["skills/esco-design-system/SKILL.md", "esco-design-system"],
+              ["skills/uiux-dev-alignment/SKILL.md", "uiux-dev-alignment"],
+            ];
+            for (const [file, name] of skills) {
+              const s = fs.readFileSync(file, "utf8");
+              const re = new RegExp(`^---\\r?\\n[\\s\\S]*?name:\\s*${name}[\\s\\S]*?description:[\\s\\S]*?\\r?\\n---`);
+              if (!re.test(s)) {
+                console.error(`Invalid or missing YAML frontmatter in ${file}`);
+                process.exit(1);
+              }
+              console.log(`${file} frontmatter OK`);
             }
-            console.log("SKILL.md frontmatter OK");
           '
 
       - name: Verify auditor passes on clean Tailwind fixture (--strict)

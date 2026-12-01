@@ -2,6 +2,13 @@
 
 All notable changes to the Esco Design System AI Skill repository are documented here.
 
+## [1.4.0] - 2026-12-01
+
+### Added
+- **Companion Skill `uiux-dev-alignment` (`skills/uiux-dev-alignment/`)**: Framework-agnostic UI/UX <-> Dev functional alignment skill with two operating modes — *Designer -> Dev Async Question Sheet + State Matrix* and *AI Pre-Build Functional Contract Check* — governed by anti-interrogation rules (skip trivial tweaks, inspect codebase first, cap to 3–7 high-impact questions with recommended defaults).
+- **Pattern Question Playbook & Handoff Template**: Added `references/question-playbook.md` (Tables, Forms, Detail/Status Workflows, Search/Filters, Bulk/Export, Permissions, Effort-vs-Impact phrasing) and `assets/DEV_ALIGNMENT_TEMPLATE.md`.
+- **Multi-Skill CI & Docs**: Extended `.github/workflows/ci.yml` frontmatter verification and `README.md` install instructions to cover both `esco-design-system` and `uiux-dev-alignment`.
+
 ## [1.3.0] - 2026-12-01
 
 ### Added

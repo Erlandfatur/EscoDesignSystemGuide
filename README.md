@@ -7,19 +7,26 @@ Built to stop AI UI slop and enforce Esco's **quiet operational clarity** across
 ## What's Inside
 
 ```text
-skills/esco-design-system/
-├── SKILL.md                    # Lean cognitive kernel (<200 lines) loaded on trigger
-├── references/
-│   ├── anti-slop-playbook.md   # Visual, structural, code & Esco copy anti-slop guide
-│   ├── foundations/            # Tokens, color/status, typography/content, layout/responsive, states/motion/a11y/icons, UX hierarchy & non-regression
-│   ├── platforms/              # Web React 19 + Next.js App Router architecture & 9-check PR gate
-│   ├── components/             # All 26 Web components (Usage, Style tokens, HTML/React API, A11y)
-│   └── patterns/               # Upstream tracking for upcoming /patterns/* pages
-├── assets/                     # Drop-in SSOT tokens, Tailwind v4/v3 themes, golden UI components, PR & AGENTS snippets
-└── scripts/
-    ├── init-esco-web.mjs       # 1-command project bootstrapper (tokens, Tailwind, components/ui, PR template)
-    ├── audit-esco-ui.mjs       # Zero-dependency CLI scanner (16 compliance & anti-slop rules + --changed)
-    └── sync-docs-check.mjs     # Detects new tokens or newly published pages on designsystem-pearl.vercel.app
+skills/
+├── esco-design-system/
+│   ├── SKILL.md                    # Lean cognitive kernel (<200 lines) loaded on trigger
+│   ├── references/
+│   │   ├── anti-slop-playbook.md   # Visual, structural, code & Esco copy anti-slop guide
+│   │   ├── foundations/            # Tokens, color/status, typography/content, layout/responsive, states/motion/a11y/icons, UX hierarchy & non-regression
+│   │   ├── platforms/              # Web React 19 + Next.js App Router architecture & 9-check PR gate
+│   │   ├── components/             # All 26 Web components (Usage, Style tokens, HTML/React API, A11y)
+│   │   └── patterns/               # Upstream tracking for upcoming /patterns/* pages
+│   ├── assets/                     # Drop-in SSOT tokens, Tailwind v4/v3 themes, 15 golden TSX primitives, PR & AGENTS snippets
+│   └── scripts/
+│       ├── init-esco-web.mjs       # 1-command project bootstrapper (tokens, Tailwind, components/ui, PR template)
+│       ├── audit-esco-ui.mjs       # Zero-dependency CLI scanner (16 compliance & anti-slop rules + --changed)
+│       └── sync-docs-check.mjs     # Detects new tokens or newly published pages on designsystem-pearl.vercel.app
+└── uiux-dev-alignment/             # Companion skill: UI/UX <-> Dev functional discovery, state matrix & async question sheets
+    ├── SKILL.md                    # 2 modes (Designer->Dev & AI Pre-Build) + anti-interrogation rules
+    ├── references/
+    │   └── question-playbook.md    # Pattern-specific dev questions (Tables, Forms, Workflows, Search, Bulk/Export)
+    └── assets/
+        └── DEV_ALIGNMENT_TEMPLATE.md
 ```
 
 ---
@@ -30,7 +37,11 @@ skills/esco-design-system/
 Works with Antigravity, Claude Code, Cursor, Codex, Trae, and other Agent Skills clients:
 
 ```bash
+# Esco Design System contract (tokens, 15 golden TSX components, 16-rule auditor)
 npx skills add Erlandfatur/EscoDesignSystemGuide --skill esco-design-system
+
+# Companion UI/UX <-> Dev functional alignment skill (question sheets, state matrix, pre-build checks)
+npx skills add Erlandfatur/EscoDesignSystemGuide --skill uiux-dev-alignment
 ```
 
 ### Option 2 — Per-Repository Install (Recommended for Team Projects)
