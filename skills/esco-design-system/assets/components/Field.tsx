@@ -1,5 +1,11 @@
 import { useId } from "react";
-import type { InputHTMLAttributes, Ref, TextareaHTMLAttributes } from "react";
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  Ref,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from "react";
 
 function AlertTriangleIcon() {
   return (
@@ -134,3 +140,67 @@ export function TextAreaField({
   );
 }
 
+export interface SelectFieldProps
+  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "id"> {
+  label: string;
+  help?: string;
+  error?: string;
+  id?: string;
+  selectRef?: Ref<HTMLSelectElement>;
+  children: ReactNode;
+}
+
+/**
+ * Canonical Esco Form Select (40px native <select className="finp">).
+ * Visible label sits above; helper or error sits below, wired with useId + aria-describedby.
+ */
+export function SelectField({
+  label,
+  help,
+  error,
+  id: providedId,
+  required,
+  className,
+  selectRef,
+  children,
+  ...select
+}: SelectFieldProps) {
+  const generatedId = useId();
+  const id = providedId ?? generatedId;
+  const noteId = `${id}-note`;
+  const hasNote = Boolean(error || help);
+
+  return (
+    <div className="field">
+      <label className="field-label" htmlFor={id}>
+        {label}
+        {required && (
+          <span className="field-req" aria-hidden="true">
+            *
+          </span>
+        )}
+      </label>
+      <select
+        ref={selectRef}
+        id={id}
+        required={required}
+        className={["finp", className ?? ""].filter(Boolean).join(" ")}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={hasNote ? noteId : undefined}
+        {...select}
+      >
+        {children}
+      </select>
+      {hasNote && (
+        <p
+          id={noteId}
+          className={error ? "field-error" : "field-help"}
+          role={error ? "alert" : undefined}
+        >
+          {error && <AlertTriangleIcon />}
+          <span>{error ?? help}</span>
+        </p>
+      )}
+    </div>
+  );
+}

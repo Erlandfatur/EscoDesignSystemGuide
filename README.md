@@ -85,8 +85,11 @@ Paste [assets/AGENTS_SNIPPET.md](skills/esco-design-system/assets/AGENTS_SNIPPET
 - `assets/tokens.ts` -> `lib/tokens.ts` (typed mirror for charts/canvas + `familyOf()` status mapper)
 - `assets/breakpoints.ts` -> `lib/breakpoints.ts` (`1180`, `900`, `780`, `640`)
 - `assets/tailwind-v4-theme.css` (Tailwind v4) or `assets/tailwind-v3-preset.ts` (Tailwind v3)
-- `assets/components/` -> `components/ui/` (`Button.tsx`, `Field.tsx`, `StatusPill.tsx`, `Dialog.tsx`) + `styles/esco-ui.css`
+- `assets/components/` -> `components/ui/` (`AppShell.tsx`, `Breadcrumb.tsx`, `Button.tsx`, `Field.tsx`, `Checkbox.tsx`, `StatusPill.tsx`, `Tag.tsx`, `Tabs.tsx`, `RecordCard.tsx`, `RegisterTable.tsx`, `Pagination.tsx`, `Dialog.tsx`, `Menu.tsx`, `Toast.tsx`, `Skeleton.tsx`) + `styles/esco-ui.css`
 - `assets/PULL_REQUEST_TEMPLATE.md` -> `.github/PULL_REQUEST_TEMPLATE.md`
+
+### Visual Component Catalog (`preview/index.html`)
+Open `preview/index.html` directly in any browser to inspect and interact with live Esco tokens (`assets/tokens.css`) and golden component styles (`assets/components/esco-ui.css`) — buttons, loading states, forms, indeterminate checkboxes, status pills, tabs, sortable register table with selection bar, record cards, native `<dialog>`, anchored menus, and toasts — without setting up Next.js. This preview lives outside `assets/` so `init-esco-web.mjs` never copies it into production repositories.
 
 ---
 
@@ -133,6 +136,6 @@ node skills/esco-design-system/scripts/sync-docs-check.mjs --write-manifest
 
 ## Roadmap
 
-- **V1 (Current)**: Web React 19 / Next.js App Router — all 13 live Foundations, 26 Components, dual CSS + Tailwind v3/v4 assets, 14-rule static auditor, upstream sync checker, and compliance evals.
+- **V1 (Current)**: Web React 19 / Next.js App Router — all 13 live Foundations, 26 Components, 15 golden TSX primitives, standalone visual catalog (`preview/index.html`), dual CSS + Tailwind v3/v4 assets, 16-rule static auditor, upstream sync checker, and compliance evals.
 - **Next**: Package as an installable multi-agent Plugin bundle; expand to Flutter & iOS SwiftUI platform modules; sync `/patterns/*` once published upstream.
 

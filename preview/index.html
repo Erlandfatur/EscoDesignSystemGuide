@@ -1,0 +1,1621 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Esco Design System — Golden Component Visual Catalog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../skills/esco-design-system/assets/tokens.css" />
+    <link rel="stylesheet" href="../skills/esco-design-system/assets/components/esco-ui.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--muted);
+      }
+
+      /* Catalog shell (uses Esco tokens exclusively) */
+      .cat-nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        gap: var(--sp-4);
+        min-height: var(--navbar-h);
+        padding: 0 var(--gutter);
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cat-brand {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-3);
+      }
+
+      .cat-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-control);
+        background: var(--primary);
+        color: var(--navy-text);
+        font-size: var(--fs-label);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .cat-brand-title {
+        font-size: var(--fs-section);
+        font-weight: 600;
+        color: var(--fg);
+        line-height: 1.25;
+      }
+
+      .cat-brand-sub {
+        font-size: var(--fs-help);
+        color: var(--fg-3);
+      }
+
+      .cat-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp-1);
+        margin-left: auto;
+      }
+
+      .cat-links a {
+        padding: 6px 10px;
+        border-radius: var(--radius-control);
+        color: var(--fg-2);
+        font-size: var(--fs-sub);
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 120ms ease, color 120ms ease;
+      }
+
+      .cat-links a:hover {
+        background: var(--muted);
+        color: var(--primary);
+      }
+
+      .cat-main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: var(--sp-6) var(--gutter) var(--sp-7);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-6);
+      }
+
+      .cat-page-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--sp-4);
+        padding-bottom: var(--sp-4);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cat-page-head h1 {
+        margin: 0 0 var(--sp-1);
+        font-size: var(--fs-page);
+        font-weight: 400;
+        color: var(--fg);
+      }
+
+      .cat-page-head p {
+        margin: 0;
+        max-width: 680px;
+        font-size: var(--fs-body);
+        color: var(--fg-3);
+      }
+
+      .cat-section {
+        scroll-margin-top: 84px;
+        padding: var(--sp-5);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        background: var(--bg);
+      }
+
+      .cat-sec-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--sp-2);
+        padding-bottom: var(--sp-3);
+        margin-bottom: var(--sp-4);
+        border-bottom: 1px solid var(--border-2);
+      }
+
+      .cat-sec-head h2 {
+        margin: 0;
+        font-size: var(--fs-section);
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      .cat-code-ref {
+        font-family: var(--font-mono);
+        font-size: var(--fs-help);
+        color: var(--fg-3);
+        background: var(--muted);
+        border: 1px solid var(--border-2);
+        border-radius: var(--radius-control);
+        padding: 2px 8px;
+      }
+
+      .cat-subhead {
+        margin: var(--sp-4) 0 var(--sp-2);
+        font-size: var(--fs-label);
+        font-weight: 600;
+        color: var(--fg-3);
+      }
+
+      .cat-subhead:first-of-type {
+        margin-top: 0;
+      }
+
+      .cat-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp-3);
+      }
+
+      .cat-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--sp-4);
+      }
+
+      .cat-swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: var(--sp-3);
+      }
+
+      .swatch {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-field);
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      .swatch-bar {
+        height: 44px;
+        border-bottom: 1px solid var(--border-2);
+      }
+
+      .swatch-meta {
+        padding: var(--sp-2) var(--sp-3);
+      }
+
+      .swatch-name {
+        font-size: var(--fs-label);
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      .swatch-token {
+        font-family: var(--font-mono);
+        font-size: var(--fs-help);
+        color: var(--fg-3);
+      }
+
+      .cat-split {
+        display: grid;
+        grid-template-columns: minmax(280px, 360px) 1fr;
+        gap: var(--sp-4);
+        align-items: start;
+      }
+
+      .cat-kv {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: var(--sp-2) var(--sp-3);
+        font-size: var(--fs-body);
+      }
+
+      .cat-kv dt {
+        color: var(--fg-3);
+        font-size: var(--fs-label);
+        font-weight: 600;
+      }
+
+      .cat-kv dd {
+        margin: 0;
+        color: var(--fg);
+        font-weight: 500;
+      }
+
+      .cat-note {
+        margin: var(--sp-2) 0 0;
+        font-size: var(--fs-help);
+        color: var(--fg-3);
+      }
+
+      .shell-demo {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        overflow: hidden;
+        background: var(--muted);
+      }
+
+      .shell-demo .navbar {
+        position: static;
+      }
+
+      .shell-demo-body {
+        display: flex;
+        min-height: 360px;
+      }
+
+      .shell-demo .sidebar {
+        position: static;
+        transform: none;
+      }
+
+      .shell-demo .sidebar-collapse-btn {
+        display: inline-flex;
+      }
+
+      .shell-demo-main {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .shell-demo-content {
+        padding: var(--sp-4) var(--gutter);
+        color: var(--fg-3);
+        font-size: var(--fs-sub);
+      }
+
+      @media (max-width: 899px) {
+        .cat-split {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 639px) {
+        .cat-nav,
+        .cat-main {
+          padding-left: var(--gutter-sm);
+          padding-right: var(--gutter-sm);
+        }
+
+        .cat-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="cat-nav">
+      <div class="cat-brand">
+        <span class="cat-mark" aria-hidden="true">ED</span>
+        <div>
+          <div class="cat-brand-title">Esco Design System</div>
+          <div class="cat-brand-sub">Visual QA catalog · live tokens.css + esco-ui.css</div>
+        </div>
+      </div>
+      <nav class="cat-links" aria-label="Catalog sections">
+        <a href="#tokens">Tokens</a>
+        <a href="#shell">Shell</a>
+        <a href="#actions">Actions</a>
+        <a href="#inputs">Inputs</a>
+        <a href="#status">Status &amp; tags</a>
+        <a href="#tabs">Tabs</a>
+        <a href="#register">Table &amp; pager</a>
+        <a href="#cards">Cards</a>
+        <a href="#overlays">Overlays</a>
+        <a href="#feedback">Feedback</a>
+      </nav>
+    </header>
+
+    <main class="cat-main">
+      <div class="cat-page-head">
+        <div>
+          <h1>Golden component catalog</h1>
+          <p>
+            Visual verification surface rendered directly from
+            <code>assets/tokens.css</code> and <code>assets/components/esco-ui.css</code>.
+            Every section maps 1:1 to a golden primitive in <code>assets/components/*.tsx</code>.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-demo-toast-top">
+          Verify live toast
+        </button>
+      </div>
+
+      <!-- 1. TOKENS -->
+      <section class="cat-section" id="tokens" aria-labelledby="h-tokens">
+        <div class="cat-sec-head">
+          <h2 id="h-tokens">Color &amp; surface tokens</h2>
+          <span class="cat-code-ref">assets/tokens.css · assets/tokens.ts</span>
+        </div>
+
+        <div class="cat-subhead">Brand navy (scarce ~5% — primary CTA, active nav/tab, focus ring)</div>
+        <div class="cat-swatches">
+          <div class="swatch">
+            <div class="swatch-bar" style="background: var(--primary)"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Primary</div>
+              <div class="swatch-token">--primary (#00467F)</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-bar" style="background: var(--primary-700)"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Primary hover</div>
+              <div class="swatch-token">--primary-700 (#003559)</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-bar" style="background: var(--primary-100)"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Primary tint border</div>
+              <div class="swatch-token">--primary-100</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-bar" style="background: var(--primary-50)"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Selected tint</div>
+              <div class="swatch-token">--primary-50</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-subhead">Neutral surfaces &amp; WCAG AA text ramp</div>
+        <div class="cat-swatches">
+          <div class="swatch">
+            <div class="swatch-bar" style="background: var(--bg)"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Surface</div>
+              <div class="swatch-token">--bg</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-bar" style="background: var(--muted)"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Muted surface</div>
+              <div class="swatch-token">--muted</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-bar" style="background: var(--fg)"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Primary text (11.5:1)</div>
+              <div class="swatch-token">--fg</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-bar" style="background: var(--fg-2)"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Body &amp; labels (8.4:1)</div>
+              <div class="swatch-token">--fg-2</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-bar" style="background: var(--fg-3)"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Metadata (6.2:1)</div>
+              <div class="swatch-token">--fg-3</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-bar" style="background: var(--fg-4)"></div>
+            <div class="swatch-meta">
+              <div class="swatch-name">AA floor (4.7:1)</div>
+              <div class="swatch-token">--fg-4</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1B. APP SHELL & BREADCRUMB -->
+      <section class="cat-section" id="shell" aria-labelledby="h-shell">
+        <div class="cat-sec-head">
+          <h2 id="h-shell">Application shell, sidebar &amp; breadcrumb</h2>
+          <span class="cat-code-ref">AppShell.tsx (AppNavbar, Sidebar, PageHeader) · Breadcrumb.tsx</span>
+        </div>
+
+        <div class="shell-demo">
+          <header class="navbar">
+            <div class="nb-brand">
+              <span class="cat-mark" aria-hidden="true">EL</span>
+              <span>Esco Lifesciences</span>
+            </div>
+            <div class="nb-search">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" aria-label="Search across the whole application" placeholder="Search everything…" />
+            </div>
+            <div class="nb-right">
+              <button type="button" class="tb-bell" aria-label="Notifications — 3 unread" title="Notifications — 3 unread" data-toast="3 unread notifications">
+                <span class="bell-badge" aria-hidden="true">3</span>
+                <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="shell-demo-body">
+            <aside class="sidebar" id="demo-sidebar">
+              <button type="button" class="sidebar-user" aria-label="Account: Frilyan J. Adios, Coordinator">
+                <span class="av" aria-hidden="true">FA</span>
+                <span class="profile-txt">
+                  <span class="un">Frilyan J. Adios</span>
+                  <span class="ur">Coordinator</span>
+                </span>
+                <span class="profile-chev" aria-hidden="true">
+                  <svg class="ic" width="14" height="14" viewBox="0 0 24 24">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <nav class="nav" aria-label="Demo main navigation">
+                <div class="nav-group">Overview</div>
+                <a class="nav-item" href="#shell" data-shell-page="Dashboard" title="Dashboard">
+                  <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                  </svg>
+                  <span>Dashboard</span>
+                </a>
+                <div class="nav-group">Operations</div>
+                <a class="nav-item active" href="#shell" data-shell-page="Service Report" aria-current="page" title="Service Report">
+                  <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                  <span>Service Report</span>
+                </a>
+                <a class="nav-item" href="#shell" data-shell-page="Work Order" title="Work Order">
+                  <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                  <span>Work Order</span>
+                </a>
+              </nav>
+              <button
+                type="button"
+                class="sidebar-collapse-btn"
+                id="btn-shell-collapse"
+                aria-label="Collapse sidebar"
+                title="Collapse sidebar"
+                aria-expanded="true"
+              >
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" id="shell-collapse-icon">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <div class="sidebar-footer">
+                <div class="sf-title">Field Service Management</div>
+                <div class="sf-sub">Service Management System</div>
+              </div>
+            </aside>
+
+            <div class="shell-demo-main">
+              <header class="topbar">
+                <div class="bd-title">
+                  <h1 id="shell-page-title">Service Report</h1>
+                  <nav class="bd-crumb" aria-label="Breadcrumb">
+                    <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                    <b aria-current="page">ZWSE-26-0415</b>
+                    <svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                    <span>Helix Biomed Pte. Ltd.</span>
+                  </nav>
+                </div>
+                <div class="topbar-right">
+                  <button type="button" class="btn btn-sm" data-toast="Returned to Service Report list">Back to list</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-toast="Opening new service report form">Create report</button>
+                </div>
+              </header>
+              <div class="shell-demo-content">
+                Try clicking sidebar links or the bottom chevron to collapse between 240px and 72px. Tab inside the navy sidebar to verify the high-contrast white focus ring.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ACTIONS -->
+      <section class="cat-section" id="actions" aria-labelledby="h-actions">
+        <div class="cat-sec-head">
+          <h2 id="h-actions">Actions</h2>
+          <span class="cat-code-ref">Button.tsx · IconButton · .viewsw</span>
+        </div>
+
+        <div class="cat-subhead">Variants (strictly one filled primary per action region)</div>
+        <div class="cat-row">
+          <button type="button" class="btn btn-primary" id="btn-save-loading">
+            <span class="btn-content">
+              <span class="btn-label">Save schedule</span>
+            </span>
+          </button>
+          <button type="button" class="btn">Discard</button>
+          <button type="button" class="btn btn-ghost">Back to calendar</button>
+          <button type="button" class="btn btn-danger">Cancel schedule</button>
+          <button type="button" class="btn" disabled>Disabled</button>
+        </div>
+        <p class="cat-note">
+          Click <b>Save schedule</b> to verify fixed-width loading state (spinner replaces label visually while preserving width and accessible name).
+          Solid destructive (<code>.btn-solid-danger</code>) appears only inside confirmation dialogs below.
+        </p>
+
+        <div class="cat-subhead">Sizes, icon buttons &amp; segmented control</div>
+        <div class="cat-row">
+          <button type="button" class="btn">Default 40px</button>
+          <button type="button" class="btn btn-md">Medium 36px</button>
+          <button type="button" class="btn btn-sm">Small 32px</button>
+
+          <button type="button" class="icon-btn icon-btn-bordered" aria-label="Refresh register" title="Refresh register">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Table settings" title="Table settings">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+
+          <div class="viewsw" role="group" aria-label="View mode" id="demo-viewsw">
+            <button type="button" class="on" aria-pressed="true" data-mode="register">Register</button>
+            <button type="button" aria-pressed="false" data-mode="split">Split view</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INPUTS & CHECKBOX -->
+      <section class="cat-section" id="inputs" aria-labelledby="h-inputs">
+        <div class="cat-sec-head">
+          <h2 id="h-inputs">Inputs &amp; selection</h2>
+          <span class="cat-code-ref">Field.tsx (TextField, TextAreaField, SelectField) · Checkbox.tsx</span>
+        </div>
+
+        <div class="cat-grid-2">
+          <div class="field">
+            <label class="field-label" for="inp-account">
+              Address service report to <span class="field-req" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="inp-account"
+              class="finp"
+              type="text"
+              placeholder="e.g. Helix Biomed Pte. Ltd."
+              aria-describedby="inp-account-note"
+            />
+            <p id="inp-account-note" class="field-help">
+              For dealer work orders, enter the dealer's name.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="inp-serial">
+              Equipment serial number <span class="field-req" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="inp-serial"
+              class="finp"
+              type="text"
+              value="LA2-"
+              aria-invalid="true"
+              aria-describedby="inp-serial-err"
+            />
+            <p id="inp-serial-err" class="field-error" role="alert">
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span>Enter the full serial number shown on the unit plate.</span>
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="sel-engineer">Service engineer</label>
+            <select id="sel-engineer" class="finp" aria-describedby="sel-engineer-help">
+              <option value="">Select an engineer</option>
+              <option value="ac" selected>Alejandro Cruz</option>
+              <option value="mt">Mei Tan</option>
+              <option value="rn">Rizal Nugroho</option>
+            </select>
+            <p id="sel-engineer-help" class="field-help">
+              One engineer per day in the selected range.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="txt-remarks">Additional remarks</label>
+            <textarea
+              id="txt-remarks"
+              class="ftext"
+              rows="3"
+              placeholder="Note airflow readings or replacement parts needed"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="cat-subhead">Checkboxes &amp; indeterminate select-all</div>
+        <div class="cat-grid-2">
+          <fieldset class="chk-group">
+            <legend class="field-label">Columns to export</legend>
+            <label class="chk">
+              <input type="checkbox" id="chk-all" />
+              <b>Select all columns</b>
+            </label>
+            <label class="chk">
+              <input type="checkbox" class="chk-child" checked />
+              Work order number
+            </label>
+            <label class="chk">
+              <input type="checkbox" class="chk-child" checked />
+              Customer account
+            </label>
+            <label class="chk">
+              <input type="checkbox" class="chk-child" />
+              Assigned engineer
+            </label>
+          </fieldset>
+
+          <fieldset class="chk-group">
+            <legend class="field-label">Document options</legend>
+            <label class="chk">
+              <input type="checkbox" checked />
+              Include service time breakdown
+            </label>
+            <label class="chk is-disabled">
+              <input type="checkbox" checked disabled />
+              Service details <small>Always included.</small>
+            </label>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- 4. STATUS PILLS, STATE CONTROL & TAGS -->
+      <section class="cat-section" id="status" aria-labelledby="h-status">
+        <div class="cat-sec-head">
+          <h2 id="h-status">Status pills, state control &amp; tags</h2>
+          <span class="cat-code-ref">StatusPill.tsx · Tag.tsx</span>
+        </div>
+
+        <div class="cat-subhead">Five canonical status families (read-only .pill mapped via familyOf())</div>
+        <div class="cat-row">
+          <span class="pill b-issued"><span class="d" aria-hidden="true"></span>Confirmed</span>
+          <span class="pill b-approved"><span class="d" aria-hidden="true"></span>Approved</span>
+          <span class="pill b-revision"><span class="d" aria-hidden="true"></span>Awaiting parts</span>
+          <span class="pill b-rejected"><span class="d" aria-hidden="true"></span>Cancelled</span>
+          <span class="pill b-pending"><span class="d" aria-hidden="true"></span>Pending</span>
+        </div>
+
+        <div class="cat-subhead">Interactive StateControl (changeable status with menu)</div>
+        <div class="cat-row">
+          <div class="menu-wrap" id="statectl-wrap">
+            <button
+              type="button"
+              class="statectl b-revision"
+              id="statectl-btn"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="statectl-menu"
+              aria-label="Schedule status: Tentative. Change status"
+            >
+              <span class="d" aria-hidden="true"></span>
+              <span id="statectl-label">Tentative</span>
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="mgmt-menu" id="statectl-menu" role="menu" aria-label="Schedule status" hidden>
+              <div class="mgmt-h" aria-hidden="true">Schedule status</div>
+              <button type="button" role="menuitemradio" aria-checked="true" class="on" data-status="Tentative" data-family="revision">
+                <span class="stm-dot st-revision" aria-hidden="true"></span>
+                <span>Tentative</span>
+              </button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-status="Confirmed" data-family="issued">
+                <span class="stm-dot st-issued" aria-hidden="true"></span>
+                <span>Confirmed</span>
+              </button>
+            </div>
+          </div>
+          <span class="cat-note" style="margin: 0">Click to switch status between Tentative and Confirmed.</span>
+        </div>
+
+        <div class="cat-subhead">Flags, counted chips &amp; tool chips (secondary facts — never status)</div>
+        <div class="cat-row">
+          <span class="flag">Warranty</span>
+          <span class="flag" aria-label="Business unit: Scientific" title="Business unit">Scientific</span>
+          <span class="flag">End user</span>
+          <span class="flag wo-fu-flag needs">Needs follow-up</span>
+          <span class="flag wo-fu-flag planned">Follow-up · 14 Mar</span>
+        </div>
+        <div class="report-cat-svcs" style="margin-top: var(--sp-3)" id="demo-chips">
+          <span class="report-svc-chip">Preventive Maintenance <b>14</b></span>
+          <span class="report-svc-chip">Certification <b>9</b></span>
+          <span class="report-svc-chip">Calibration Service <b>4</b></span>
+          <span class="report-svc-chip extra-chip" hidden>Installation <b>3</b></span>
+          <span class="report-svc-chip extra-chip" hidden>Decontamination <b>2</b></span>
+          <button type="button" class="report-svc-chip more" id="btn-more-chips" aria-expanded="false">+2 more</button>
+        </div>
+        <div class="sd-tools" style="margin-top: var(--sp-3)">
+          <span class="sd-chip">Multimeter</span>
+          <span class="sd-chip">Airflow Meter</span>
+          <span class="sd-chip">Particle Counter</span>
+        </div>
+      </section>
+
+      <!-- 5. TABS -->
+      <section class="cat-section" id="tabs" aria-labelledby="h-tabs">
+        <div class="cat-sec-head">
+          <h2 id="h-tabs">Tabs</h2>
+          <span class="cat-code-ref">Tabs.tsx (ArrowLeft / ArrowRight / Home / End)</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Test report status" id="demo-tablist">
+          <button type="button" role="tab" id="t-all" class="on" aria-selected="true" aria-controls="p-tab" tabindex="0" data-tab="all">
+            All <b>24</b>
+          </button>
+          <button type="button" role="tab" id="t-pass" aria-selected="false" aria-controls="p-tab" tabindex="-1" data-tab="pass">
+            Pass <b>17</b>
+          </button>
+          <button type="button" role="tab" id="t-cond" aria-selected="false" aria-controls="p-tab" tabindex="-1" data-tab="cond">
+            Conditional <b>4</b>
+          </button>
+          <button type="button" role="tab" id="t-fail" aria-selected="false" aria-controls="p-tab" tabindex="-1" data-tab="fail">
+            Fail <b>3</b>
+          </button>
+        </div>
+        <div role="tabpanel" id="p-tab" aria-labelledby="t-all" tabindex="0" style="color: var(--fg-2)">
+          Showing all <b>24</b> test reports across active Esco entities. Use Left/Right arrow keys while focused on a tab.
+        </div>
+      </section>
+
+      <!-- 6. REGISTER TABLE -->
+      <section class="cat-section" id="register" aria-labelledby="h-register">
+        <div class="cat-sec-head">
+          <h2 id="h-register">Register table &amp; selection bar</h2>
+          <span class="cat-code-ref">RegisterTable.tsx · SelectionBar · EmptyState</span>
+        </div>
+
+        <div class="sr-table-scroll" role="region" aria-label="Service reports" tabindex="0">
+          <table class="sr-table" aria-label="Service reports" style="min-width: 820px">
+            <colgroup>
+              <col style="width: 64px" />
+              <col style="width: 156px" />
+              <col style="width: 240px" />
+              <col style="width: 140px" />
+              <col style="width: 110px" />
+              <col style="width: 150px" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="sr-tick">
+                  <label class="sr-ck">
+                    <input type="checkbox" id="sr-select-all" aria-label="Select every report on this page" />
+                  </label>
+                </th>
+                <th scope="col" aria-sort="descending" id="th-sort-no">
+                  <button type="button" class="sr-sort-btn on" id="btn-sort-no">
+                    <span>Service report no</span>
+                    <span class="sar" id="sort-arrow" aria-hidden="true">
+                      <svg class="ic" width="12" height="12" viewBox="0 0 24 24">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  </button>
+                </th>
+                <th scope="col">Customer</th>
+                <th scope="col">Service date</th>
+                <th scope="col" class="ctr">Work orders</th>
+                <th scope="col" class="ctr pin">Status</th>
+              </tr>
+            </thead>
+            <tbody id="sr-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="sr-bulk" id="sr-bulk" role="region" aria-label="Selected service reports" hidden>
+          <span class="sr-bulk-n"><b id="sr-bulk-count">0</b> reports selected</span>
+          <div class="sp"></div>
+          <button type="button" class="btn btn-sm" id="btn-bulk-export">Export selected (0)</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-bulk-download">Download 0 reports</button>
+          <button type="button" class="icon-btn icon-btn-sm" id="btn-bulk-clear" aria-label="Clear the selection" title="Clear the selection">
+            <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sr-foot" style="margin-top: var(--sp-3); border: 1px solid var(--border); border-radius: var(--radius-field)">
+          <span class="lbl">Rows per page</span>
+          <select class="finp" id="pg-size" aria-label="Rows per page">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+          <nav class="sr-pg" id="pg-nav" aria-label="Service reports pagination"></nav>
+          <label class="sr-goto">
+            <span class="lbl">Go to</span>
+            <input class="finp" id="pg-goto" inputmode="numeric" value="1" aria-label="Go to page" />
+          </label>
+          <div class="sp"></div>
+          <span class="sr-total" id="pg-total" role="status" aria-live="polite">
+            Showing <b>1–20</b> of <b>415</b> · Esco Micro Pte. Ltd.
+          </span>
+        </div>
+      </section>
+
+      <!-- 7. RECORD CARDS -->
+      <section class="cat-section" id="cards" aria-labelledby="h-cards">
+        <div class="cat-sec-head">
+          <h2 id="h-cards">Selectable record cards (split-view rail)</h2>
+          <span class="cat-code-ref">RecordCard.tsx · PanelCard</span>
+        </div>
+
+        <div class="cat-split">
+          <div class="jd-card-list" id="demo-rail">
+            <article class="jd-card report-rail-card on" data-record="ZWSE-26-0415">
+              <button type="button" class="jd-card-main" aria-current="true">
+                <span class="jd-card-top">
+                  <span class="jd-card-n">1</span>
+                  <span class="jd-card-time">09:00 to 11:30</span>
+                  <span class="pill b-approved"><span class="d" aria-hidden="true"></span>Open</span>
+                </span>
+                <span class="jd-card-cust"><span>Helix Biomed Pte. Ltd.</span></span>
+                <span class="jd-card-site" title="21 Changi South Street 1, Singapore 486777">21 Changi South Street 1, Singapore 486777</span>
+                <span class="jd-card-meta">PO#: PO-88120 · SVSO#: SVSO-4401</span>
+                <span class="jd-card-meta report-rail-identity">ZWSE-26-0415 · 04 Aug 2026</span>
+              </button>
+            </article>
+
+            <article class="jd-card report-rail-card" data-record="ZWSE-26-0414">
+              <button type="button" class="jd-card-main">
+                <span class="jd-card-top">
+                  <span class="jd-card-n">2</span>
+                  <span class="jd-card-time">13:30 to 15:00</span>
+                  <span class="pill b-revision"><span class="d" aria-hidden="true"></span>Awaiting parts</span>
+                </span>
+                <span class="jd-card-cust"><span>Lumiere Diagnostics Lab</span></span>
+                <span class="jd-card-site" title="10 Biopolis Way, Chromos #04-12">10 Biopolis Way, Chromos #04-12</span>
+                <span class="jd-card-meta">PO#: Not set · SVSO#: SVSO-4398</span>
+                <span class="jd-card-meta report-rail-identity">ZWSE-26-0414 · 03 Aug 2026</span>
+              </button>
+            </article>
+          </div>
+
+          <section class="card" aria-label="Selected record detail">
+            <div class="ch">
+              <span class="t" id="rail-detail-title">ZWSE-26-0415 — Helix Biomed Pte. Ltd.</span>
+            </div>
+            <div class="cb">
+              <dl class="cat-kv" id="rail-detail-kv">
+                <dt>Schedule window</dt>
+                <dd>09:00 to 11:30</dd>
+                <dt>Service engineer</dt>
+                <dd>Alejandro Cruz</dd>
+                <dt>Equipment model</dt>
+                <dd>LA2-4A1-E-M Biological Safety Cabinet</dd>
+                <dt>Reference</dt>
+                <dd>PO-88120 · SVSO-4401</dd>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 8. OVERLAYS (DIALOG & MENU) -->
+      <section class="cat-section" id="overlays" aria-labelledby="h-overlays">
+        <div class="cat-sec-head">
+          <h2 id="h-overlays">Overlays — native dialog &amp; anchored menu</h2>
+          <span class="cat-code-ref">Dialog.tsx · Menu.tsx</span>
+        </div>
+
+        <div class="cat-row">
+          <button type="button" class="btn" id="btn-open-export">Open export dialog</button>
+          <button type="button" class="btn btn-danger" id="btn-open-cancel">Open destructive confirmation</button>
+
+          <div class="menu-wrap" id="mgmt-wrap">
+            <button
+              type="button"
+              class="btn"
+              id="btn-mgmt-trigger"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="mgmt-menu-demo"
+            >
+              Manage schedule
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="mgmt-menu" id="mgmt-menu-demo" role="menu" aria-label="Manage schedule" hidden>
+              <div class="mgmt-h" aria-hidden="true">Manage schedule</div>
+              <button type="button" role="menuitem" data-action="add-wo">Add work order</button>
+              <button type="button" role="menuitem" data-action="email">Email schedule details</button>
+              <div class="mgmt-div" role="separator"></div>
+              <button type="button" role="menuitem" data-action="close">Close schedule</button>
+              <button type="button" role="menuitem" class="danger" data-action="cancel">Cancel schedule</button>
+            </div>
+          </div>
+        </div>
+        <p class="cat-note">
+          Dialogs use native <code>&lt;dialog&gt;</code> + <code>showModal()</code>, trap focus, close on Escape/backdrop, and restore focus to the trigger button.
+        </p>
+      </section>
+
+      <!-- 9. FEEDBACK & SKELETON -->
+      <section class="cat-section" id="feedback" aria-labelledby="h-feedback">
+        <div class="cat-sec-head">
+          <h2 id="h-feedback">Feedback — inline banner, toast &amp; skeleton</h2>
+          <span class="cat-code-ref">Toast.tsx · Skeleton.tsx</span>
+        </div>
+
+        <div class="banner" style="margin-bottom: var(--sp-3)">
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <div>These are the fixed five-state statuses used across every Esco web and mobile module.</div>
+        </div>
+
+        <div class="cat-row" style="margin-bottom: var(--sp-4)">
+          <button type="button" class="btn btn-sm" data-toast="Schedule note saved">Trigger save toast</button>
+          <button type="button" class="btn btn-sm" data-toast="3 reports exported to Excel">Trigger export toast</button>
+        </div>
+
+        <div class="cat-subhead">Skeleton loading rows (mirrors incoming list geometry, zero CLS)</div>
+        <div class="skel-stack" aria-hidden="true">
+          <div class="ncard-skel">
+            <div class="skel sk-ic"></div>
+            <div class="sk-lines">
+              <div class="skel sk-l1"></div>
+              <div class="skel sk-l2"></div>
+              <div class="skel sk-l3"></div>
+            </div>
+          </div>
+          <div class="ncard-skel">
+            <div class="skel sk-ic"></div>
+            <div class="sk-lines">
+              <div class="skel sk-l1"></div>
+              <div class="skel sk-l2"></div>
+              <div class="skel sk-l3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- NATIVE DIALOG: EXPORT -->
+    <dialog class="modal" id="dlg-export" aria-modal="true" aria-labelledby="dlg-export-title">
+      <header class="mh">
+        <span class="mh-tile" aria-hidden="true">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </span>
+        <h2 class="mh-title" id="dlg-export-title">Export schedules</h2>
+        <button type="button" class="icon-btn icon-btn-sm icon-btn-bordered" data-close-dialog aria-label="Close dialog" title="Close dialog">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+      <div class="mb">
+        <div class="field">
+          <label class="field-label" for="exp-format">File format</label>
+          <select id="exp-format" class="finp">
+            <option value="xlsx">Excel workbook (.xlsx)</option>
+            <option value="csv">Comma-separated values (.csv)</option>
+          </select>
+          <p class="field-help">Exports the 12 schedules currently matching your entity filter.</p>
+        </div>
+      </div>
+      <footer class="mf">
+        <button type="button" class="btn" data-close-dialog>Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-export">Export file</button>
+      </footer>
+    </dialog>
+
+    <!-- NATIVE DIALOG: DESTRUCTIVE CONFIRMATION -->
+    <dialog class="modal" id="dlg-cancel" aria-modal="true" aria-labelledby="dlg-cancel-title">
+      <header class="mh state-danger">
+        <span class="mh-tile" aria-hidden="true">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </span>
+        <h2 class="mh-title" id="dlg-cancel-title">Cancel schedule?</h2>
+        <button type="button" class="icon-btn icon-btn-sm icon-btn-bordered" data-close-dialog aria-label="Close dialog" title="Close dialog">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+      <div class="mb">
+        <div class="cancel-context">
+          <b>Helix Biomed Pte. Ltd.</b>
+          <span>SCH-2431 · 3 work orders</span>
+        </div>
+        <p style="margin: 0 0 var(--sp-2)">
+          All work orders (3) in this schedule will return to <b>Pending</b>.
+        </p>
+        <div class="cancel-warning">
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <div>
+            <b>You cannot undo this action.</b>
+            <small>The schedule will be marked Cancelled.</small>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cancel-reason">
+            Reason for cancellation <span class="field-req" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id="cancel-reason"
+            class="ftext"
+            rows="3"
+            placeholder="State why this schedule is being cancelled"
+            aria-describedby="cancel-reason-err"
+          ></textarea>
+          <p id="cancel-reason-err" class="field-error" role="alert" hidden>
+            Enter a reason for cancellation.
+          </p>
+        </div>
+      </div>
+      <footer class="mf">
+        <button type="button" class="btn" data-close-dialog>Keep schedule</button>
+        <button type="button" class="btn btn-solid-danger" id="btn-confirm-cancel">Cancel schedule</button>
+      </footer>
+    </dialog>
+
+    <!-- SINGLE PERSISTENT POLITE LIVE REGION FOR TOASTS -->
+    <div class="esco-toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      (function () {
+        // ---- TOAST ----
+        const toastRegion = document.getElementById("toast-region");
+        let toastTimer = null;
+        function showToast(msg) {
+          clearTimeout(toastTimer);
+          toastRegion.innerHTML = "";
+          const el = document.createElement("div");
+          el.className = "esco-toast";
+          el.textContent = msg;
+          toastRegion.appendChild(el);
+          toastTimer = setTimeout(() => {
+            toastRegion.innerHTML = "";
+          }, 2200);
+        }
+
+        document.getElementById("btn-demo-toast-top").addEventListener("click", () => {
+          showToast("Esco design tokens active");
+        });
+
+        document.querySelectorAll("[data-toast]").forEach((btn) => {
+          btn.addEventListener("click", () => showToast(btn.getAttribute("data-toast")));
+        });
+
+        // ---- LOADING BUTTON (preserves width) ----
+        const saveBtn = document.getElementById("btn-save-loading");
+        saveBtn.addEventListener("click", () => {
+          if (saveBtn.disabled) return;
+          saveBtn.disabled = true;
+          saveBtn.setAttribute("aria-busy", "true");
+          const content = saveBtn.querySelector(".btn-content");
+          const label = content.querySelector(".btn-label");
+          label.classList.add("btn-label-hidden");
+          const sp = document.createElement("span");
+          sp.className = "btn-spinner";
+          sp.setAttribute("aria-hidden", "true");
+          content.prepend(sp);
+          setTimeout(() => {
+            sp.remove();
+            label.classList.remove("btn-label-hidden");
+            saveBtn.disabled = false;
+            saveBtn.removeAttribute("aria-busy");
+            showToast("Schedule saved");
+          }, 1200);
+        });
+
+        // ---- SEGMENTED CONTROL ----
+        const viewsw = document.getElementById("demo-viewsw");
+        viewsw.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", () => {
+            viewsw.querySelectorAll("button").forEach((other) => {
+              const active = other === b;
+              other.classList.toggle("on", active);
+              other.setAttribute("aria-pressed", String(active));
+            });
+            showToast(`Switched to ${b.textContent.trim().toLowerCase()} view`);
+          });
+        });
+
+        // ---- INDETERMINATE CHECKBOX GROUP ----
+        const chkAll = document.getElementById("chk-all");
+        const chkChildren = Array.from(document.querySelectorAll(".chk-child"));
+        function syncChkAll() {
+          const count = chkChildren.filter((c) => c.checked).length;
+          chkAll.checked = count === chkChildren.length;
+          chkAll.indeterminate = count > 0 && count < chkChildren.length;
+        }
+        chkAll.addEventListener("change", () => {
+          chkChildren.forEach((c) => (c.checked = chkAll.checked));
+          syncChkAll();
+        });
+        chkChildren.forEach((c) => c.addEventListener("change", syncChkAll));
+        syncChkAll();
+
+        // ---- COUNT CHIPS +N MORE ----
+        const moreBtn = document.getElementById("btn-more-chips");
+        const extras = Array.from(document.querySelectorAll(".extra-chip"));
+        moreBtn.addEventListener("click", () => {
+          const open = moreBtn.getAttribute("aria-expanded") === "true";
+          extras.forEach((el) => (el.hidden = open));
+          moreBtn.setAttribute("aria-expanded", String(!open));
+          moreBtn.textContent = open ? "+2 more" : "Show less";
+        });
+
+        // ---- TABS WITH KEYBOARD NAV ----
+        const tabCopy = {
+          all: "Showing all 24 test reports across active Esco entities.",
+          pass: "Showing 17 passing certification and calibration reports.",
+          cond: "Showing 4 conditional reports awaiting secondary verification.",
+          fail: "Showing 3 failed test reports requiring corrective maintenance.",
+        };
+        const tablist = document.getElementById("demo-tablist");
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        const panel = document.getElementById("p-tab");
+
+        function selectTab(idx, focus) {
+          tabs.forEach((t, i) => {
+            const on = i === idx;
+            t.classList.toggle("on", on);
+            t.setAttribute("aria-selected", String(on));
+            t.tabIndex = on ? 0 : -1;
+            if (on) {
+              panel.setAttribute("aria-labelledby", t.id);
+              panel.textContent = tabCopy[t.dataset.tab];
+              if (focus) t.focus();
+            }
+          });
+        }
+        tabs.forEach((t, i) => {
+          t.addEventListener("click", () => selectTab(i, false));
+          t.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") {
+              e.preventDefault();
+              selectTab((i + 1) % tabs.length, true);
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              selectTab((i - 1 + tabs.length) % tabs.length, true);
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              selectTab(0, true);
+            } else if (e.key === "End") {
+              e.preventDefault();
+              selectTab(tabs.length - 1, true);
+            }
+          });
+        });
+
+        // ---- REGISTER TABLE (SORT + SELECTION BAR) ----
+        const records = [
+          { no: "ZWSE-26-0415", customer: "Helix Biomed Pte. Ltd.", date: "04 Aug 2026", wo: "1/1", status: "Approved", family: "approved" },
+          { no: "ZWSE-26-0414", customer: "Lumiere Diagnostics Lab", date: "03 Aug 2026", wo: "2/3", status: "Awaiting parts", family: "revision" },
+          { no: "ZWSE-26-0413", customer: "Aurora BioScience Center", date: "02 Aug 2026", wo: "1/1", status: "Confirmed", family: "issued" },
+          { no: "ZWSE-26-0412", customer: "Meridian Pharma Singapore", date: "01 Aug 2026", wo: "0/2", status: "Pending", family: "pending" },
+        ];
+        let sortDir = "desc";
+        const picked = new Set(["ZWSE-26-0415"]);
+        const tbody = document.getElementById("sr-tbody");
+        const selectAllBox = document.getElementById("sr-select-all");
+        const bulkBar = document.getElementById("sr-bulk");
+        const bulkCount = document.getElementById("sr-bulk-count");
+        const bulkExport = document.getElementById("btn-bulk-export");
+        const bulkDownload = document.getElementById("btn-bulk-download");
+        const thSortNo = document.getElementById("th-sort-no");
+        const sortArrow = document.getElementById("sort-arrow");
+
+        function renderTable() {
+          const sorted = [...records].sort((a, b) =>
+            sortDir === "asc" ? a.no.localeCompare(b.no) : b.no.localeCompare(a.no)
+          );
+          tbody.innerHTML = "";
+          for (const r of sorted) {
+            const isPicked = picked.has(r.no);
+            const tr = document.createElement("tr");
+            if (isPicked) tr.className = "picked";
+            tr.innerHTML = `
+              <td class="sr-tick">
+                <label class="sr-ck">
+                  <input type="checkbox" ${isPicked ? "checked" : ""} aria-label="Select ${r.no}" data-row-no="${r.no}" />
+                </label>
+              </td>
+              <td><a href="#cards" class="sr-no">${r.no}</a></td>
+              <td><span class="sr-1line" title="${r.customer}">${r.customer}</span></td>
+              <td style="font-variant-numeric: tabular-nums">${r.date}</td>
+              <td class="ctr" style="font-variant-numeric: tabular-nums">${r.wo}</td>
+              <td class="ctr pin"><span class="pill b-${r.family}"><span class="d" aria-hidden="true"></span>${r.status}</span></td>
+            `;
+            tbody.appendChild(tr);
+          }
+
+          tbody.querySelectorAll("[data-row-no]").forEach((cb) => {
+            cb.addEventListener("change", () => {
+              const id = cb.getAttribute("data-row-no");
+              if (cb.checked) picked.add(id);
+              else picked.delete(id);
+              renderTable();
+            });
+          });
+
+          const count = picked.size;
+          selectAllBox.checked = count === records.length;
+          selectAllBox.indeterminate = count > 0 && count < records.length;
+          bulkBar.hidden = count === 0;
+          bulkCount.textContent = String(count);
+          bulkExport.textContent = `Export selected (${count})`;
+          bulkDownload.textContent = `Download ${count} report${count === 1 ? "" : "s"}`;
+        }
+
+        selectAllBox.addEventListener("change", () => {
+          picked.clear();
+          if (selectAllBox.checked) records.forEach((r) => picked.add(r.no));
+          renderTable();
+        });
+
+        document.getElementById("btn-sort-no").addEventListener("click", () => {
+          sortDir = sortDir === "desc" ? "asc" : "desc";
+          thSortNo.setAttribute("aria-sort", sortDir === "asc" ? "ascending" : "descending");
+          sortArrow.innerHTML =
+            sortDir === "asc"
+              ? '<svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6" /></svg>'
+              : '<svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>';
+          renderTable();
+        });
+
+        document.getElementById("btn-bulk-clear").addEventListener("click", () => {
+          picked.clear();
+          renderTable();
+        });
+        bulkExport.addEventListener("click", () => showToast(`${picked.size} report(s) exported`));
+        bulkDownload.addEventListener("click", () => showToast(`Downloading ${picked.size} report(s)`));
+        renderTable();
+
+        // ---- RECORD CARD RAIL ----
+        const railDetails = {
+          "ZWSE-26-0415": {
+            title: "ZWSE-26-0415 — Helix Biomed Pte. Ltd.",
+            rows: [
+              ["Schedule window", "09:00 to 11:30"],
+              ["Service engineer", "Alejandro Cruz"],
+              ["Equipment model", "LA2-4A1-E-M Biological Safety Cabinet"],
+              ["Reference", "PO-88120 · SVSO-4401"],
+            ],
+          },
+          "ZWSE-26-0414": {
+            title: "ZWSE-26-0414 — Lumiere Diagnostics Lab",
+            rows: [
+              ["Schedule window", "13:30 to 15:00"],
+              ["Service engineer", "Mei Tan"],
+              ["Equipment model", "CCL-170B-8 CO2 Incubator"],
+              ["Reference", "PO#: Not set · SVSO-4398"],
+            ],
+          },
+        };
+        const railCards = Array.from(document.querySelectorAll("#demo-rail .jd-card"));
+        const railTitle = document.getElementById("rail-detail-title");
+        const railKv = document.getElementById("rail-detail-kv");
+
+        railCards.forEach((card) => {
+          const btn = card.querySelector(".jd-card-main");
+          btn.addEventListener("click", () => {
+            railCards.forEach((other) => {
+              const on = other === card;
+              other.classList.toggle("on", on);
+              const ob = other.querySelector(".jd-card-main");
+              if (on) ob.setAttribute("aria-current", "true");
+              else ob.removeAttribute("aria-current");
+            });
+            const data = railDetails[card.dataset.record];
+            railTitle.textContent = data.title;
+            railKv.innerHTML = data.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+          });
+        });
+
+        // ---- ANCHORED MENUS (STATE CONTROL + MANAGE SCHEDULE) ----
+        function wireMenu(wrapId, triggerId, menuId, onPick) {
+          const wrap = document.getElementById(wrapId);
+          const trigger = document.getElementById(triggerId);
+          const menu = document.getElementById(menuId);
+
+          function close(restoreFocus) {
+            if (menu.hidden) return;
+            menu.hidden = true;
+            trigger.setAttribute("aria-expanded", "false");
+            if (restoreFocus) trigger.focus();
+          }
+
+          trigger.addEventListener("click", () => {
+            const nextOpen = menu.hidden;
+            menu.hidden = !nextOpen;
+            trigger.setAttribute("aria-expanded", String(nextOpen));
+            if (nextOpen) {
+              const first = menu.querySelector('button[role^="menuitem"]');
+              first?.focus();
+            }
+          });
+
+          menu.querySelectorAll('button[role^="menuitem"]').forEach((item) => {
+            item.addEventListener("click", () => {
+              close(false);
+              onPick(item);
+            });
+          });
+
+          document.addEventListener("mousedown", (e) => {
+            if (!wrap.contains(e.target)) close(false);
+          });
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !menu.hidden) {
+              e.preventDefault();
+              close(true);
+            }
+          });
+        }
+
+        wireMenu("statectl-wrap", "statectl-btn", "statectl-menu", (item) => {
+          const status = item.dataset.status;
+          const family = item.dataset.family;
+          const btn = document.getElementById("statectl-btn");
+          btn.className = `statectl b-${family}`;
+          btn.setAttribute("aria-label", `Schedule status: ${status}. Change status`);
+          document.getElementById("statectl-label").textContent = status;
+          document.querySelectorAll("#statectl-menu [role='menuitemradio']").forEach((el) => {
+            const on = el === item;
+            el.classList.toggle("on", on);
+            el.setAttribute("aria-checked", String(on));
+          });
+          showToast(`Schedule status updated to ${status}`);
+        });
+
+        // ---- NATIVE DIALOGS WITH FOCUS RETURN ----
+        function wireDialog(dialogId) {
+          const dlg = document.getElementById(dialogId);
+          let triggerEl = null;
+
+          function open(fromEl) {
+            triggerEl = fromEl || document.activeElement;
+            dlg.showModal();
+          }
+
+          dlg.addEventListener("close", () => {
+            if (triggerEl && triggerEl.isConnected) triggerEl.focus();
+            triggerEl = null;
+          });
+
+          dlg.querySelectorAll("[data-close-dialog]").forEach((b) => {
+            b.addEventListener("click", () => dlg.close());
+          });
+
+          let downOnBackdrop = false;
+          dlg.addEventListener("mousedown", (e) => {
+            downOnBackdrop = e.target === dlg;
+          });
+          dlg.addEventListener("click", (e) => {
+            if (downOnBackdrop && e.target === dlg) dlg.close();
+            downOnBackdrop = false;
+          });
+
+          return { dlg, open };
+        }
+
+        const exportDlg = wireDialog("dlg-export");
+        const cancelDlg = wireDialog("dlg-cancel");
+
+        document.getElementById("btn-open-export").addEventListener("click", (e) => exportDlg.open(e.currentTarget));
+        document.getElementById("btn-open-cancel").addEventListener("click", (e) => cancelDlg.open(e.currentTarget));
+
+        document.getElementById("btn-confirm-export").addEventListener("click", () => {
+          const fmt = document.getElementById("exp-format").value.toUpperCase();
+          exportDlg.dlg.close();
+          showToast(`12 schedules exported as ${fmt}`);
+        });
+
+        const reasonInput = document.getElementById("cancel-reason");
+        const reasonErr = document.getElementById("cancel-reason-err");
+        document.getElementById("btn-confirm-cancel").addEventListener("click", () => {
+          if (!reasonInput.value.trim()) {
+            reasonInput.setAttribute("aria-invalid", "true");
+            reasonErr.hidden = false;
+            reasonInput.focus();
+            return;
+          }
+          reasonInput.removeAttribute("aria-invalid");
+          reasonErr.hidden = true;
+          reasonInput.value = "";
+          cancelDlg.dlg.close();
+          showToast("Schedule SCH-2431 cancelled");
+        });
+
+        wireMenu("mgmt-wrap", "btn-mgmt-trigger", "mgmt-menu-demo", (item) => {
+          const act = item.dataset.action;
+          if (act === "cancel") {
+            cancelDlg.open(document.getElementById("btn-mgmt-trigger"));
+          } else {
+            showToast(`${item.textContent.trim()} selected`);
+          }
+        });
+
+        // ---- APP SHELL SIDEBAR COLLAPSE & ACTIVE LINK ----
+        const demoSidebar = document.getElementById("demo-sidebar");
+        const collapseBtn = document.getElementById("btn-shell-collapse");
+        const collapseIcon = document.getElementById("shell-collapse-icon");
+        const shellTitle = document.getElementById("shell-page-title");
+
+        collapseBtn.addEventListener("click", () => {
+          const isCollapsed = demoSidebar.classList.toggle("collapsed");
+          collapseBtn.setAttribute("aria-expanded", String(!isCollapsed));
+          const label = isCollapsed ? "Expand sidebar" : "Collapse sidebar";
+          collapseBtn.setAttribute("aria-label", label);
+          collapseBtn.setAttribute("title", label);
+          collapseIcon.innerHTML = isCollapsed
+            ? '<path d="m9 18 6-6-6-6" />'
+            : '<path d="m15 18-6-6 6-6" />';
+        });
+
+        demoSidebar.querySelectorAll("[data-shell-page]").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            demoSidebar.querySelectorAll("[data-shell-page]").forEach((other) => {
+              const on = other === link;
+              other.classList.toggle("active", on);
+              if (on) other.setAttribute("aria-current", "page");
+              else other.removeAttribute("aria-current");
+            });
+            shellTitle.textContent = link.getAttribute("data-shell-page");
+          });
+        });
+
+        // ---- LIVE PAGINATION (bounded 7-page window) ----
+        const pgTotalRecords = 415;
+        let pgSize = 20;
+        let pgCurrent = 1;
+        const pgSizeSelect = document.getElementById("pg-size");
+        const pgNav = document.getElementById("pg-nav");
+        const pgGoto = document.getElementById("pg-goto");
+        const pgTotalEl = document.getElementById("pg-total");
+
+        function renderPagination() {
+          const pages = Math.max(1, Math.ceil(pgTotalRecords / pgSize));
+          pgCurrent = Math.min(Math.max(1, pgCurrent), pages);
+          const from = Math.max(1, Math.min(pgCurrent - 3, pages - 6));
+          const to = Math.min(pages, from + 6);
+
+          pgNav.innerHTML = "";
+          const prev = document.createElement("button");
+          prev.type = "button";
+          prev.disabled = pgCurrent <= 1;
+          prev.setAttribute("aria-label", "Previous page");
+          prev.innerHTML = '<svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>';
+          prev.addEventListener("click", () => { pgCurrent -= 1; renderPagination(); });
+          pgNav.appendChild(prev);
+
+          function addNum(n) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = String(n);
+            if (n === pgCurrent) {
+              b.className = "on";
+              b.setAttribute("aria-current", "page");
+            }
+            b.addEventListener("click", () => { pgCurrent = n; renderPagination(); });
+            pgNav.appendChild(b);
+          }
+
+          function addEllipsis() {
+            const s = document.createElement("span");
+            s.className = "lbl";
+            s.setAttribute("aria-hidden", "true");
+            s.textContent = "…";
+            pgNav.appendChild(s);
+          }
+
+          if (from > 1) {
+            addNum(1);
+            if (from > 2) addEllipsis();
+          }
+          for (let n = from; n <= to; n++) addNum(n);
+          if (to < pages) {
+            if (to < pages - 1) addEllipsis();
+            addNum(pages);
+          }
+
+          const next = document.createElement("button");
+          next.type = "button";
+          next.disabled = pgCurrent >= pages;
+          next.setAttribute("aria-label", "Next page");
+          next.innerHTML = '<svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>';
+          next.addEventListener("click", () => { pgCurrent += 1; renderPagination(); });
+          pgNav.appendChild(next);
+
+          pgGoto.value = String(pgCurrent);
+          const start = (pgCurrent - 1) * pgSize + 1;
+          const end = Math.min(pgTotalRecords, pgCurrent * pgSize);
+          pgTotalEl.innerHTML = `Showing <b>${start}–${end}</b> of <b>${pgTotalRecords}</b> · Esco Micro Pte. Ltd.`;
+        }
+
+        pgSizeSelect.addEventListener("change", () => {
+          pgSize = Number(pgSizeSelect.value);
+          pgCurrent = 1;
+          renderPagination();
+        });
+
+        function commitGoto() {
+          const pages = Math.max(1, Math.ceil(pgTotalRecords / pgSize));
+          const parsed = Number.parseInt(pgGoto.value.trim(), 10);
+          pgCurrent = Number.isNaN(parsed) ? pgCurrent : Math.min(Math.max(1, parsed), pages);
+          renderPagination();
+        }
+        pgGoto.addEventListener("blur", commitGoto);
+        pgGoto.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            commitGoto();
+          }
+        });
+        renderPagination();
+      })();
+    </script>
+  </body>
+</html>
+

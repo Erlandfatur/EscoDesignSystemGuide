@@ -2,6 +2,16 @@
 
 All notable changes to the Esco Design System AI Skill repository are documented here.
 
+## [1.3.0] - 2026-12-01
+
+### Added
+- **11 Additional Golden TSX Primitives (`skills/esco-design-system/assets/components/`)**: Expanded starter `components/ui/` library from 4 to 15 production-ready, zero-`any` primitives — adding `AppShell.tsx` (`AppNavbar`, `Sidebar` with high-contrast navy focus ring, `PageHeader`), `Breadcrumb.tsx`, `Checkbox.tsx` (native `indeterminate` + `CheckboxGroup`), `Tag.tsx` (`Flag`, `CountChip`, `ToolChip`), `Tabs.tsx` (roving tabindex keyboard navigation + `TabPanel`), `RecordCard.tsx` (`RecordCard`, `PanelCard`), `RegisterTable.tsx` (`RegisterTable`, `SelectionBar`, `EmptyState`), `Pagination.tsx` (register footer + rail variant), `Menu.tsx` (anchored keyboard menu + radio items), `Toast.tsx` (single polite `aria-live` region + `InlineBanner`), `Skeleton.tsx`, plus `SelectField` in `Field.tsx`.
+- **Canonical CSS Harmonization (`assets/components/esco-ui.css`)**: Added token-pure styles for all 15 golden primitives and aliased `.freq`/`.fhelp`/`.ferr`/`.b-open` so canonical docs snippets and TSX components stay 1:1 aligned.
+- **Standalone Visual Component Catalog (`preview/index.html`)**: Zero-dependency browser QA showcase importing `assets/tokens.css` + `assets/components/esco-ui.css` directly (kept outside `assets/` so `init-esco-web.mjs` never copies it into production apps).
+
+### Changed
+- Updated `init-esco-web.mjs`, `SKILL.md`, `AGENTS_SNIPPET.md`, `README.md`, and `evals/test-auditor.mjs` to bootstrap, enforce reuse of, and verify all 15 golden components.
+
 ## [1.2.0] - 2026-11-27
 
 ### Added

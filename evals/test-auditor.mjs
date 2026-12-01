@@ -250,7 +250,7 @@ try {
     assert.equal(res.code, 0, JSON.stringify(report.findings, null, 2));
     assert.equal(report.errors, 0);
     assert.equal(report.warnings, 0);
-    assert.ok(report.filesScanned >= 10, `expected >=10 asset files, got ${report.filesScanned}`);
+    assert.ok(report.filesScanned >= 21, `expected >=21 asset files, got ${report.filesScanned}`);
   });
 
   test("audit-esco-ui.mjs --changed scans only modified files in a Git repo", () => {
@@ -315,8 +315,21 @@ try {
     assert.ok(fs.existsSync(path.join(appDir, "src/styles/esco-ui.css")));
     assert.ok(fs.existsSync(path.join(appDir, "src/lib/tokens.ts")));
     assert.ok(fs.existsSync(path.join(appDir, "src/lib/breakpoints.ts")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/AppShell.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Breadcrumb.tsx")));
     assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Button.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Field.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Checkbox.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/StatusPill.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Tag.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Tabs.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/RecordCard.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/RegisterTable.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Pagination.tsx")));
     assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Dialog.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Menu.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Toast.tsx")));
+    assert.ok(fs.existsSync(path.join(appDir, "src/components/ui/Skeleton.tsx")));
     assert.ok(fs.existsSync(path.join(appDir, ".github/PULL_REQUEST_TEMPLATE.md")));
 
     // Second run without --force skips all existing files cleanly

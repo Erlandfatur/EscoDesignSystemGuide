@@ -120,10 +120,21 @@ function buildCopyPlan(targetDir, styling, useSrc, withComponents, withPrTemplat
   if (withComponents) {
     plan.push(
       { src: path.join(ASSETS_DIR, "components", "esco-ui.css"), dst: dest("styles", "esco-ui.css") },
+      { src: path.join(ASSETS_DIR, "components", "AppShell.tsx"), dst: dest("components", "ui", "AppShell.tsx") },
+      { src: path.join(ASSETS_DIR, "components", "Breadcrumb.tsx"), dst: dest("components", "ui", "Breadcrumb.tsx") },
       { src: path.join(ASSETS_DIR, "components", "Button.tsx"), dst: dest("components", "ui", "Button.tsx") },
       { src: path.join(ASSETS_DIR, "components", "Field.tsx"), dst: dest("components", "ui", "Field.tsx") },
+      { src: path.join(ASSETS_DIR, "components", "Checkbox.tsx"), dst: dest("components", "ui", "Checkbox.tsx") },
       { src: path.join(ASSETS_DIR, "components", "StatusPill.tsx"), dst: dest("components", "ui", "StatusPill.tsx") },
-      { src: path.join(ASSETS_DIR, "components", "Dialog.tsx"), dst: dest("components", "ui", "Dialog.tsx") }
+      { src: path.join(ASSETS_DIR, "components", "Tag.tsx"), dst: dest("components", "ui", "Tag.tsx") },
+      { src: path.join(ASSETS_DIR, "components", "Tabs.tsx"), dst: dest("components", "ui", "Tabs.tsx") },
+      { src: path.join(ASSETS_DIR, "components", "RecordCard.tsx"), dst: dest("components", "ui", "RecordCard.tsx") },
+      { src: path.join(ASSETS_DIR, "components", "RegisterTable.tsx"), dst: dest("components", "ui", "RegisterTable.tsx") },
+      { src: path.join(ASSETS_DIR, "components", "Pagination.tsx"), dst: dest("components", "ui", "Pagination.tsx") },
+      { src: path.join(ASSETS_DIR, "components", "Dialog.tsx"), dst: dest("components", "ui", "Dialog.tsx") },
+      { src: path.join(ASSETS_DIR, "components", "Menu.tsx"), dst: dest("components", "ui", "Menu.tsx") },
+      { src: path.join(ASSETS_DIR, "components", "Toast.tsx"), dst: dest("components", "ui", "Toast.tsx") },
+      { src: path.join(ASSETS_DIR, "components", "Skeleton.tsx"), dst: dest("components", "ui", "Skeleton.tsx") }
     );
   }
 

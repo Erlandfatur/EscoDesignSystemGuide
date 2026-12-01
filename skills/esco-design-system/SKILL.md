@@ -164,7 +164,7 @@ Do **not** guess component classes, measurements, ARIA wiring, or token names fr
   - Feedback (Notification, Toast, Progress & loading, Tooltip): `references/components/feedback.md`
   - Overlays (Dialog, Popover, Menu): `references/components/overlays.md`
 - **Anti-slop UI & copy audit reference**: `references/anti-slop-playbook.md`
-- **Starter files & golden primitives**: `assets/tokens.css`, `assets/tailwind-v4-theme.css`, `assets/tailwind-v3-preset.ts`, `assets/tokens.ts`, `assets/breakpoints.ts`, `assets/PULL_REQUEST_TEMPLATE.md`, `assets/AGENTS_SNIPPET.md`, and `assets/components/` (`Button.tsx`, `Field.tsx`, `StatusPill.tsx`, `Dialog.tsx`, `esco-ui.css`). Bootstrap an entire web repo in one command with `node <skill-dir>/scripts/init-esco-web.mjs --all`.
+- **Starter files & golden primitives (always reuse before writing new UI)**: `assets/tokens.css`, `assets/tailwind-v4-theme.css`, `assets/tailwind-v3-preset.ts`, `assets/tokens.ts`, `assets/breakpoints.ts`, `assets/PULL_REQUEST_TEMPLATE.md`, `assets/AGENTS_SNIPPET.md`, and `assets/components/` (`AppShell.tsx`, `Breadcrumb.tsx`, `Button.tsx`, `Field.tsx`, `Checkbox.tsx`, `StatusPill.tsx`, `Tag.tsx`, `Tabs.tsx`, `RecordCard.tsx`, `RegisterTable.tsx`, `Pagination.tsx`, `Dialog.tsx`, `Menu.tsx`, `Toast.tsx`, `Skeleton.tsx`, `esco-ui.css`). Bootstrap an entire web repo in one command with `node <skill-dir>/scripts/init-esco-web.mjs --all`.
 
 ---
 
