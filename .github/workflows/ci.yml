@@ -38,6 +38,24 @@ jobs:
             }
           '
 
+      - name: Verify plugin and marketplace JSON manifests
+        run: |
+          node -e '
+            const fs = require("fs");
+            const agy = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
+            if (!agy.name || !agy.description || !fs.existsSync(agy.logo)) {
+              console.error("Invalid root plugin.json or missing logo");
+              process.exit(1);
+            }
+            const claudePlugin = JSON.parse(fs.readFileSync(".claude-plugin/plugin.json", "utf8"));
+            const marketplace = JSON.parse(fs.readFileSync(".claude-plugin/marketplace.json", "utf8"));
+            if (!claudePlugin.name || !Array.isArray(marketplace.plugins) || marketplace.plugins.length === 0) {
+              console.error("Invalid Claude Code plugin or marketplace manifest");
+              process.exit(1);
+            }
+            console.log("Plugin manifests OK (Antigravity + Claude Code)");
+          '
+
       - name: Verify auditor passes on clean Tailwind fixture (--strict)
         run: node skills/esco-design-system/scripts/audit-esco-ui.mjs evals/fixtures/clean-esco-tailwind.tsx --strict
 

@@ -2,6 +2,13 @@
 
 All notable changes to the Esco Design System AI Skill repository are documented here.
 
+## [1.6.0] - 2026-12-01
+
+### Added
+- **Multi-Agent Plugin & Marketplace Packaging**: Added root `plugin.json` + `assets/logo.svg` (Antigravity native plugin format) and `.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json` (Claude Code `/plugin marketplace add Erlandfatur/EscoDesignSystemGuide`) bundling all 4 skills (`esco-design-system`, `esco-design-system-flutter`, `esco-design-system-ios`, `uiux-dev-alignment`) as a single installable unit.
+- **Slash Commands (`commands/`)**: Added `/esco-init`, `/esco-audit`, and `/esco-align` plugin commands for 1-step multi-platform bootstrapping, changed-file compliance auditing, and pre-build UI/UX-to-Dev alignment.
+- **CI Manifest Validation**: Added automated JSON and logo validation in `.github/workflows/ci.yml`.
+
 ## [1.5.0] - 2026-12-01
 
 ### Added

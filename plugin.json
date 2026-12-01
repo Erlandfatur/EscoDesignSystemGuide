@@ -1,0 +1,21 @@
+{
+  "name": "esco-design-system",
+  "displayName": "Esco Design System",
+  "version": "1.6.0",
+  "description": "Official Esco Lifesciences multi-platform design system suite (Web React/Next.js, Flutter Material 3, iOS SwiftUI) plus UI/UX-to-Dev functional alignment, golden starter primitives, and deterministic compliance auditors.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Erland Faturrahman",
+    "url": "https://github.com/Erlandfatur"
+  },
+  "homepage": "https://designsystem-pearl.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Erlandfatur/EscoDesignSystemGuide"
+  },
+  "suggestedPrompts": [
+    "Bootstrap Esco Design System tokens and golden components for this project",
+    "Audit my changed UI files against the Esco Design System contract",
+    "Prepare a UI/UX-to-Dev alignment question sheet and state matrix for this feature"
+  ]
+}

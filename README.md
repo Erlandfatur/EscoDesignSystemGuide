@@ -43,7 +43,17 @@ skills/
 
 ## Install for Your AI Coding Tool
 
-### Option 1 — Cross-Agent CLI (`npx skills`)
+### Option 1 — Claude Code Plugin Marketplace (1-Unit Bundle + Slash Commands)
+Installs all 4 skills (`esco-design-system`, `esco-design-system-flutter`, `esco-design-system-ios`, `uiux-dev-alignment`) and slash commands (`/esco-init`, `/esco-audit`, `/esco-align`) as one toggleable plugin:
+
+```bash
+/plugin marketplace add Erlandfatur/EscoDesignSystemGuide
+/plugin install esco-design-system@esco-design-system-marketplace
+```
+
+*(Antigravity also discovers the root [plugin.json](plugin.json) + `assets/logo.svg` + `skills/` bundle directly when installed as a plugin.)*
+
+### Option 2 — Cross-Agent Skills CLI (`npx skills`)
 Works with Antigravity, Claude Code, Cursor, Codex, Trae, and other Agent Skills clients:
 
 ```bash
@@ -60,7 +70,7 @@ npx skills add Erlandfatur/EscoDesignSystemGuide --skill esco-design-system-ios
 npx skills add Erlandfatur/EscoDesignSystemGuide --skill uiux-dev-alignment
 ```
 
-### Option 2 — Per-Repository Install (Recommended for Team Projects)
+### Option 3 — Per-Repository Install (Recommended for Team Projects)
 Copy `skills/esco-design-system/` directly into your Esco web repo so every developer and agent picks it up automatically from Git:
 
 - **Antigravity / Codex / Trae (`.agents/skills/`)**:
@@ -83,7 +93,7 @@ Copy `skills/esco-design-system/` directly into your Esco web repo so every deve
   Copy-Item -Recurse path\to\EscoDesignSystemGuide\skills\esco-design-system .claude\skills\
   ```
 
-### Option 3 — Global Machine-Local Install
+### Option 4 — Global Machine-Local Install
 - **Antigravity**: Copy `skills/esco-design-system/` into `~/.gemini/config/skills/esco-design-system`
 - **Claude Code**: Copy `skills/esco-design-system/` into `~/.claude/skills/esco-design-system`
 
@@ -163,6 +173,6 @@ node skills/esco-design-system/scripts/sync-docs-check.mjs --write-manifest
 
 ## Roadmap
 
-- **V1.5 (Current)**: Full multi-platform suite — **Web (React 19 / Next.js)** (13 Foundations, 26 Components, 15 golden TSX primitives, `preview/index.html`, 16-rule auditor), **Flutter (Material 3)** (explicit Light/Dark `ThemeData` + `EscoStatus`, golden Dart widgets, bootstrapper & Dart auditor), **iOS Native (SwiftUI)** (Apple HIG, Dynamic Type `EscoFont`, auto-generated 20-set `Colors.xcassets`, golden SwiftUI views & Swift auditor), and **UI/UX <-> Dev Alignment** companion skill.
-- **Next**: Package as an installable multi-agent Plugin bundle; sync `/patterns/*` once published upstream.
+- **V1.6 (Current)**: Installable multi-agent **Plugin & Marketplace Bundle** (`plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `assets/logo.svg`, and `/esco-init`, `/esco-audit`, `/esco-align` commands) wrapping all 4 skills — **Web (React 19 / Next.js)**, **Flutter (Material 3)**, **iOS Native (SwiftUI)**, and **UI/UX <-> Dev Alignment**.
+- **Next**: Optional MCP App visual dashboard for live in-IDE audit/catalog browsing; sync `/patterns/*` once published upstream.
 

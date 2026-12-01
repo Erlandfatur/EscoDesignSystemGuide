@@ -1,0 +1,23 @@
+{
+  "name": "esco-design-system",
+  "version": "1.6.0",
+  "description": "Official Esco Lifesciences multi-platform design system bundle for Web (React/Next.js), Flutter (Material 3), iOS Native (SwiftUI), and UI/UX-to-Dev functional alignment with deterministic compliance auditors.",
+  "author": {
+    "name": "Erland Faturrahman",
+    "url": "https://github.com/Erlandfatur"
+  },
+  "homepage": "https://designsystem-pearl.vercel.app/",
+  "repository": "https://github.com/Erlandfatur/EscoDesignSystemGuide",
+  "keywords": [
+    "design-system",
+    "esco",
+    "react",
+    "nextjs",
+    "tailwind",
+    "flutter",
+    "swiftui",
+    "ios",
+    "accessibility",
+    "ui-ux"
+  ]
+}
