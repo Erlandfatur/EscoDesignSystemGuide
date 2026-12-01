@@ -188,23 +188,21 @@ function renderAuditResult(data) {
   $("kpi-warnings").className = totals.warnings > 0 ? "val-warn" : "";
   $("kpi-suppressed").textContent = String(totals.suppressed);
 
-  const issueCount = totals.errors + totals.warnings;
-  const tabCount = $("tab-audit-count");
-  tabCount.textContent = String(issueCount);
-  tabCount.hidden = false;
-
-  const badge = $("audit-status-pill");
-  if (data.passed) {
-    badge.className = "pill b-approved";
-    badge.innerHTML = '<span class="d" aria-hidden="true"></span>Passed';
-  } else {
-    badge.className = "pill b-rejected";
-    badge.innerHTML = '<span class="d" aria-hidden="true"></span>Violations found';
+  if (Array.isArray(data.platforms) && data.platforms.length > 0) {
+    $("detected-badges").innerHTML = data.platforms
+      .map((p) => `<span class="flag">${escapeHtml(p)}</span>`)
+      .join("");
   }
 
   const host = $("audit-findings");
+  const badge = $("audit-status-pill");
+  const tabCount = $("tab-audit-count");
   const runErrors = (data.runs || []).filter((r) => r.errorMessage);
+
   if (runErrors.length > 0) {
+    tabCount.hidden = true;
+    badge.className = "pill b-rejected";
+    badge.innerHTML = '<span class="d" aria-hidden="true"></span>Audit failed';
     host.innerHTML = runErrors
       .map(
         (r) => `
@@ -221,6 +219,39 @@ function renderAuditResult(data) {
     return;
   }
 
+  const issueCount = totals.errors + totals.warnings;
+  tabCount.textContent = String(issueCount);
+  tabCount.hidden = false;
+
+  if (totals.filesScanned === 0) {
+    badge.className = "pill b-pending";
+    badge.innerHTML = '<span class="d" aria-hidden="true"></span>No files scanned';
+    const scopeHint = data.changedOnly
+      ? "No modified or untracked files matched this platform in Git."
+      : `No matching ${(data.platforms || ["target"]).join("/")} files were found at this path.`;
+    host.innerHTML = `
+      <div class="banner">
+        <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </svg>
+        <span>${escapeHtml(scopeHint)} Check the target path, platform auditor, or Git changed-files filter.</span>
+      </div>`;
+    return;
+  }
+
+  if (data.passed && issueCount === 0) {
+    badge.className = "pill b-approved";
+    badge.innerHTML = '<span class="d" aria-hidden="true"></span>Passed';
+  } else if (data.passed) {
+    badge.className = "pill b-revision";
+    badge.innerHTML = '<span class="d" aria-hidden="true"></span>Passed with warnings';
+  } else {
+    badge.className = "pill b-rejected";
+    badge.innerHTML = '<span class="d" aria-hidden="true"></span>Violations found';
+  }
+
   const findings = data.findings || [];
   if (findings.length === 0) {
     host.innerHTML = `
@@ -233,6 +264,17 @@ function renderAuditResult(data) {
       </div>`;
     return;
   }
+
+  const truncationBanner = data.truncated
+    ? `<div class="banner banner-warn" style="margin-bottom: var(--sp-3)">
+        <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+          <path d="M12 9v4"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+        <span>Showing first ${escapeHtml(findings.length)} of ${escapeHtml(data.totalFindings || findings.length)} findings. Narrow the target path or enable Git changed files only to inspect the rest.</span>
+      </div>`
+    : "";
 
   const actionHeader = hostCanMessage ? '<th class="col-action">Action</th>' : "";
   const rows = findings
@@ -265,6 +307,7 @@ function renderAuditResult(data) {
     .join("");
 
   host.innerHTML = `
+    ${truncationBanner}
     <div class="sr-table-scroll">
       <table class="sr-table">
         <thead>
@@ -490,12 +533,20 @@ async function runAuditAction() {
       },
     });
     if (res?.structuredContent) {
-      renderAuditResult(res.structuredContent);
-      showToast(
-        res.structuredContent.passed
-          ? "Audit passed with 0 errors"
-          : `Found ${res.structuredContent.totals.errors} error(s), ${res.structuredContent.totals.warnings} warning(s)`
-      );
+      const sc = res.structuredContent;
+      renderAuditResult(sc);
+      const hasRunErr = (sc.runs || []).some((r) => r.errorMessage);
+      if (hasRunErr) {
+        showToast("Audit failed — check target path");
+      } else if ((sc.totals?.filesScanned || 0) === 0) {
+        showToast("No matching files scanned");
+      } else {
+        showToast(
+          sc.passed
+            ? "Audit passed with 0 errors"
+            : `Found ${sc.totals.errors} error(s), ${sc.totals.warnings} warning(s)`
+        );
+      }
     }
   } catch (err) {
     showToast(`Audit failed: ${err?.message || err}`);
@@ -504,7 +555,22 @@ async function runAuditAction() {
   }
 }
 
+function validateBootTarget() {
+  const input = $("boot-target");
+  const val = input.value.trim();
+  if (!val) {
+    input.setAttribute("aria-invalid", "true");
+    input.focus();
+    showToast("Enter a target project directory first");
+    return null;
+  }
+  input.removeAttribute("aria-invalid");
+  return val;
+}
+
 async function runBootstrapAction(dryRun) {
+  const targetDir = validateBootTarget();
+  if (!targetDir) return;
   const dryBtn = $("btn-boot-dry");
   const applyBtn = $("btn-boot-apply");
   setButtonLoading(dryRun ? dryBtn : applyBtn, true);
@@ -519,7 +585,7 @@ async function runBootstrapAction(dryRun) {
     const res = await app.callServerTool({
       name: "esco_bootstrap_project",
       arguments: {
-        targetDir: $("boot-target").value.trim(),
+        targetDir,
         preset: $("boot-preset").value,
         dryRun,
         force: $("boot-force").checked,
@@ -527,7 +593,7 @@ async function runBootstrapAction(dryRun) {
     });
     const sc = res?.structuredContent;
     $("boot-output").textContent = sc?.output || "No output returned.";
-    showToast(dryRun ? "Preview ready" : "Starter files written");
+    showToast(sc?.ok === false ? "Bootstrap blocked" : dryRun ? "Preview ready" : "Starter files written");
   } catch (err) {
     $("boot-output").textContent = String(err?.message || err);
   } finally {
@@ -537,8 +603,9 @@ async function runBootstrapAction(dryRun) {
 }
 
 function openBootstrapConfirmDialog() {
+  const targetDir = validateBootTarget();
+  if (!targetDir) return;
   const dialog = $("boot-confirm-dialog");
-  const targetDir = $("boot-target").value.trim() || "Current workspace";
   const presetSelect = $("boot-preset");
   const presetLabel = presetSelect.options[presetSelect.selectedIndex]?.text || presetSelect.value;
   const force = $("boot-force").checked;
@@ -655,6 +722,7 @@ document.querySelectorAll("#cat-platform-switch button").forEach((btn) => {
 });
 
 $("catalog-search").addEventListener("input", renderCatalog);
+$("boot-target").addEventListener("input", () => $("boot-target").removeAttribute("aria-invalid"));
 $("btn-run-audit").addEventListener("click", runAuditAction);
 $("btn-boot-dry").addEventListener("click", () => runBootstrapAction(true));
 $("btn-boot-apply").addEventListener("click", openBootstrapConfirmDialog);

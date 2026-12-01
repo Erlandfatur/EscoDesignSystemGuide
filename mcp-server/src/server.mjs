@@ -145,11 +145,9 @@ function runAuditForPlatform(platform, targetDir, changedOnly, strict) {
       ? SCRIPTS.iosAudit
       : SCRIPTS.webAudit;
 
-  const args = [];
+  const args = [targetDir];
   if (changedOnly) {
     args.push("--changed");
-  } else {
-    args.push(targetDir);
   }
   if (strict) args.push("--strict");
   args.push("--json");
@@ -365,6 +363,7 @@ registerAppTool(
         errorMessage: r.errorMessage,
       })),
       findings: allFindings.slice(0, 200),
+      totalFindings: allFindings.length,
       truncated: allFindings.length > 200,
     };
 
@@ -401,9 +400,44 @@ registerAppTool(
     },
   },
   async (args) => {
-    const resolvedDir = path.resolve(args.targetDir || process.cwd());
+    const rawTarget = (args.targetDir || "").trim();
     const dryRun = args.dryRun !== false;
     const force = Boolean(args.force);
+
+    if (!rawTarget) {
+      const msg = "Target project directory is required. Enter an explicit project path before bootstrapping.";
+      return {
+        content: [{ type: "text", text: msg }],
+        structuredContent: {
+          type: "bootstrap_result",
+          targetDir: "",
+          preset: args.preset,
+          dryRun,
+          ok: false,
+          output: msg,
+        },
+      };
+    }
+
+    const resolvedDir = path.resolve(rawTarget);
+    const samePath =
+      process.platform === "win32"
+        ? resolvedDir.toLowerCase() === PLUGIN_ROOT.toLowerCase()
+        : resolvedDir === PLUGIN_ROOT;
+    if (samePath && !dryRun) {
+      const msg = `Refusing to write starter files into the Esco plugin installation directory (${PLUGIN_ROOT}). Choose your target application repository instead.`;
+      return {
+        content: [{ type: "text", text: msg }],
+        structuredContent: {
+          type: "bootstrap_result",
+          targetDir: resolvedDir,
+          preset: args.preset,
+          dryRun,
+          ok: false,
+          output: msg,
+        },
+      };
+    }
 
     let script = SCRIPTS.webInit;
     const cliArgs = [resolvedDir, "--all"];

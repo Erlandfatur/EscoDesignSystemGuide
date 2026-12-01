@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { spawn } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -156,7 +156,18 @@ try {
   assert.equal(scBoot?.ok, true);
   assert.ok(scBoot?.output.includes("EscoPrimary.colorset/Contents.json"));
   assert.equal(fs.existsSync(path.join(tmpDir, "ios-dry")), false, "dryRun must not write files");
-  console.log("  PASS  esco_bootstrap_project (iOS dry-run) previews 20 Colors.xcassets without writing");
+
+  // 6b. esco_bootstrap_project rejects empty targetDir instead of defaulting to process.cwd()
+  const emptyBootRes = await rpc("tools/call", {
+    name: "esco_bootstrap_project",
+    arguments: {
+      targetDir: "   ",
+      preset: "web-css",
+      dryRun: false,
+    },
+  });
+  assert.equal(emptyBootRes.result.structuredContent?.ok, false);
+  console.log("  PASS  esco_bootstrap_project (iOS dry-run) previews 20 Colors.xcassets & rejects empty targetDir");
 
   // 7. esco_run_audit on a single file path (auto-detects platform + safe cwd + fileUri)
   const singleFileRes = await rpc("tools/call", {
@@ -208,7 +219,28 @@ try {
     console.log(`  PASS  esco_check_upstream handled offline error cleanly (${scSync.errorMessage})`);
   }
 
-  console.log("\nAll 8 real MCP App stdio integration checks passed.");
+  // 9. esco_run_audit changedOnly respects targetDir subdirectory scope
+  const scopedRepo = path.join(tmpDir, "scoped-git");
+  fs.mkdirSync(path.join(scopedRepo, "a"), { recursive: true });
+  fs.mkdirSync(path.join(scopedRepo, "b"), { recursive: true });
+  execFileSync("git", ["init"], { cwd: scopedRepo, stdio: "ignore" });
+  fs.writeFileSync(path.join(scopedRepo, "a", "BadA.tsx"), 'export const A = () => <div className="bg-blue-600" />;', "utf8");
+  fs.writeFileSync(path.join(scopedRepo, "b", "BadB.tsx"), 'export const B = () => <div className="bg-red-600" />;', "utf8");
+
+  const scopedRes = await rpc("tools/call", {
+    name: "esco_run_audit",
+    arguments: {
+      targetDir: path.join(scopedRepo, "a"),
+      platform: "web",
+      changedOnly: true,
+    },
+  });
+  const scScoped = scopedRes.result.structuredContent;
+  assert.equal(scScoped?.totals?.filesScanned, 1, JSON.stringify(scScoped));
+  assert.ok(scScoped?.findings?.every((f) => f.file.includes("BadA.tsx")));
+  console.log("  PASS  esco_run_audit changedOnly scopes strictly to targetDir subfolder");
+
+  console.log("\nAll 9 real MCP App stdio integration checks passed.");
 } finally {
   child.kill();
   fs.rmSync(tmpDir, { recursive: true, force: true });

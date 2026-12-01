@@ -382,6 +382,28 @@ try {
     const goodRep = JSON.parse(goodRes.stdout);
     assert.equal(goodRes.code, 0, JSON.stringify(goodRep.findings, null, 2));
     assert.equal(goodRep.filesScanned, 6);
+
+    // Regression: IconButton with nested Icon(...) BEFORE tooltip: must NOT false-positive
+    // and multiline /* ... */ comments without leading * must be ignored
+    const cleanDart = path.join(tmpRoot, "clean_icon_btn.dart");
+    fs.writeFileSync(
+      cleanDart,
+      [
+        "/*",
+        "  Legacy note: Color(0xFFFF0000) and Colors.blue were removed.",
+        "*/",
+        "final okBtn = IconButton(",
+        "  icon: const Icon(Icons.close),",
+        "  tooltip: 'Close dialog',",
+        "  onPressed: () {},",
+        ");",
+      ].join("\n"),
+      "utf8"
+    );
+    const cleanDartRes = runNode(FLUTTER_AUDITOR, [cleanDart, "--strict", "--json"]);
+    const cleanDartRep = JSON.parse(cleanDartRes.stdout);
+    assert.equal(cleanDartRes.code, 0, JSON.stringify(cleanDartRep.findings, null, 2));
+    assert.equal(cleanDartRep.findings.length, 0);
   });
 
   test("init-esco-flutter.mjs bootstraps lib/design + lib/widgets cleanly & passes strict audit", () => {
@@ -433,6 +455,42 @@ try {
     const goodRep = JSON.parse(goodRes.stdout);
     assert.equal(goodRes.code, 0, JSON.stringify(goodRep.findings, null, 2));
     assert.equal(goodRep.filesScanned, 6);
+
+    // Regression: multiline /* ... */ comments without leading * must not trigger false positives
+    const cleanSwift = path.join(tmpRoot, "CleanComment.swift");
+    fs.writeFileSync(
+      cleanSwift,
+      [
+        "/*",
+        "  Legacy: Color(red: 1, green: 0, blue: 0) and .foregroundStyle(.blue)",
+        "*/",
+        "let label = Text(\"Save report\")",
+      ].join("\n"),
+      "utf8"
+    );
+    const cleanSwiftRes = runNode(IOS_AUDITOR, [cleanSwift, "--strict", "--json"]);
+    assert.equal(cleanSwiftRes.code, 0, cleanSwiftRes.stdout);
+  });
+
+  test("audit-esco-ui.mjs ignores multiline block comments and JS !!(expr) boolean coercion", () => {
+    const cleanTsx = path.join(tmpRoot, "CleanCommentsAndBool.tsx");
+    fs.writeFileSync(
+      cleanTsx,
+      [
+        "/*",
+        "  Legacy CSS reference: background: #ff0000; bg-blue-600;",
+        "*/",
+        "export function Check({ a, b }: { a?: string; b?: string }) {",
+        "  const ready = !!(a && b);",
+        "  return <button type=\"button\" disabled={!ready}>Save schedule</button>;",
+        "}",
+      ].join("\n"),
+      "utf8"
+    );
+    const res = runNode(AUDITOR, [cleanTsx, "--strict", "--json"]);
+    const rep = JSON.parse(res.stdout);
+    assert.equal(res.code, 0, JSON.stringify(rep.findings, null, 2));
+    assert.equal(rep.findings.length, 0);
   });
 
   test("init-esco-ios.mjs bootstraps Swift files + 20 Colors.xcassets sets & passes strict audit", () => {

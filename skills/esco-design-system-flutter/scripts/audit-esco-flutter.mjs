@@ -95,14 +95,22 @@ function collectChangedFiles(baseRef, scopeTargets) {
       if (line.trim()) relSet.add(line.trim());
     }
   }
-  const scopeAbs = scopeTargets.map((t) => path.resolve(t));
+  const canonical = (p) => {
+    const r = path.resolve(p);
+    try { return fs.realpathSync.native(r); } catch { return r; }
+  };
+  const scopeAbs = scopeTargets.map((t) => canonical(t));
+  const norm = (p) => (process.platform === "win32" ? p.toLowerCase() : p);
   const files = [];
   for (const rel of relSet) {
     if (isInSkippedDir(rel)) continue;
-    const abs = path.resolve(repoRoot, rel);
+    const abs = canonical(path.resolve(repoRoot, rel));
     if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) continue;
     if (path.extname(abs).toLowerCase() !== ".dart") continue;
-    if (scopeAbs.length > 0 && !scopeAbs.some((s) => abs === s || abs.startsWith(s + path.sep))) continue;
+    if (scopeAbs.length > 0) {
+      const na = norm(abs);
+      if (!scopeAbs.some((s) => { const ns = norm(s); return na === ns || na.startsWith(ns + path.sep); })) continue;
+    }
     files.push(abs);
   }
   return files.sort();
@@ -146,6 +154,33 @@ function indexToLine(text, idx) {
   return line;
 }
 
+function extractBalancedParens(text, openIdx, maxLen = 1200) {
+  let depth = 0;
+  let quote = null;
+  const end = Math.min(text.length, openIdx + maxLen);
+  for (let i = openIdx; i < end; i++) {
+    const ch = text[i];
+    if (quote) {
+      if (ch === "\\" && i + 1 < end) {
+        i++;
+        continue;
+      }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"') {
+      quote = ch;
+      continue;
+    }
+    if (ch === "(") depth++;
+    else if (ch === ")") {
+      depth--;
+      if (depth === 0) return text.slice(openIdx + 1, i);
+    }
+  }
+  return text.slice(openIdx + 1, end);
+}
+
 function auditFile(filePath) {
   const content = fs.readFileSync(filePath, "utf8");
   const lines = content.split(/\r?\n/);
@@ -172,10 +207,13 @@ function auditFile(filePath) {
   const noComments = content
     .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
     .replace(/(^|\s)\/\/[^\n]*/g, (m, p1) => p1 + " ".repeat(m.length - p1.length));
+  const codeLines = noComments.split(/\r?\n/);
 
-  // Multiline IconButton(...) missing tooltip:
-  for (const m of noComments.matchAll(/\bIconButton\s*\(([\s\S]{0,400}?)\)/g)) {
-    if (!/\btooltip\s*:/.test(m[1])) {
+  // Multiline IconButton(...) missing tooltip: (balanced parentheses handle nested Icon(...))
+  for (const m of noComments.matchAll(/\bIconButton\s*\(/g)) {
+    const openIdx = m.index + m[0].length - 1;
+    const argsText = extractBalancedParens(noComments, openIdx);
+    if (!/\btooltip\s*:/.test(argsText)) {
       add("ESCO-FL-A11Y-002", "WARN", indexToLine(noComments, m.index), "IconButton is missing `tooltip:` — Flutter uses tooltip as the TalkBack/VoiceOver semantic label.");
     }
   }
@@ -196,7 +234,7 @@ function auditFile(filePath) {
     }
   }
 
-  lines.forEach((rawLine, idx) => {
+  codeLines.forEach((rawLine, idx) => {
     const lineNum = idx + 1;
     const trimmed = rawLine.trim();
     if (!trimmed || trimmed.startsWith("//") || trimmed.startsWith("/*") || trimmed.startsWith("*")) return;

@@ -195,17 +195,30 @@ function collectChangedGitFiles(baseRef, scopeTargets) {
     }
   }
 
-  const scopeAbs = scopeTargets.map((t) => path.resolve(t));
+  const canonical = (p) => {
+    const r = path.resolve(p);
+    try {
+      return fs.realpathSync.native(r);
+    } catch {
+      return r;
+    }
+  };
+  const scopeAbs = scopeTargets.map((t) => canonical(t));
+  const norm = (p) => (process.platform === "win32" ? p.toLowerCase() : p);
   const files = [];
 
   for (const rel of candidateRelPaths) {
     if (isInSkippedDir(rel)) continue;
-    const abs = path.resolve(repoRoot, rel);
+    const abs = canonical(path.resolve(repoRoot, rel));
     if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) continue;
     if (!SUPPORTED_EXTS.has(path.extname(abs).toLowerCase())) continue;
 
     if (scopeAbs.length > 0) {
-      const withinScope = scopeAbs.some((s) => abs === s || abs.startsWith(s + path.sep));
+      const na = norm(abs);
+      const withinScope = scopeAbs.some((s) => {
+        const ns = norm(s);
+        return na === ns || na.startsWith(ns + path.sep);
+      });
       if (!withinScope) continue;
     }
     files.push(abs);
@@ -312,13 +325,15 @@ function auditFile(filePath) {
     }
   }
 
+  // Strip block and line comments while preserving newlines so line numbers stay exact
+  const contentNoComments = content
+    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, (m) => m.replace(/[^\n]/g, " "))
+    .replace(/(^|\s)\/\/[^\n]*/g, (m, p1) => p1 + " ".repeat(m.length - p1.length));
+  const codeLines = contentNoComments.split(/\r?\n/);
+
   // ESCO-A11Y-001, ESCO-A11Y-003, ESCO-A11Y-004, ESCO-SLOP-002, ESCO-COPY-001 (multiline-safe JSX scan)
   if (isJsx) {
-    // Strip comments while preserving newlines so line numbers remain exact
-    const contentNoComments = content
-      .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
-      .replace(/\{\/\*[\s\S]*?\*\/\}/g, (m) => m.replace(/[^\n]/g, " "))
-      .replace(/(^|\s)\/\/[^\n]*/g, (m, p1) => p1 + " ".repeat(m.length - p1.length));
 
     // Multiline clickable <div> / <span>
     const clickableNonInteractiveRe = new RegExp(`<(?:div|span)\\b(${JSX_ATTRS})>`, "gs");
@@ -478,9 +493,9 @@ function auditFile(filePath) {
       cp.re.lastIndex = 0;
       for (const m of contentNoComments.matchAll(cp.re)) {
         if (cp.re.source === "!!+") {
-          // Ignore JS boolean coercion like `!!error` or `!!value`
+          // Ignore JS boolean coercion like `!!error`, `!!(a && b)`, or `!![0]`
           const after = contentNoComments.slice(m.index + m[0].length, m.index + m[0].length + 2);
-          if (/^[a-zA-Z_$]/.test(after)) continue;
+          if (/^[a-zA-Z_$([]/.test(after)) continue;
         }
         add("ESCO-COPY-001", "WARN", indexToLine(contentNoComments, m.index), cp.msg);
       }
@@ -489,8 +504,8 @@ function auditFile(filePath) {
 
   const fileHasFocusVisible = /:focus-visible\b/.test(content);
 
-  // Line-by-line checks
-  lines.forEach((rawLine, idx) => {
+  // Line-by-line checks (runs on comment-stripped lines so multiline /* ... */ blocks never false-positive)
+  codeLines.forEach((rawLine, idx) => {
     const lineNum = idx + 1;
     const trimmed = rawLine.trim();
     if (!trimmed || isCommentLine(trimmed)) return;

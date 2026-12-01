@@ -83,14 +83,22 @@ function collectChangedFiles(baseRef, scopeTargets) {
       if (line.trim()) relSet.add(line.trim());
     }
   }
-  const scopeAbs = scopeTargets.map((t) => path.resolve(t));
+  const canonical = (p) => {
+    const r = path.resolve(p);
+    try { return fs.realpathSync.native(r); } catch { return r; }
+  };
+  const scopeAbs = scopeTargets.map((t) => canonical(t));
+  const norm = (p) => (process.platform === "win32" ? p.toLowerCase() : p);
   const files = [];
   for (const rel of relSet) {
     if (isInSkippedDir(rel)) continue;
-    const abs = path.resolve(repoRoot, rel);
+    const abs = canonical(path.resolve(repoRoot, rel));
     if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) continue;
     if (path.extname(abs).toLowerCase() !== ".swift") continue;
-    if (scopeAbs.length > 0 && !scopeAbs.some((s) => abs === s || abs.startsWith(s + path.sep))) continue;
+    if (scopeAbs.length > 0) {
+      const na = norm(abs);
+      if (!scopeAbs.some((s) => { const ns = norm(s); return na === ns || na.startsWith(ns + path.sep); })) continue;
+    }
     files.push(abs);
   }
   return files.sort();
@@ -159,6 +167,7 @@ function auditFile(filePath) {
   const noComments = content
     .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
     .replace(/(^|\s)\/\/[^\n]*/g, (m, p1) => p1 + " ".repeat(m.length - p1.length));
+  const codeLines = noComments.split(/\r?\n/);
 
   // Multiple .buttonStyle(.borderedProminent) within 20 lines
   const promLines = [];
@@ -176,7 +185,7 @@ function auditFile(filePath) {
     }
   }
 
-  lines.forEach((rawLine, idx) => {
+  codeLines.forEach((rawLine, idx) => {
     const lineNum = idx + 1;
     const trimmed = rawLine.trim();
     if (!trimmed || trimmed.startsWith("//") || trimmed.startsWith("/*") || trimmed.startsWith("*")) return;
