@@ -338,6 +338,29 @@ async function runBootstrapAction(dryRun) {
   }
 }
 
+function formatUpstreamResult(sc) {
+  if (!sc?.ok) return sc?.errorMessage || "Could not reach upstream.";
+  if (sc.hasDrift) {
+    return JSON.stringify(
+      {
+        sourceUrl: sc.sourceUrl,
+        baselineDate: sc.baselineDate,
+        graduatedFromComingSoon: sc.graduatedFromComingSoon || [],
+        newlyLive: sc.newlyLive || [],
+        removedLive: sc.removedLive || [],
+        newComingSoon: sc.newComingSoon || [],
+        addedTokens: sc.addedTokens || [],
+        removedTokens: sc.removedTokens || [],
+        changedTokens: sc.changedTokens || [],
+      },
+      null,
+      2
+    );
+  }
+  const baseline = sc.baselineDate ? `baseline ${sc.baselineDate}: ` : "";
+  return `In sync with ${sc.sourceUrl} (${baseline}${sc.liveRoutesCount} live routes, ${sc.fsmTokenCount} FSM tokens).`;
+}
+
 async function runUpstreamSync() {
   const btn = $("btn-check-upstream");
   btn.disabled = true;
@@ -349,14 +372,9 @@ async function runUpstreamSync() {
       arguments: {},
     });
     const sc = res?.structuredContent;
-    if (!sc?.ok) {
-      $("sync-output").textContent = sc?.errorMessage || "Could not reach upstream.";
-    } else if (sc.hasDrift) {
-      $("sync-output").textContent = JSON.stringify(sc.diff || sc, null, 2);
-      showToast("Upstream drift detected");
-    } else {
-      $("sync-output").textContent = `In sync with ${sc.sourceUrl} (${sc.liveRoutesCount} live routes, ${sc.fsmTokenCount} FSM tokens).`;
-      showToast("Design system is in sync with upstream");
+    $("sync-output").textContent = formatUpstreamResult(sc);
+    if (sc?.ok) {
+      showToast(sc.hasDrift ? "Upstream drift detected" : "Design system is in sync with upstream");
     }
   } catch (err) {
     $("sync-output").textContent = String(err?.message || err);
@@ -397,11 +415,7 @@ app.ontoolresult = (result) => {
     renderAuditResult(sc);
   } else if (sc.type === "upstream_result") {
     switchTab("sync");
-    $("sync-output").textContent = sc.ok
-      ? sc.hasDrift
-        ? JSON.stringify(sc.diff || sc, null, 2)
-        : `In sync with ${sc.sourceUrl}`
-      : sc.errorMessage || "Sync failed";
+    $("sync-output").textContent = formatUpstreamResult(sc);
   }
 };
 

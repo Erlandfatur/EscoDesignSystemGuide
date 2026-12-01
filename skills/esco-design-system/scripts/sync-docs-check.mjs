@@ -171,7 +171,24 @@ async function main() {
     const diff = diffSnapshots(prev, live);
 
     if (jsonOut) {
-      console.log(JSON.stringify({ inSync: !diff.hasDrift, baselineDate: prev.snapshotDate, ...diff }, null, 2));
+      console.log(
+        JSON.stringify(
+          {
+            inSync: !diff.hasDrift,
+            sourceUrl: live.sourceUrl,
+            baselineDate: prev.snapshotDate,
+            snapshotDate: live.snapshotDate,
+            totalRoutes: live.totalRoutes,
+            liveRoutesCount: live.liveRoutes.length,
+            comingSoonCount: live.comingSoonRoutes.length,
+            fsmTokenCount: live.fsmTokenCount,
+            fsmTokenHash: live.fsmTokenHash,
+            ...diff,
+          },
+          null,
+          2
+        )
+      );
     } else if (!diff.hasDrift) {
       console.log(`IN SYNC with Esco Design System (baseline ${prev.snapshotDate}: ${live.liveRoutes.length} live routes, ${live.fsmTokenCount} tokens).`);
     } else {

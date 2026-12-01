@@ -53,13 +53,13 @@ child.stdout.on("data", (chunk) => {
 });
 
 let nextId = 1;
-function rpc(method, params = {}) {
+function rpc(method, params = {}, timeoutMs = 10000) {
   const id = nextId++;
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       pending.delete(id);
       reject(new Error(`Timeout waiting for ${method} (stderr: ${stderrBuf})`));
-    }, 10000);
+    }, timeoutMs);
 
     pending.set(id, {
       resolve: (msg) => {
@@ -158,7 +158,42 @@ try {
   assert.equal(fs.existsSync(path.join(tmpDir, "ios-dry")), false, "dryRun must not write files");
   console.log("  PASS  esco_bootstrap_project (iOS dry-run) previews 20 Colors.xcassets without writing");
 
-  console.log("\nAll 6 real MCP App stdio integration checks passed.");
+  // 7. esco_run_audit on a single file path (auto-detects platform + safe cwd)
+  const singleFileRes = await rpc("tools/call", {
+    name: "esco_run_audit",
+    arguments: {
+      targetDir: path.join(REPO_ROOT, "skills/esco-design-system/assets/components/Field.tsx"),
+      platform: "auto",
+      strict: true,
+    },
+  });
+  const scSingle = singleFileRes.result.structuredContent;
+  assert.equal(scSingle?.type, "audit_result");
+  assert.deepEqual(scSingle?.platforms, ["web"]);
+  assert.equal(scSingle?.passed, true, JSON.stringify(scSingle?.runs));
+  assert.equal(scSingle?.totals?.filesScanned, 1);
+  console.log("  PASS  esco_run_audit scans a single file path cleanly (Field.tsx, passed=true)");
+
+  // 8. esco_check_upstream structured contract check (never leaks undefined)
+  const syncRes = await rpc("tools/call", { name: "esco_check_upstream", arguments: {} }, 25000);
+  const scSync = syncRes.result.structuredContent;
+  const syncText = syncRes.result.content?.[0]?.text || "";
+  assert.equal(scSync?.type, "upstream_result");
+  assert.equal(syncText.includes("undefined"), false, `Unexpected undefined in output: ${syncText}`);
+  if (scSync?.ok) {
+    assert.ok(typeof scSync.sourceUrl === "string" && scSync.sourceUrl.startsWith("https://"));
+    assert.ok(typeof scSync.baselineDate === "string" && scSync.baselineDate.length >= 8);
+    assert.ok(scSync.liveRoutesCount >= 100);
+    assert.ok(scSync.fsmTokenCount >= 100);
+    console.log(
+      `  PASS  esco_check_upstream returned valid metadata (${scSync.liveRoutesCount} live routes, ${scSync.fsmTokenCount} FSM tokens)`
+    );
+  } else {
+    assert.ok(typeof scSync.errorMessage === "string" && scSync.errorMessage.length > 0);
+    console.log(`  PASS  esco_check_upstream handled offline error cleanly (${scSync.errorMessage})`);
+  }
+
+  console.log("\nAll 8 real MCP App stdio integration checks passed.");
 } finally {
   child.kill();
   fs.rmSync(tmpDir, { recursive: true, force: true });

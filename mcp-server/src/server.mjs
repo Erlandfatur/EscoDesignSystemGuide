@@ -57,18 +57,28 @@ function runNodeScript(scriptPath, args, cwd) {
   }
 }
 
-function detectPlatforms(dir) {
+function detectPlatforms(targetPath) {
   const detected = [];
-  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
+  if (!fs.existsSync(targetPath)) {
     return detected;
   }
-  if (fs.existsSync(path.join(dir, "package.json"))) {
+  const stat = fs.statSync(targetPath);
+  if (stat.isFile()) {
+    const ext = path.extname(targetPath).toLowerCase();
+    if (ext === ".dart") return ["flutter"];
+    if (ext === ".swift") return ["ios"];
+    return ["web"];
+  }
+  if (!stat.isDirectory()) {
+    return detected;
+  }
+  if (fs.existsSync(path.join(targetPath, "package.json"))) {
     detected.push("web");
   }
-  if (fs.existsSync(path.join(dir, "pubspec.yaml"))) {
+  if (fs.existsSync(path.join(targetPath, "pubspec.yaml"))) {
     detected.push("flutter");
   }
-  const entries = fs.readdirSync(dir);
+  const entries = fs.readdirSync(targetPath);
   if (
     entries.includes("Package.swift") ||
     entries.some((e) => e.endsWith(".xcodeproj") || e.endsWith(".xcworkspace"))
@@ -118,7 +128,14 @@ function runAuditForPlatform(platform, targetDir, changedOnly, strict) {
   if (strict) args.push("--strict");
   args.push("--json");
 
-  const res = runNodeScript(script, args, targetDir);
+  const cwd =
+    fs.existsSync(targetDir) && fs.statSync(targetDir).isDirectory()
+      ? targetDir
+      : fs.existsSync(path.dirname(targetDir))
+      ? path.dirname(targetDir)
+      : process.cwd();
+
+  const res = runNodeScript(script, args, cwd);
   try {
     const parsed = JSON.parse(res.stdout);
     return {
@@ -411,21 +428,33 @@ registerAppTool(
   },
   async () => {
     const res = runNodeScript(SCRIPTS.upstreamSync, ["--json"], PLUGIN_ROOT);
+    const manifest = readManifestSummary();
     try {
       const parsed = JSON.parse(res.stdout);
+      const sourceUrl = parsed.sourceUrl || manifest.sourceUrl;
+      const baselineDate = parsed.baselineDate || manifest.snapshotDate;
+      const liveRoutesCount = parsed.liveRoutesCount ?? manifest.liveRoutesCount;
+      const fsmTokenCount = parsed.fsmTokenCount ?? manifest.fsmTokenCount;
+      const normalized = {
+        ...parsed,
+        sourceUrl,
+        baselineDate,
+        liveRoutesCount,
+        fsmTokenCount,
+      };
       return {
         content: [
           {
             type: "text",
-            text: parsed.hasDrift
-              ? `Upstream drift detected against ${parsed.sourceUrl}.`
-              : `In sync with ${parsed.sourceUrl} (${parsed.liveRoutesCount} live routes, ${parsed.fsmTokenCount} FSM tokens).`,
+            text: normalized.hasDrift
+              ? `Upstream drift detected against ${sourceUrl} (baseline ${baselineDate}).`
+              : `In sync with ${sourceUrl} (baseline ${baselineDate}: ${liveRoutesCount} live routes, ${fsmTokenCount} FSM tokens).`,
           },
         ],
         structuredContent: {
           type: "upstream_result",
           ok: true,
-          ...parsed,
+          ...normalized,
         },
       };
     } catch {
