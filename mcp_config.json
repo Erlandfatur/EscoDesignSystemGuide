@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "esco-dashboard": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/mcp-server/bundle/server.mjs"]
+    }
+  }
+}

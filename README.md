@@ -43,15 +43,15 @@ skills/
 
 ## Install for Your AI Coding Tool
 
-### Option 1 — Claude Code Plugin Marketplace (1-Unit Bundle + Slash Commands)
-Installs all 4 skills (`esco-design-system`, `esco-design-system-flutter`, `esco-design-system-ios`, `uiux-dev-alignment`) and slash commands (`/esco-init`, `/esco-audit`, `/esco-align`) as one toggleable plugin:
+### Option 1 — Plugin Bundle + Interactive MCP App Dashboard (Claude Code & Antigravity)
+Installs all 4 skills (`esco-design-system`, `esco-design-system-flutter`, `esco-design-system-ios`, `uiux-dev-alignment`), slash commands (`/esco-init`, `/esco-audit`, `/esco-align`), and the **self-contained Esco MCP App Dashboard** (zero `npm install` needed — pre-bundled in `mcp-server/bundle/`):
 
 ```bash
 /plugin marketplace add Erlandfatur/EscoDesignSystemGuide
 /plugin install esco-design-system@esco-design-system-marketplace
 ```
 
-*(Antigravity also discovers the root [plugin.json](plugin.json) + `assets/logo.svg` + `skills/` bundle directly when installed as a plugin.)*
+*(Antigravity also discovers [plugin.json](plugin.json) + [mcp_config.json](mcp_config.json) + `assets/logo.svg` + `skills/` directly, adding the **Esco Design System** dashboard to the side pane `+` menu and left sidebar.)*
 
 ### Option 2 — Cross-Agent Skills CLI (`npx skills`)
 Works with Antigravity, Claude Code, Cursor, Codex, Trae, and other Agent Skills clients:
@@ -173,6 +173,6 @@ node skills/esco-design-system/scripts/sync-docs-check.mjs --write-manifest
 
 ## Roadmap
 
-- **V1.6 (Current)**: Installable multi-agent **Plugin & Marketplace Bundle** (`plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `assets/logo.svg`, and `/esco-init`, `/esco-audit`, `/esco-align` commands) wrapping all 4 skills — **Web (React 19 / Next.js)**, **Flutter (Material 3)**, **iOS Native (SwiftUI)**, and **UI/UX <-> Dev Alignment**.
-- **Next**: Optional MCP App visual dashboard for live in-IDE audit/catalog browsing; sync `/patterns/*` once published upstream.
+- **V1.7 (Current)**: Multi-agent **Plugin & Marketplace Bundle** + **Interactive MCP App Dashboard** (`mcp-server/bundle/server.mjs` + self-contained CSP-safe `dashboard.html` with Live Audit Board, Web/Flutter/iOS Token & Component Explorer, 1-Click Bootstrapper, and Upstream Sync Monitor) alongside all 4 skills (**Web**, **Flutter**, **iOS SwiftUI**, **UI/UX <-> Dev Alignment**).
+- **Next**: Sync `/patterns/*` guides once published upstream on `designsystem-pearl.vercel.app`.
 

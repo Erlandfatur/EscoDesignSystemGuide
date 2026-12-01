@@ -1,0 +1,19 @@
+{
+  "name": "esco-design-system-mcp-app",
+  "version": "1.7.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP App interactive dashboard server for the Esco Design System multi-platform plugin",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node bundle/server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "latest",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

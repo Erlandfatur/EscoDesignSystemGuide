@@ -2,6 +2,13 @@
 
 All notable changes to the Esco Design System AI Skill repository are documented here.
 
+## [1.7.0] - 2026-12-01
+
+### Added
+- **Interactive MCP App Dashboard (`mcp-server/`, `mcp_config.json`, `.mcp.json`)**: Pre-bundled zero-install MCP App server (`mcp-server/bundle/server.mjs`) and self-contained CSP-compliant HTML UI (`ui://esco/dashboard.html`, MIME `text/html;profile=mcp-app`) for Antigravity (`aux_pane` & `global` sidebar entrypoints) and Claude Code.
+- **Dashboard Capabilities**: Live Multi-Platform Audit Board (`esco_run_audit` + "Ask AI to fix" via `app.sendMessage`), Web/Flutter/iOS Tokens & Golden Components Explorer (Light/Dark host-theme aware), 1-Click Dry-Run/Apply Bootstrapper (`esco_bootstrap_project`), and Live Upstream Sync Monitor (`esco_check_upstream`).
+- **End-to-End MCP Stdio Protocol Verification**: Added real JSON-RPC stdio server integration test in `evals/test-auditor.mjs` verifying `initialize`, `tools/list`, `resources/read` (`ui://esco/dashboard.html`), `open_esco_dashboard`, and `esco_run_audit`.
+
 ## [1.6.0] - 2026-12-01
 
 ### Added

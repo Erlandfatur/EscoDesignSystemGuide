@@ -1,6 +1,6 @@
 {
   "name": "esco-design-system",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Official Esco Lifesciences multi-platform design system bundle for Web (React/Next.js), Flutter (Material 3), iOS Native (SwiftUI), and UI/UX-to-Dev functional alignment with deterministic compliance auditors.",
   "author": {
     "name": "Erland Faturrahman",
@@ -21,3 +21,4 @@
     "ui-ux"
   ]
 }
+

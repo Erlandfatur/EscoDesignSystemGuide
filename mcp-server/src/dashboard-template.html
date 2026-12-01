@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Esco Design System Dashboard</title>
+    <style>
+      /* INLINED ESCO TOKENS + COMPONENT STYLES */
+      /*__ESCO_TOKENS_CSS__*/
+      /*__ESCO_UI_CSS__*/
+
+      /* Host Dark Mode Adaptation (uses official Esco mobile dark tokens) */
+      :root[data-theme="dark"] {
+        --primary: #8fbdec;
+        --primary-700: #b6d6f6;
+        --primary-100: #27384c;
+        --primary-50: #1e2a38;
+        --navy-text: #08121b;
+        --bg: #182028;
+        --muted: #0f151c;
+        --muted-2: #1c242e;
+        --surface-2: #131a21;
+        --fg: #e8eef4;
+        --fg-2: #d3dde6;
+        --fg-3: #b6c3cf;
+        --fg-4: #8fa0b0;
+        --border: #2e3945;
+        --border-2: #24303c;
+        --border-input: #5d6d7d;
+        --border-hover: #738699;
+        --issued-bg: #132335;
+        --issued-fg: #8ec2f0;
+        --approved-bg: #10301e;
+        --approved-fg: #6fd79b;
+        --revision-bg: #32240f;
+        --revision-fg: #f3bd70;
+        --rejected-bg: #3a1b1a;
+        --rejected-fg: #ff9d95;
+        --pending-bg: #232c36;
+        --pending-fg: #c0cdd9;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: var(--sp-4);
+        background: var(--color-background-primary, var(--bg));
+        color: var(--color-text-primary, var(--fg));
+        font-family: var(--font-sans, var(--font));
+      }
+
+      .dash-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-2);
+        padding-bottom: var(--sp-3);
+        margin-bottom: var(--sp-3);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .dash-brand {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-2);
+      }
+
+      .dash-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: var(--radius-control);
+        background: var(--primary);
+        color: var(--navy-text);
+        font-size: var(--fs-label);
+        font-weight: 700;
+      }
+
+      .dash-title {
+        margin: 0;
+        font-size: var(--fs-section);
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      .dash-sub {
+        font-size: var(--fs-help);
+        color: var(--fg-3);
+      }
+
+      .dash-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .dash-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: var(--sp-3);
+        margin-bottom: var(--sp-3);
+      }
+
+      .dash-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp-3);
+        margin-bottom: var(--sp-4);
+      }
+
+      .dash-actions .sp,
+      .finding-top .sp {
+        flex: 1;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: var(--sp-2);
+        margin-bottom: var(--sp-4);
+      }
+
+      .kpi-card {
+        padding: var(--sp-3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-field);
+        background: var(--muted);
+      }
+
+      .kpi-label {
+        font-size: var(--fs-help);
+        color: var(--fg-3);
+        margin-bottom: 2px;
+      }
+
+      .kpi-val {
+        font-size: var(--fs-page);
+        font-weight: 600;
+        color: var(--fg);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .findings-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-2);
+      }
+
+      .finding-card {
+        padding: var(--sp-3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-field);
+        background: var(--bg);
+      }
+
+      .finding-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp-2);
+        margin-bottom: 6px;
+      }
+
+      .finding-loc {
+        font-family: var(--font-mono);
+        font-size: var(--fs-help);
+        color: var(--fg-3);
+        word-break: break-all;
+      }
+
+      .finding-msg {
+        margin: 0;
+        font-size: var(--fs-sub);
+        color: var(--fg-2);
+      }
+
+      .finding-code {
+        margin: var(--sp-2) 0 0;
+        padding: var(--sp-2);
+        border-radius: var(--radius-control);
+        background: var(--muted);
+        border: 1px solid var(--border-2);
+        font-family: var(--font-mono);
+        font-size: var(--fs-help);
+        color: var(--fg);
+        overflow-x: auto;
+      }
+
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: var(--sp-2);
+        margin: var(--sp-3) 0;
+      }
+
+      .swatch-mini {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-2);
+        padding: var(--sp-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-field);
+        background: var(--bg);
+      }
+
+      .swatch-dot {
+        width: 28px;
+        height: 28px;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .swatch-info {
+        min-width: 0;
+      }
+
+      .swatch-title {
+        font-size: var(--fs-label);
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      .swatch-sub {
+        font-family: var(--font-mono);
+        font-size: var(--fs-help);
+        color: var(--fg-3);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .comp-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-2);
+      }
+
+      .comp-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--sp-3);
+        padding: var(--sp-3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-field);
+        background: var(--bg);
+      }
+
+      .comp-main {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .comp-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp-2);
+        margin-bottom: 4px;
+      }
+
+      .comp-note {
+        font-size: var(--fs-help);
+        color: var(--fg-3);
+        margin-bottom: 6px;
+      }
+
+      .comp-snippet {
+        display: block;
+        padding: 4px 8px;
+        border-radius: var(--radius-control);
+        background: var(--muted);
+        font-family: var(--font-mono);
+        font-size: var(--fs-help);
+        color: var(--fg-2);
+        overflow-x: auto;
+      }
+
+      .cli-out {
+        margin: 0;
+        padding: var(--sp-3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-field);
+        background: var(--muted);
+        font-family: var(--font-mono);
+        font-size: var(--fs-help);
+        color: var(--fg);
+        white-space: pre-wrap;
+        word-break: break-word;
+        min-height: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="dash-header">
+      <div class="dash-brand">
+        <span class="dash-mark" aria-hidden="true">ED</span>
+        <div>
+          <h1 class="dash-title">Esco Design System</h1>
+          <div class="dash-sub">Web · Flutter · iOS SwiftUI · UI/UX Alignment</div>
+        </div>
+      </div>
+      <div class="dash-badges" id="detected-badges">
+        <span class="pill b-issued"><span class="d" aria-hidden="true"></span>Ready</span>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Dashboard sections" id="dash-tabs">
+      <button type="button" role="tab" class="on" aria-selected="true" tabindex="0" data-tab="audit">Audit</button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="catalog">Tokens &amp; components</button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="bootstrap">Bootstrap</button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="sync">Upstream sync</button>
+    </div>
+
+    <!-- TAB 1: AUDIT -->
+    <section data-panel="audit">
+      <div class="dash-form">
+        <div class="field">
+          <label class="field-label" for="audit-target">Target path</label>
+          <input id="audit-target" class="finp" type="text" placeholder="Current workspace" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="audit-platform">Platform auditor</label>
+          <select id="audit-platform" class="finp">
+            <option value="auto">Auto-detect</option>
+            <option value="web">Web (React / Next.js / CSS)</option>
+            <option value="flutter">Flutter (Dart / Material 3)</option>
+            <option value="ios">iOS Native (SwiftUI)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dash-actions">
+        <label class="chk">
+          <input type="checkbox" id="audit-changed" />
+          Git changed files only
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="audit-strict" />
+          Strict (fail on WARN)
+        </label>
+        <div class="sp"></div>
+        <span class="pill b-pending" id="audit-status-pill"><span class="d" aria-hidden="true"></span>Not run</span>
+        <button type="button" class="btn btn-primary btn-md" id="btn-run-audit">Run audit</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Files scanned</div>
+          <div class="kpi-val" id="kpi-files">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Errors</div>
+          <div class="kpi-val" id="kpi-errors">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Warnings</div>
+          <div class="kpi-val" id="kpi-warnings">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Exceptions</div>
+          <div class="kpi-val" id="kpi-suppressed">0</div>
+        </div>
+      </div>
+
+      <div class="findings-list" id="audit-findings">
+        <div class="sr-empty">
+          <h4>Ready to audit</h4>
+          <p>Click Run audit to scan your workspace against Esco tokens, accessibility, and anti-slop rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CATALOG -->
+    <section data-panel="catalog" hidden>
+      <div class="dash-actions" style="margin-bottom: var(--sp-3)">
+        <div class="viewsw" role="group" aria-label="Platform catalog" id="cat-platform-switch">
+          <button type="button" class="on" aria-pressed="true" data-cat="web">Web</button>
+          <button type="button" aria-pressed="false" data-cat="flutter">Flutter</button>
+          <button type="button" aria-pressed="false" data-cat="ios">iOS SwiftUI</button>
+        </div>
+        <input id="catalog-search" class="finp" type="search" aria-label="Filter components" placeholder="Filter components…" style="max-width: 240px; height: var(--h-md)" />
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--sp-2)">
+        <span class="pill b-issued"><span class="d" aria-hidden="true"></span>Issued</span>
+        <span class="pill b-approved"><span class="d" aria-hidden="true"></span>Approved</span>
+        <span class="pill b-revision"><span class="d" aria-hidden="true"></span>Revision</span>
+        <span class="pill b-rejected"><span class="d" aria-hidden="true"></span>Rejected</span>
+        <span class="pill b-pending"><span class="d" aria-hidden="true"></span>Pending</span>
+      </div>
+
+      <div class="swatch-grid" id="catalog-swatches"></div>
+      <div class="comp-list" id="catalog-list"></div>
+    </section>
+
+    <!-- TAB 3: BOOTSTRAP -->
+    <section data-panel="bootstrap" hidden>
+      <div class="dash-form">
+        <div class="field">
+          <label class="field-label" for="boot-target">Target project directory</label>
+          <input id="boot-target" class="finp" type="text" placeholder="Path to target repository" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="boot-preset">Platform preset</label>
+          <select id="boot-preset" class="finp">
+            <option value="web-tailwind-v4">Web — Next.js + Tailwind v4 + 15 TSX</option>
+            <option value="web-tailwind-v3">Web — Next.js + Tailwind v3 + 15 TSX</option>
+            <option value="web-css">Web — Plain CSS + 15 TSX</option>
+            <option value="flutter">Flutter — Material 3 Theme + Widgets</option>
+            <option value="ios">iOS SwiftUI — Tokens + 20 Colors.xcassets</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dash-actions">
+        <label class="chk">
+          <input type="checkbox" id="boot-force" />
+          Overwrite existing files (--force)
+        </label>
+        <div class="sp"></div>
+        <button type="button" class="btn btn-md" id="btn-boot-dry">Preview (dry run)</button>
+        <button type="button" class="btn btn-primary btn-md" id="btn-boot-apply">Apply bootstrap</button>
+      </div>
+
+      <pre class="cli-out" id="boot-output">Click Preview (dry run) to see exact files before writing anything to disk.</pre>
+    </section>
+
+    <!-- TAB 4: UPSTREAM SYNC -->
+    <section data-panel="sync" hidden>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Snapshot date</div>
+          <div class="kpi-val" id="sync-snapshot-date" style="font-size: var(--fs-card)">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Live routes</div>
+          <div class="kpi-val" id="sync-live-count">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">FSM tokens</div>
+          <div class="kpi-val" id="sync-token-count">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Coming soon</div>
+          <div class="kpi-val" id="sync-soon-count">0</div>
+        </div>
+      </div>
+
+      <div class="dash-actions">
+        <div class="dash-sub">Source: designsystem-pearl.vercel.app</div>
+        <div class="sp"></div>
+        <button type="button" class="btn btn-primary btn-md" id="btn-check-upstream">Check live upstream</button>
+      </div>
+
+      <pre class="cli-out" id="sync-output">Click Check live upstream to compare bundled tokens and routes against designsystem-pearl.vercel.app.</pre>
+    </section>
+
+    <div class="esco-toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      /*__ESCO_APP_BUNDLE_JS__*/
+    </script>
+  </body>
+</html>

@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Official Esco Lifesciences AI Design System & UI/UX-to-Dev alignment plugin marketplace (Web React/Next.js, Flutter, iOS SwiftUI).",
-    "version": "1.6.0"
+    "version": "1.7.0"
   },
   "plugins": [
     {
       "name": "esco-design-system",
       "description": "Multi-platform Esco Design System bundle (Web React/Next.js + 15 golden TSX primitives, Flutter Material 3, iOS SwiftUI + Colors.xcassets generator, UI/UX-Dev alignment skill, and deterministic auditors).",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "author": {
         "name": "Erland Faturrahman"
       },
@@ -21,3 +21,4 @@
     }
   ]
 }
+

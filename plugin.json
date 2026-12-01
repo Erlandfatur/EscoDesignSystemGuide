@@ -1,7 +1,7 @@
 {
   "name": "esco-design-system",
   "displayName": "Esco Design System",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Official Esco Lifesciences multi-platform design system suite (Web React/Next.js, Flutter Material 3, iOS SwiftUI) plus UI/UX-to-Dev functional alignment, golden starter primitives, and deterministic compliance auditors.",
   "logo": "assets/logo.svg",
   "author": {
@@ -19,3 +19,4 @@
     "Prepare a UI/UX-to-Dev alignment question sheet and state matrix for this feature"
   ]
 }
+
